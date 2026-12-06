@@ -1523,6 +1523,12 @@
   },
   {
     "head": "Color Picker",
+    "title": "Color Picker Opacity",
+    "component": false,
+    "path": "/docs/components/color-picker#opacity"
+  },
+  {
+    "head": "Color Picker",
     "title": "Color Picker Controlled",
     "component": false,
     "path": "/docs/components/color-picker#controlled"

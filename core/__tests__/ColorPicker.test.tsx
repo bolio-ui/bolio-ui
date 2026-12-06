@@ -144,6 +144,35 @@ describe('<ColorPicker />', () => {
     expect(hex()).toHaveValue('#00ff00')
   })
 
+  describe('with alpha', () => {
+    it('has no opacity bar without it', () => {
+      setup()
+      expect(screen.queryByRole('slider', { name: 'Opacity' })).toBeNull()
+    })
+
+    it('reads and reports the color with its opacity', () => {
+      const onChange = jest.fn()
+      setup({ alpha: true, initialValue: '#ff000080', onChange })
+      const opacity = screen.getByRole('slider', { name: 'Opacity' })
+      expect(opacity).toHaveValue('50')
+      expect(hex()).toHaveValue('#ff000080')
+      fireEvent.change(opacity, { target: { value: '100' } })
+      expect(onChange).toHaveBeenLastCalledWith('#ff0000ff')
+      fireEvent.change(hue(), { target: { value: '120' } })
+      expect(onChange).toHaveBeenLastCalledWith('#00ff00ff')
+    })
+
+    it('takes a typed 8 digit code and a short one with opacity', () => {
+      const onChange = jest.fn()
+      setup({ alpha: true, initialValue: '#000000', onChange })
+      fireEvent.change(hex(), { target: { value: '#0000ff40' } })
+      expect(onChange).toHaveBeenLastCalledWith('#0000ff40')
+      fireEvent.change(hex(), { target: { value: '#f008' } })
+      fireEvent.blur(hex())
+      expect(onChange).toHaveBeenLastCalledWith('#ff000088')
+    })
+  })
+
   it('restores the field when the typed text is not a color', () => {
     const onChange = jest.fn()
     setup({ initialValue: '#ff0000', onChange })

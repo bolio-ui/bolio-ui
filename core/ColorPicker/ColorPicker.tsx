@@ -2,23 +2,32 @@ import React, { useEffect, useRef, useState } from 'react'
 import useTheme from '../use-theme'
 import useScale, { withScale } from '../use-scale'
 import useClasses, { joinClasses } from '../use-classes'
-import { clamp, hexToHsv, hsvToHex, normalizeHex } from './color-utils'
+import {
+  clamp,
+  formatColor,
+  hexToHsv,
+  hsvToHex,
+  parseColor
+} from './color-utils'
 import type { Hsv } from './color-utils'
 import styles from './ColorPicker.module.css'
 
 interface Props {
-  // "#rrggbb", or "#rgb"
+  // "#rrggbb", or "#rgb"; with `alpha`, also "#rrggbbaa" and "#rgba"
   value?: string
   initialValue?: string
-  // called with "#rrggbb" in lowercase
+  // called with "#rrggbb" in lowercase, or "#rrggbbaa" with `alpha`
   onChange?: (hex: string) => void
   // colors to pick with one click
   swatches?: Array<string>
   // the text field for the hex code
   hexInput?: boolean
+  // adds a bar for the opacity, and the color gets the two digits of it
+  alpha?: boolean
   disabled?: boolean
   panelLabel?: string
   hueLabel?: string
+  alphaLabel?: string
   hexLabel?: string
   className?: string
 }
@@ -39,9 +48,11 @@ const ColorPickerComponent = React.forwardRef<HTMLDivElement, ColorPickerProps>(
       onChange,
       swatches,
       hexInput = true,
+      alpha = false,
       disabled = false,
       panelLabel = 'Saturation and brightness',
       hueLabel = 'Hue',
+      alphaLabel = 'Opacity',
       hexLabel = 'Hex color',
       className = '',
       style,
@@ -53,10 +64,18 @@ const ColorPickerComponent = React.forwardRef<HTMLDivElement, ColorPickerProps>(
     const { SCALES } = useScale()
 
     const isControlled = value !== undefined
-    const [selfHex, setSelfHex] = useState(
-      normalizeHex(initialValue) || '#000000'
+    const [selfValue, setSelfValue] = useState(
+      formatColor(
+        parseColor(initialValue, alpha)?.hex || '#000000',
+        parseColor(initialValue, alpha)?.a ?? 1,
+        alpha
+      )
     )
-    const hex = (isControlled ? normalizeHex(value) : selfHex) || '#000000'
+    const { hex, a } = parseColor(isControlled ? value : selfValue, alpha) || {
+      hex: '#000000',
+      a: 1
+    }
+    const current = formatColor(hex, a, alpha)
 
     // The color is kept as hue, saturation and brightness: a hex code forgets
     // the hue of a gray, so the thumb would jump while dragging along an edge.
@@ -64,17 +83,17 @@ const ColorPickerComponent = React.forwardRef<HTMLDivElement, ColorPickerProps>(
     // a hex code that did not come from this picker takes over
     if (hsvToHex(hsv) !== hex) setHsv(hexToHsv(hex))
 
-    const [text, setText] = useState(hex)
-    useEffect(() => setText(hex), [hex])
+    const [text, setText] = useState(current)
+    useEffect(() => setText(current), [current])
 
     const panel = useRef<HTMLDivElement>(null)
 
-    const update = (next: Hsv) => {
+    const update = (next: Hsv, nextAlpha = a) => {
       setHsv(next)
-      const nextHex = hsvToHex(next)
-      if (nextHex === hex) return
-      if (!isControlled) setSelfHex(nextHex)
-      if (onChange) onChange(nextHex)
+      const out = formatColor(hsvToHex(next), nextAlpha, alpha)
+      if (out === current) return
+      if (!isControlled) setSelfValue(out)
+      if (onChange) onChange(out)
     }
 
     const pick = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -115,16 +134,18 @@ const ColorPickerComponent = React.forwardRef<HTMLDivElement, ColorPickerProps>(
     // would be rewritten as "#aabbcc" while a longer one is being typed.
     const textChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       setText(event.target.value)
-      if (/^#?[0-9a-f]{6}$/i.test(event.target.value.trim())) {
-        update(hexToHsv(event.target.value))
-      }
+      const full = /^#?([0-9a-f]{6}|[0-9a-f]{8})$/i.test(
+        event.target.value.trim()
+      )
+      const typed = parseColor(event.target.value, alpha)
+      if (full && typed) update(hexToHsv(typed.hex), typed.a)
     }
 
     const textBlur = () => {
-      const typed = normalizeHex(text)
-      if (typed) update(hexToHsv(typed))
+      const typed = parseColor(text, alpha)
+      if (typed) update(hexToHsv(typed.hex), typed.a)
       // the field shows the color the picker has, which a parent may refuse
-      setText(hex)
+      setText(current)
     }
 
     const pickerStyle = {
@@ -138,6 +159,7 @@ const ColorPickerComponent = React.forwardRef<HTMLDivElement, ColorPickerProps>(
       '--picker-focus': theme.palette.primary,
       '--picker-hover-border': theme.palette.accents_4,
       '--picker-swatch-ring': theme.palette.foreground,
+      '--picker-alpha-color': hex,
       ...style
     } as React.CSSProperties
 
@@ -192,11 +214,24 @@ const ColorPickerComponent = React.forwardRef<HTMLDivElement, ColorPickerProps>(
             update({ ...hsv, h: Number(event.target.value) })
           }
         />
+        {alpha && (
+          <input
+            type="range"
+            min={0}
+            max={100}
+            step={1}
+            value={Math.round(a * 100)}
+            disabled={disabled}
+            aria-label={alphaLabel}
+            className={styles.alpha}
+            onChange={(event) => update(hsv, Number(event.target.value) / 100)}
+          />
+        )}
         {hexInput && (
           <div className={styles.field}>
             <span
               className={styles.preview}
-              style={{ backgroundColor: hex }}
+              style={{ backgroundColor: current }}
               aria-hidden="true"
             />
             <input
@@ -215,20 +250,21 @@ const ColorPickerComponent = React.forwardRef<HTMLDivElement, ColorPickerProps>(
         {swatches && swatches.length > 0 && (
           <div className={styles.swatches}>
             {swatches.map((swatch) => {
-              const color = normalizeHex(swatch)
-              if (!color) return null
+              const parsed = parseColor(swatch, alpha)
+              if (!parsed) return null
+              const color = formatColor(parsed.hex, parsed.a, alpha)
               return (
                 <button
                   key={color}
                   type="button"
                   disabled={disabled}
                   aria-label={color}
-                  aria-pressed={color === hex}
+                  aria-pressed={color === current}
                   className={joinClasses(styles.swatch, {
-                    [styles.active]: color === hex
+                    [styles.active]: color === current
                   })}
                   style={{ backgroundColor: color }}
-                  onClick={() => update(hexToHsv(color))}
+                  onClick={() => update(hexToHsv(parsed.hex), parsed.a)}
                 />
               )
             })}
