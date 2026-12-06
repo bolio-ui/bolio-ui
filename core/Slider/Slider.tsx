@@ -12,6 +12,7 @@ import React, {
 import useTheme from '../use-theme'
 import type { DraggingEvent } from '../utils/use-drag'
 import useDrag from '../utils/use-drag'
+import useRtl from '../utils/use-rtl'
 import useCurrentState from '../utils/use-current-state'
 import InputBlockLabel from '../Input/InputBlockLabel'
 import SliderDot from './SliderDot'
@@ -111,6 +112,7 @@ const SliderComponent = React.forwardRef<
     const sliderRef = useRef<HTMLDivElement>(null)
     useImperativeHandle(ref, () => sliderRef.current as HTMLDivElement)
     const dotRef = useRef<HTMLDivElement>(null)
+    const rtl = useRtl(sliderRef)
 
     const currentRatio = useMemo(
       () => ((value - min) / (max - min)) * 100,
@@ -145,7 +147,7 @@ const SliderComponent = React.forwardRef<
 
     const dragHandler = (event: DraggingEvent) => {
       if (disabled) return
-      const currentOffset = event.currentX - event.startX
+      const currentOffset = (event.currentX - event.startX) * (rtl ? -1 : 1)
       const offset = currentOffset + lastDargOffsetRef.current
       updateValue(offset)
     }
@@ -161,7 +163,7 @@ const SliderComponent = React.forwardRef<
         justDragged.current = false
       }, 0)
       if (disabled) return
-      const offset = event.currentX - event.startX
+      const offset = (event.currentX - event.startX) * (rtl ? -1 : 1)
       const currentOffset = offset + lastDargOffsetRef.current
       const boundOffset =
         currentOffset < 0 ? 0 : Math.min(currentOffset, sideWidthRef.current)
@@ -171,9 +173,9 @@ const SliderComponent = React.forwardRef<
     const keyDownHandler = (event: React.KeyboardEvent<HTMLDivElement>) => {
       if (disabled) return
       const nextByKey: Record<string, number> = {
-        ArrowRight: value + step,
+        [rtl ? 'ArrowLeft' : 'ArrowRight']: value + step,
         ArrowUp: value + step,
-        ArrowLeft: value - step,
+        [rtl ? 'ArrowRight' : 'ArrowLeft']: value - step,
         ArrowDown: value - step,
         PageUp: value + step * 10,
         PageDown: value - step * 10,
@@ -198,8 +200,10 @@ const SliderComponent = React.forwardRef<
       if (!sliderRef || !sliderRef.current) return
       setIsClick(true)
       setSliderWidth(getRefWidth(sliderRef))
-      const clickOffset =
-        event.clientX - sliderRef.current.getBoundingClientRect().x
+      const rect = sliderRef.current.getBoundingClientRect()
+      const clickOffset = rtl
+        ? rect.right - event.clientX
+        : event.clientX - rect.x
       setLastDargOffset(clickOffset)
       updateValue(clickOffset)
     }
@@ -225,7 +229,7 @@ const SliderComponent = React.forwardRef<
       ? theme.palette.accents_4
       : theme.palette.accents_2
     const sliderStyle = {
-      background: `linear-gradient(to right, ${fill} ${currentRatio}%, ${disabled ? theme.palette.accents_2 : rail} ${currentRatio}%)`,
+      background: `linear-gradient(to ${rtl ? 'left' : 'right'}, ${fill} ${currentRatio}%, ${disabled ? theme.palette.accents_2 : rail} ${currentRatio}%)`,
       cursor: disabled ? 'not-allowed' : 'pointer',
       '--slider-font-size': SCALES.font(1),
       width: SCALES.width(1, '100%'),
@@ -248,7 +252,7 @@ const SliderComponent = React.forwardRef<
             disabled={disabled}
             ref={dotRef}
             isClick={isClick}
-            left={currentRatio}
+            left={rtl ? 100 - currentRatio : currentRatio}
             style={{ backgroundColor: fill }}
             role="slider"
             tabIndex={disabled ? -1 : 0}
@@ -264,7 +268,9 @@ const SliderComponent = React.forwardRef<
           >
             {hideValue || value}
           </SliderDot>
-          {showMarkers && <SliderMark max={max} min={min} step={step} />}
+          {showMarkers && (
+            <SliderMark max={max} min={min} step={step} rtl={rtl} />
+          )}
         </div>
         {error && (
           <InputBlockLabel error={error} id={errorId}>

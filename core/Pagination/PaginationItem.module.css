@@ -54,3 +54,7 @@
   width: 1.3em;
   height: 1.3em;
 }
+
+:global([dir='rtl']) .button :global(svg) {
+  transform: scaleX(-1);
+}
