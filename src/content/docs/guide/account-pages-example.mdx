@@ -1,0 +1,101 @@
+import Docs from 'src/templates/Docs'
+import { Spacer } from 'core'
+
+export const meta = {
+  title: 'Account pages example',
+  description:
+    'A Vite app with a sign in page and a settings page, built with useForm, tabs, toggles and toasts.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## Account pages example
+
+<Spacer h={2} />
+
+### Get the example
+
+The [Vite account pages example](https://github.com/bolio-ui/bolio-ui/tree/master/examples/create-vite-account) has a sign in page and a settings page with three tabs: profile, notifications and password. Copy the folder and run it:
+
+```bash
+yarn
+yarn dev
+```
+
+It needs nothing beyond `@bolio-ui/core`. The requests are replaced by a short wait, so you can swap them for your own.
+
+<Spacer h={2} />
+
+### Validate and show a pending sign in
+
+`useForm` checks each field with a rule and `onSubmit` only calls your handler when all of them pass. While the handler runs, `submitting` is `true`, so the button shows a spinner and ignores a second click.
+
+```tsx
+// NAME: src/SignIn.tsx
+const form = useForm({
+  initialValues: { email: '', password: '', remember: true },
+  validate: {
+    email: isEmail('Enter an e-mail such as name@company.com'),
+    password: hasLength({ min: 8 }, 'Use at least 8 characters')
+  }
+})
+
+<form onSubmit={form.onSubmit(async (values) => { /* call your server */ })}>
+  <Input label="E-mail" {...form.getInputProps('email')} />
+  <Input.Password label="Password" {...form.getInputProps('password')} />
+  <Button htmlType="submit" loading={form.submitting}>Sign in</Button>
+</form>
+```
+
+<Spacer h={2} />
+
+### Show the answer of the server on a field
+
+The server knows what the form does not, such as a password that is too common. Put its message on the field with `setFieldError`. The next change in that field clears it. In the example, try the password `password`.
+
+```tsx
+// NAME: src/SignIn.tsx
+if (values.password === 'password') {
+  form.setFieldError(
+    'password',
+    'This password is too common. Choose another one.'
+  )
+  return
+}
+```
+
+<Spacer h={2} />
+
+### Save only when something changed
+
+On the profile tab, `isDirty` keeps the Save button off until a value differs from the first one. After the save, `resetDirty` makes the saved values the new starting point.
+
+```tsx
+// NAME: src/Settings.tsx
+;<Button htmlType="submit" disabled={!form.isDirty()} loading={form.submitting}>
+  Save changes
+</Button>
+
+const save = form.onSubmit(async () => {
+  await saveProfile()
+  form.resetDirty()
+  setToast({ text: 'Profile saved', type: 'success' })
+})
+```
+
+<Spacer h={2} />
+
+### Check that two passwords match
+
+The password tab compares the repeated password with the new one using `matchesField`, which reads another field of the same form.
+
+```tsx
+// NAME: src/Settings.tsx
+validate: {
+  current: isNotEmpty('Enter your current password'),
+  next: hasLength({ min: 8 }, 'Use at least 8 characters'),
+  confirm: matchesField('next', 'The passwords do not match')
+}
+```
+
+export default Docs.withMeta(meta)

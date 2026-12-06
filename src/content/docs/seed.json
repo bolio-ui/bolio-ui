@@ -9469,6 +9469,41 @@
     "path": "/docs/guide/dashboard-example#modals-from-code"
   },
   {
+    "title": "Account pages example",
+    "component": true,
+    "path": "/docs/guide/account-pages-example"
+  },
+  {
+    "head": "Account pages example",
+    "title": "Get the example",
+    "component": false,
+    "path": "/docs/guide/account-pages-example#get-the-example"
+  },
+  {
+    "head": "Account pages example",
+    "title": "Validate and show a pending sign in",
+    "component": false,
+    "path": "/docs/guide/account-pages-example#validate-and-show-a-pending-sign-in"
+  },
+  {
+    "head": "Account pages example",
+    "title": "Show the answer of the server on a field",
+    "component": false,
+    "path": "/docs/guide/account-pages-example#show-the-answer-of-the-server-on-a-field"
+  },
+  {
+    "head": "Account pages example",
+    "title": "Save only when something changed",
+    "component": false,
+    "path": "/docs/guide/account-pages-example#save-only-when-something-changed"
+  },
+  {
+    "head": "Account pages example",
+    "title": "Check that two passwords match",
+    "component": false,
+    "path": "/docs/guide/account-pages-example#check-that-two-passwords-match"
+  },
+  {
     "title": "Form recipes",
     "component": true,
     "path": "/docs/guide/form-recipes"

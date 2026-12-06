@@ -50,6 +50,11 @@
               "path": "/docs/guide/dashboard-example.mdx"
             },
             {
+              "title": "Account pages example",
+              "keywords": "account, sign in, login, settings, profile, password, form, useForm, tabs, toggle, toasts, vite, example, bolio ui",
+              "path": "/docs/guide/account-pages-example.mdx"
+            },
+            {
               "title": "Controlled and uncontrolled",
               "keywords": "controlled, uncontrolled, value, initialValue, checked, initialChecked, onChange, state, useUncontrolled, bolio ui",
               "path": "/docs/guide/controlled-and-uncontrolled.mdx"
