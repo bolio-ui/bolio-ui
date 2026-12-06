@@ -42,6 +42,11 @@ export const guide = [
     tag: 'New'
   },
   {
+    name: 'Pricing page example',
+    url: '/docs/guide/pricing-page-example',
+    tag: 'New'
+  },
+  {
     name: 'Controlled and uncontrolled',
     url: '/docs/guide/controlled-and-uncontrolled',
     tag: 'New'

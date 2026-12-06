@@ -55,6 +55,11 @@
               "path": "/docs/guide/account-pages-example.mdx"
             },
             {
+              "title": "Pricing page example",
+              "keywords": "pricing, plans, billing, monthly, yearly, free, pro, team, faq, segmented control, badge, list, collapse, vite, example, bolio ui",
+              "path": "/docs/guide/pricing-page-example.mdx"
+            },
+            {
               "title": "Controlled and uncontrolled",
               "keywords": "controlled, uncontrolled, value, initialValue, checked, initialChecked, onChange, state, useUncontrolled, bolio ui",
               "path": "/docs/guide/controlled-and-uncontrolled.mdx"
