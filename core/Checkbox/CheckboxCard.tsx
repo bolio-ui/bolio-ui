@@ -6,7 +6,10 @@ import OptionCard from '../Shared/option-card'
 export type CheckboxCardProps = CheckboxProps
 
 // A Checkbox inside a card, where the whole card toggles it.
-const CheckboxCard = React.forwardRef<
+const CheckboxCard: React.ForwardRefExoticComponent<
+  React.PropsWithChildren<CheckboxCardProps> &
+    React.RefAttributes<HTMLInputElement>
+> = React.forwardRef<
   HTMLInputElement,
   React.PropsWithChildren<CheckboxCardProps>
 >(({ className = '', style, ...props }, ref) => (
