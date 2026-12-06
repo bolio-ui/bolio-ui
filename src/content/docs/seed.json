@@ -1964,6 +1964,59 @@
     "path": "/docs/components/context-menu#accessibility"
   },
   {
+    "title": "DataGrid",
+    "component": true,
+    "path": "/docs/components/data-grid"
+  },
+  {
+    "head": "DataGrid",
+    "title": "DataGrid General",
+    "component": false,
+    "path": "/docs/components/data-grid#general"
+  },
+  {
+    "head": "DataGrid",
+    "title": "DataGrid Selection, pages and export",
+    "component": false,
+    "path": "/docs/components/data-grid#selection,-pages-and-export"
+  },
+  {
+    "head": "DataGrid",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/data-grid#apis"
+  },
+  {
+    "head": "DataGrid",
+    "title": "DataGrid Props",
+    "component": false,
+    "path": "/docs/components/data-grid#datagrid.props"
+  },
+  {
+    "head": "DataGrid",
+    "title": "DataGridColumn",
+    "component": false,
+    "path": "/docs/components/data-grid#datagridcolumn"
+  },
+  {
+    "head": "DataGrid",
+    "title": "Search and export",
+    "component": false,
+    "path": "/docs/components/data-grid#search-and-export"
+  },
+  {
+    "head": "DataGrid",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/data-grid#ref"
+  },
+  {
+    "head": "DataGrid",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/data-grid#accessibility"
+  },
+  {
     "title": "DatePicker",
     "component": true,
     "path": "/docs/components/date-picker"

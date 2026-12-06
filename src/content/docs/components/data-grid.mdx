@@ -1,0 +1,125 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { DataGrid, Tag } from 'core'
+
+export const meta = {
+  title: 'DataGrid',
+  description: 'A table with a search field, a menu to show and hide columns and an export to CSV, on top of Table.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 144
+}
+
+## DataGrid
+
+A <a href="/docs/components/table">Table</a> with the controls a list of records needs: a search field, a menu to show and hide the columns, a button to export the rows to CSV and a count of the rows. Sorting, selection and pagination are the ones of Table, so they take the same props.
+
+<Playground
+  desc="Describe the columns with `columns`. Type in the field to keep the rows that have the text, and open the menu to show the Plan column."
+  scope={{ DataGrid }}
+  code={`
+<DataGrid
+  data={[
+    { id: 1, name: 'Ada Lovelace', role: 'Engineer', plan: 'Pro' },
+    { id: 2, name: 'Grace Hopper', role: 'Admiral', plan: 'Team' },
+    { id: 3, name: 'Alan Turing', role: 'Researcher', plan: 'Pro' },
+    { id: 4, name: 'Margaret Hamilton', role: 'Engineer', plan: 'Team' }
+  ]}
+  columns={[
+    { prop: 'name', label: 'Name', sortable: true },
+    { prop: 'role', label: 'Role', sortable: true },
+    { prop: 'plan', label: 'Plan', hidden: true }
+  ]}
+/>
+`}
+/>
+
+<Playground
+  title="Selection, pages and export"
+  desc="`selectable`, `rowKey` and `pagination` go to Table. `exportable` adds the button, and the file has the rows in view with the visible columns."
+  scope={{ DataGrid, Tag }}
+  code={`
+() => {
+  const data = Array.from({ length: 23 }, (_, index) => ({
+    id: index + 1,
+    customer: 'Customer ' + (index + 1),
+    status: index % 3 === 0 ? 'Late' : 'Paid',
+    amount: (index + 1) * 120
+  }))
+  return (
+    <DataGrid
+      data={data}
+      selectable
+      exportable
+      exportName="invoices.csv"
+      rowKey="id"
+      pagination={{ pageSize: 5 }}
+      columns={[
+        { prop: 'customer', label: 'Customer', sortable: true },
+        {
+          prop: 'status',
+          label: 'Status',
+          render: (value) => <Tag type={value === 'Late' ? 'error' : 'success'} light>{value}</Tag>
+        },
+        { prop: 'amount', label: 'Amount', sortable: true }
+      ]}
+    />
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/data-grid.mdx">
+<Attributes.Title>DataGrid.Props</Attributes.Title>
+
+| Attribute           | Description                                                  | Type                                    | Accepted values | Default                                              |
+| ------------------- | ------------------------------------------------------------ | --------------------------------------- | --------------- | ---------------------------------------------------- |
+| **data**            | the rows                                                     | `object[]`                              | -               | -                                                    |
+| **columns**         | the columns, in order                                        | `DataGridColumn[]`                      | -               | -                                                    |
+| **searchable**      | show the search field                                        | `boolean`                               | -               | `true`                                               |
+| **search**          | the searched text, to control it                             | `string`                                | -               | -                                                    |
+| **initialSearch**   | the text to start with                                       | `string`                                | -               | `''`                                                 |
+| **onSearchChange**  | called when the text changes                                 | `(search: string) => void`              | -               | -                                                    |
+| **searchLabel**     | accessible name of the field                                 | `string`                                | -               | `'Search rows'`                                      |
+| **searchPlaceholder** | hint in the empty field                                    | `string`                                | -               | `'Search'`                                           |
+| **columnToggle**    | show the menu of columns                                     | `boolean`                               | -               | `true`                                               |
+| **columnsLabel**    | text of the menu button                                      | `string`                                | -               | `'Columns'`                                          |
+| **exportable**      | show the button that downloads a CSV                         | `boolean`                               | -               | `false`                                              |
+| **exportLabel**     | text of the export button                                    | `string`                                | -               | `'Export CSV'`                                       |
+| **exportName**      | name of the file                                             | `string`                                | -               | `'data.csv'`                                         |
+| **noRowsText**      | text under the head when there are no rows                   | `string`                                | -               | `'No rows.'`                                         |
+| **noResultsText**   | text when the search keeps no row                            | `string`                                | -               | `'No rows match the search. Clear it to see all rows.'` |
+| **countLabel**      | text of the row count                                        | `(shown, total) => string`              | -               | `` `${shown} of ${total} rows` ``                    |
+| **toolbar**         | more controls at the end of the toolbar                      | `ReactNode`                             | -               | -                                                    |
+| ...                 | the props of Table, such as `selectable`, `pagination`, `sort`, `onRow` | `TableProps`                 | -               | -                                                    |
+
+<Attributes.Title>DataGridColumn</Attributes.Title>
+
+| Attribute      | Description                                              | Type                                   | Accepted values | Default |
+| -------------- | -------------------------------------------------------- | -------------------------------------- | --------------- | ------- |
+| **prop**       | the key of the rows that fills the column                | `string`                               | -               | -       |
+| **label**      | the title of the column, also the name in the menu and in the CSV | `string`                      | -               | -       |
+| **width**      | width in pixels                                          | `number`                               | -               | -       |
+| **sortable**   | the header sorts the rows by this column                 | `boolean`                              | -               | `false` |
+| **sorter**     | how two rows compare                                     | `(a, b) => number`                     | -               | -       |
+| **render**     | draws the cell                                           | `(value, row, index) => JSX.Element`   | -               | -       |
+| **hidden**     | starts hidden, until the user shows it in the menu       | `boolean`                              | -               | `false` |
+| **searchable** | `false` leaves the column out of the search              | `boolean`                              | -               | `true`  |
+
+<Attributes.Title>Search and export</Attributes.Title>
+
+The search looks at the value of `prop` in the visible columns, and ignores case. It does not read what `render` draws. It filters the rows you pass, so with `pagination.total` for rows on a server, filter on the server and pass the result in `data`. The CSV holds the rows the search kept, with the visible columns, and quotes the values that have a comma, a quote or a line break.
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the root `div`. For the `table`, use the one of Table.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The search field is named by `searchLabel`, and the row count is a polite live region, so a screen reader hears the result of a search.
+- • The menu of columns is a `menu` of `menuitemcheckbox`, with the keys of Menu.
+- • Sorting and selection have the semantics of Table.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

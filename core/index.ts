@@ -99,6 +99,9 @@ export type { CompareSliderProps } from './CompareSlider'
 export { default as Container } from './Container'
 export type { ContainerProps } from './Container'
 
+export { default as DataGrid } from './DataGrid'
+export type { DataGridProps, DataGridColumn } from './DataGrid'
+
 export { default as DatePicker } from './DatePicker'
 export type { DatePickerProps } from './DatePicker'
 

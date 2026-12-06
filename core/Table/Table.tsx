@@ -152,12 +152,18 @@ function TableComponent<TableDataItem extends TableDataItemBase>(
     []
   )
 
+  // a hidden column stays in the state, for the order and for the sort
+  const shownColumns = useMemo(
+    () => columns.filter((column) => !column.hidden),
+    [columns]
+  )
+
   const contextValue = useMemo<TableConfig<TableDataItem>>(
     () => ({
-      columns,
+      columns: shownColumns,
       updateColumn
     }),
-    [columns, updateColumn]
+    [shownColumns, updateColumn]
   )
 
   useEffect(() => {
@@ -279,7 +285,7 @@ function TableComponent<TableDataItem extends TableDataItemBase>(
         style={tableStyle}
       >
         <TableHead
-          columns={columns}
+          columns={shownColumns}
           width={width}
           sort={sort}
           onSort={sortHandler}

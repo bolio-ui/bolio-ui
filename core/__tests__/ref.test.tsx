@@ -16,6 +16,7 @@ const {
   BulletChart,
   ChatMessage,
   CompareSlider,
+  DataGrid,
   Field,
   FileButton,
   MatrixChart,
@@ -589,6 +590,16 @@ const cases: Array<[string, (ref: Ref) => React.ReactElement, string?]> = [
   ],
   ['ChatMessage', (ref) => <ChatMessage ref={ref}>Hello</ChatMessage>],
   ['PromptInput', (ref) => <PromptInput ref={ref} />, 'FORM'],
+  [
+    'DataGrid',
+    (ref) => (
+      <DataGrid
+        ref={ref}
+        data={[{ name: 'Ada' }]}
+        columns={[{ prop: 'name', label: 'Name' }]}
+      />
+    )
+  ],
   ['Alert', (ref) => <Alert ref={ref}>Your trial ends soon.</Alert>],
   ['Chip', (ref) => <Chip ref={ref}>React</Chip>, 'INPUT'],
   [

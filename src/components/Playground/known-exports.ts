@@ -33,6 +33,7 @@ export const CORE_EXPORT_NAMES = new Set([
   'CompareSlider',
   'Container',
   'CssBaseline',
+  'DataGrid',
   'DatePicker',
   'DateTimePicker',
   'DateRangePicker',

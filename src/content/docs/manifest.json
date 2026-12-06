@@ -247,6 +247,11 @@
               "path": "/docs/components/compare-slider.mdx"
             },
             {
+              "title": "DataGrid",
+              "keywords": "data grid, datagrid, table, search, filter, columns, export, csv, sort, select, pagination, bolio ui",
+              "path": "/docs/components/data-grid.mdx"
+            },
+            {
               "title": "DownloadTrigger",
               "keywords": "download, trigger, export, csv, file, blob, save, bolio ui",
               "path": "/docs/components/download-trigger.mdx"
