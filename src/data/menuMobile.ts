@@ -287,6 +287,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'ChatMessage',
+            url: '/docs/components/chat-message',
+            group: 'Components'
+          },
+          {
             name: 'ColorSwatch',
             url: '/docs/components/color-swatch',
             group: 'Components'
@@ -664,6 +669,11 @@ export const menuMobile = [
           {
             name: 'Progress',
             url: '/docs/components/progress',
+            group: 'Components'
+          },
+          {
+            name: 'PromptInput',
+            url: '/docs/components/prompt-input',
             group: 'Components'
           },
           {

@@ -232,6 +232,11 @@
               "path": "/docs/components/aspect-ratio.mdx"
             },
             {
+              "title": "ChatMessage",
+              "keywords": "chat message, message, ai, assistant, bubble, typing, copy, regenerate, conversation, bolio ui",
+              "path": "/docs/components/chat-message.mdx"
+            },
+            {
               "title": "Chip",
               "keywords": "chip, pill, tag select, filter, toggle button, multi select, choice",
               "path": "/docs/components/chip.mdx"
@@ -700,6 +705,11 @@
               "title": "Progress",
               "keywords": "progress, custom max, dynamic colors, types",
               "path": "/docs/components/progress.mdx"
+            },
+            {
+              "title": "PromptInput",
+              "keywords": "prompt input, prompt, ai, chat input, send, stop, textarea, message field, bolio ui",
+              "path": "/docs/components/prompt-input.mdx"
             },
             {
               "title": "QuarterPicker",

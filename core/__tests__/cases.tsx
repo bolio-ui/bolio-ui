@@ -12,6 +12,7 @@ const {
   Badge,
   BarsList,
   BulletChart,
+  ChatMessage,
   CompareSlider,
   DownloadTrigger,
   Field,
@@ -20,6 +21,7 @@ const {
   Menubar,
   NativeSelect,
   NavigationMenu,
+  PromptInput,
   RangeSlider,
   ScrollShadow,
   SunburstChart,
@@ -644,6 +646,8 @@ export const cases: Array<[string, () => React.ReactElement]> = [
       </NavigationMenu>
     )
   ],
+  ['ChatMessage', () => <ChatMessage copyValue="Hi">Hello</ChatMessage>],
+  ['PromptInput', () => <PromptInput onSubmit={() => {}} />],
   ['Alert', () => <Alert title="Heads up">Your trial ends soon.</Alert>],
   [
     'Chip',

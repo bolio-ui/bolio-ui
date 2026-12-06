@@ -1,0 +1,71 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ChatMessage, Avatar, Stack } from 'core'
+
+export const meta = {
+  title: 'ChatMessage',
+  description: 'One message of a conversation with an assistant, with a typing state and the actions to copy and try again.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 142
+}
+
+## ChatMessage
+
+One message of a conversation. A message of the user sits at the end in a bubble, and one of the assistant sits at the start, with the actions below it. It only shows the message: your code decides where the answer comes from.
+
+<Playground
+  desc="`copyValue` adds the copy button and `onRegenerate` adds the button to ask for another answer."
+  scope={{ ChatMessage, Avatar, Stack }}
+  code={`
+<Stack gap={1.5}>
+  <ChatMessage role="user">How do I reset my password?</ChatMessage>
+  <ChatMessage
+    avatar={<Avatar text="AI" />}
+    copyValue="Open Settings, then Security, then Reset password."
+    onRegenerate={() => {}}
+  >
+    Open Settings, then Security, then Reset password.
+  </ChatMessage>
+</Stack>
+`}
+/>
+
+<Playground
+  title="Waiting for the answer"
+  desc="With `loading`, three dots take the place of the content, and the actions are hidden until the answer is there."
+  scope={{ ChatMessage, Avatar }}
+  code={`
+<ChatMessage loading avatar={<Avatar text="AI" />} />
+`}
+/>
+
+<Attributes edit="/content/docs/components/chat-message.mdx">
+<Attributes.Title>ChatMessage.Props</Attributes.Title>
+
+| Attribute           | Description                                                   | Type                      | Accepted values        | Default               |
+| ------------------- | ------------------------------------------------------------- | ------------------------- | ---------------------- | --------------------- |
+| **role**            | who wrote the message                                         | `string`                  | `'user'`, `'assistant'` | `'assistant'`         |
+| **avatar**          | shown before the message                                      | `ReactNode`               | -                      | -                     |
+| **loading**         | the answer is still coming                                    | `boolean`                 | -                      | `false`               |
+| **copyValue**       | the text the copy button copies. Without it, no copy button   | `string`                  | -                      | -                     |
+| **onRegenerate**    | shows the button to ask for another answer                    | `() => void`              | -                      | -                     |
+| **copyLabel**       | text of the copy button                                       | `string`                  | -                      | `'Copy'`              |
+| **copiedLabel**     | text of the copy button after the copy                        | `string`                  | -                      | `'Copied'`            |
+| **regenerateLabel** | text of the button to ask again                               | `string`                  | -                      | `'Try again'`         |
+| **loadingLabel**    | name of the typing dots for screen readers                    | `string`                  | -                      | `'Writing an answer'` |
+| ...                 | native props of `div`                                         | `HTMLAttributes`          | `'id', 'className', ...` | -                   |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the root `div`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • While `loading`, the message has `aria-busy` and the dots are a `status` named by `loadingLabel`.
+- • The dots stop moving when the user prefers reduced motion.
+- • Put the messages in a list or a `role="log"` container to have new ones announced.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

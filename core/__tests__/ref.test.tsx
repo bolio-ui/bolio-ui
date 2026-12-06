@@ -14,6 +14,7 @@ const {
   Badge,
   BarsList,
   BulletChart,
+  ChatMessage,
   CompareSlider,
   Field,
   FileButton,
@@ -21,6 +22,7 @@ const {
   Menubar,
   NativeSelect,
   NavigationMenu,
+  PromptInput,
   RangeSlider,
   ScrollShadow,
   SunburstChart,
@@ -585,6 +587,8 @@ const cases: Array<[string, (ref: Ref) => React.ReactElement, string?]> = [
     ),
     'NAV'
   ],
+  ['ChatMessage', (ref) => <ChatMessage ref={ref}>Hello</ChatMessage>],
+  ['PromptInput', (ref) => <PromptInput ref={ref} />, 'FORM'],
   ['Alert', (ref) => <Alert ref={ref}>Your trial ends soon.</Alert>],
   ['Chip', (ref) => <Chip ref={ref}>React</Chip>, 'INPUT'],
   [

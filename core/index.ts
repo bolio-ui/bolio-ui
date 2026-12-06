@@ -62,6 +62,9 @@ export type { CardProps, CardContentProps, CardFooterProps } from './Card'
 export { default as Carousel } from './Carousel'
 export type { CarouselProps } from './Carousel'
 
+export { default as ChatMessage } from './ChatMessage'
+export type { ChatMessageProps, ChatMessageRole } from './ChatMessage'
+
 export { default as Checkbox } from './Checkbox'
 export type {
   CheckboxProps,
@@ -235,6 +238,9 @@ export type {
   NavigationMenuItemProps,
   NavigationMenuLinkProps
 } from './NavigationMenu'
+
+export { default as PromptInput } from './PromptInput'
+export type { PromptInputProps } from './PromptInput'
 
 export { default as RangeSlider } from './RangeSlider'
 export type { RangeSliderProps, RangeSliderValue } from './RangeSlider'
