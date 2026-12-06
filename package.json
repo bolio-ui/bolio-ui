@@ -1,6 +1,6 @@
 {
   "name": "@bolio-ui/core",
-  "version": "3.2.0",
+  "version": "3.3.0",
   "description": "Amazing, modern and creative tools for React UI. 🥷🏼",
   "keywords": [
     "bolio",
@@ -127,7 +127,7 @@
     "prettier": "^3",
     "prism-react-renderer": "^2.4.1",
     "react": "^19",
-    "react-device-detect": "^1.17.0",
+    "react-device-detect": "^2.2.3",
     "react-dom": "^19",
     "react-is": "^19.3.1",
     "react-live": "^2.2.3",
@@ -139,7 +139,7 @@
     "remark-slug": "^8.0.0",
     "serwist": "^9",
     "storybook": "^10.6",
-    "tsup": "^8",
+    "tsup": "^9",
     "typescript": "~5.9.3",
     "vite": "^8"
   },
