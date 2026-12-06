@@ -196,6 +196,26 @@
   gap: 24px;
 }
 
+/* the colors, the options and the buttons, one row each */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* every option takes a column as wide as the select (200px), its name over it */
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 200px);
+  gap: 16px 24px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 .shadeStrips,
 .variantsPreview {
   display: flex;

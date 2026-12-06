@@ -622,15 +622,17 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
         } as React.CSSProperties
       }
     >
-      <div className={`${styles.section} ${styles.fields}`}>
-        <ColorField label="Primary" value={primary} onChange={setPrimary} />
-        <ColorField
-          label="Secondary"
-          value={secondary}
-          onChange={setSecondary}
-        />
+      <div className={`${styles.section} ${styles.stack}`}>
+        <div className={styles.fields}>
+          <ColorField label="Primary" value={primary} onChange={setPrimary} />
+          <ColorField
+            label="Secondary"
+            value={secondary}
+            onChange={setSecondary}
+          />
+        </div>
         {!compact && (
-          <>
+          <div className={styles.options}>
             {(
               [
                 ['Base', base, BASES, setBase],
@@ -650,10 +652,7 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
                 ]
               ] as const
             ).map(([label, value, source, set]) => (
-              <div
-                key={label}
-                style={{ display: 'flex', alignItems: 'center', gap: 8 }}
-              >
+              <div key={label} className={styles.option}>
                 <Text small my={0} style={{ color: theme.palette.accents_5 }}>
                   {label}
                 </Text>
@@ -664,17 +663,17 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
                 />
               </div>
             ))}
-          </>
+          </div>
         )}
         {!compact && (
-          <>
+          <div className={styles.fields}>
             <Button auto scale={0.75} onClick={copyUrl}>
               Copy URL
             </Button>
             <Button auto scale={0.75} type="abort" onClick={reset}>
               Reset
             </Button>
-          </>
+          </div>
         )}
       </div>
 
