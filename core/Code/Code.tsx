@@ -80,7 +80,7 @@ const CodeComponent = React.forwardRef<
       )
 
     const nameStyle: React.CSSProperties = {
-      borderRight: `1px solid ${theme.palette.accents_2}`,
+      borderInlineEnd: `1px solid ${theme.palette.accents_2}`,
       color: theme.palette.accents_5,
       fontSize: SCALES.font(0.8125),
       padding: `${SCALES.font(0.32)} ${SCALES.font(0.5)} ${SCALES.font(0.32)} ${SCALES.font(0.5)}`

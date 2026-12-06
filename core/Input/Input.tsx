@@ -253,7 +253,7 @@ const InputComponent = React.forwardRef<
               className={styles.floating}
               style={
                 {
-                  left: icon ? '2.5em' : '0.75em',
+                  insetInlineStart: icon ? '2.5em' : '0.75em',
                   '--input-floating-bg':
                     colors.bgColor === 'transparent'
                       ? theme.palette.background

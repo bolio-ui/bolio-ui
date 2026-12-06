@@ -180,9 +180,12 @@ describe('<Schedule /> week', () => {
     const b = monday.getByRole('button', { name: /Design review/ })
     expect(a.style.width).toBe('50%')
     expect(b.style.width).toBe('50%')
-    expect(new Set([a.style.left, b.style.left])).toEqual(
-      new Set(['0%', '50%'])
-    )
+    expect(
+      new Set([
+        a.style.getPropertyValue('inset-inline-start'),
+        b.style.getPropertyValue('inset-inline-start')
+      ])
+    ).toEqual(new Set(['0%', '50%']))
   })
 
   it('keeps a short event readable', () => {

@@ -17,14 +17,14 @@ function InputLabel({ children, isRight }: InputLabel) {
     padding: `0 ${theme.layout.gapHalf}`,
     color: dark ? theme.palette.accents_7 : theme.palette.accents_4,
     backgroundColor: dark ? theme.palette.accents_3 : theme.palette.accents_1,
-    borderTopLeftRadius: isRight ? 0 : theme.layout.radius,
-    borderBottomLeftRadius: isRight ? 0 : theme.layout.radius,
-    borderTopRightRadius: isRight ? theme.layout.radius : 0,
-    borderBottomRightRadius: isRight ? theme.layout.radius : 0,
+    borderStartStartRadius: isRight ? 0 : theme.layout.radius,
+    borderEndStartRadius: isRight ? 0 : theme.layout.radius,
+    borderStartEndRadius: isRight ? theme.layout.radius : 0,
+    borderEndEndRadius: isRight ? theme.layout.radius : 0,
     borderTop: `1px solid ${theme.palette.border}`,
     borderBottom: `1px solid ${theme.palette.border}`,
-    borderLeft: isRight ? 'none' : `1px solid ${theme.palette.border}`,
-    borderRight: isRight ? `1px solid ${theme.palette.border}` : 'none'
+    borderInlineStart: isRight ? 'none' : `1px solid ${theme.palette.border}`,
+    borderInlineEnd: isRight ? `1px solid ${theme.palette.border}` : 'none'
   }
 
   return (
