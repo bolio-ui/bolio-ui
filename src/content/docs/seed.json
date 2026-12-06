@@ -9960,6 +9960,71 @@
     "path": "/docs/guide/pricing-page-example#answer-the-questions-in-a-list"
   },
   {
+    "title": "Blocks",
+    "component": true,
+    "path": "/docs/guide/blocks"
+  },
+  {
+    "head": "Blocks",
+    "title": "Sign in",
+    "component": false,
+    "path": "/docs/guide/blocks#sign-in"
+  },
+  {
+    "head": "Blocks",
+    "title": "Sign in block",
+    "component": false,
+    "path": "/docs/guide/blocks#sign-in-block"
+  },
+  {
+    "head": "Blocks",
+    "title": "Sign up",
+    "component": false,
+    "path": "/docs/guide/blocks#sign-up"
+  },
+  {
+    "head": "Blocks",
+    "title": "Sign up block",
+    "component": false,
+    "path": "/docs/guide/blocks#sign-up-block"
+  },
+  {
+    "head": "Blocks",
+    "title": "Sidebar layout",
+    "component": false,
+    "path": "/docs/guide/blocks#sidebar-layout"
+  },
+  {
+    "head": "Blocks",
+    "title": "Sidebar layout block",
+    "component": false,
+    "path": "/docs/guide/blocks#sidebar-layout-block"
+  },
+  {
+    "head": "Blocks",
+    "title": "Mail",
+    "component": false,
+    "path": "/docs/guide/blocks#mail"
+  },
+  {
+    "head": "Blocks",
+    "title": "Mail block",
+    "component": false,
+    "path": "/docs/guide/blocks#mail-block"
+  },
+  {
+    "head": "Blocks",
+    "title": "Chat",
+    "component": false,
+    "path": "/docs/guide/blocks#chat"
+  },
+  {
+    "head": "Blocks",
+    "title": "Chat block",
+    "component": false,
+    "path": "/docs/guide/blocks#chat-block"
+  },
+  {
     "title": "Form recipes",
     "component": true,
     "path": "/docs/guide/form-recipes"

@@ -51,6 +51,11 @@ export const menuMobile = [
             group: 'Guide'
           },
           {
+            name: 'Blocks',
+            url: '/docs/guide/blocks',
+            group: 'Guide'
+          },
+          {
             name: 'Controlled and uncontrolled',
             url: '/docs/guide/controlled-and-uncontrolled',
             group: 'Guide'
