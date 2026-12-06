@@ -82,7 +82,11 @@ export const ListItem = React.forwardRef<
   return (
     <li
       ref={ref}
-      className={useClasses(styles.item, marker && styles.withIcon, className)}
+      className={useClasses(
+        styles.item,
+        !!marker && styles.withIcon,
+        className
+      )}
       style={{ listStyleType: marker ? 'none' : undefined, ...style }}
       {...props}
     >
