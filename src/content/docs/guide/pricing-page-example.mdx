@@ -1,0 +1,88 @@
+import Docs from 'src/templates/Docs'
+import { Spacer } from 'core'
+
+export const meta = {
+  title: 'Pricing page example',
+  description:
+    'A Vite app with a pricing page: three plans, a monthly and yearly switch, a highlighted plan and a list of questions.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## Pricing page example
+
+<Spacer h={2} />
+
+### Get the example
+
+The [Vite pricing page example](https://github.com/bolio-ui/bolio-ui/tree/master/examples/create-vite-pricing) has three plans side by side, a switch between monthly and yearly prices, and a list of questions under the plans. Copy the folder and run it:
+
+```bash
+yarn
+yarn dev
+```
+
+It uses `@bolio-ui/core` and `@bolio-ui/icons`, the second one only for the check mark in the feature lists. The plans and the questions live in `src/data.ts`, so you change the numbers in one place.
+
+<Spacer h={2} />
+
+### Switch between monthly and yearly
+
+A `SegmentedControl` keeps the billing period in one piece of state. The price and the line under it read from that state, and a `Badge` next to the control says what the yearly option saves.
+
+```tsx
+// NAME: src/App.tsx
+const [billing, setBilling] = useState<Billing>('year')
+
+<SegmentedControl value={billing} onChange={(value) => setBilling(value as Billing)} aria-label="Billing">
+  <SegmentedControl.Item value="month">Monthly</SegmentedControl.Item>
+  <SegmentedControl.Item value="year">Yearly</SegmentedControl.Item>
+</SegmentedControl>
+<Badge type="success">2 months free</Badge>
+```
+
+<Spacer h={2} />
+
+### Highlight the recommended plan
+
+Mark one plan with a `Badge` and a thicker border taken from the theme palette, so the highlight follows the light and dark themes. Keep the Free plan next to it, with its limits and the gain of Pro in the same rows.
+
+```tsx
+// NAME: src/App.tsx
+const { palette } = useTheme()
+
+<Card style={plan.recommended ? { border: `2px solid ${palette.primary}` } : undefined}>
+  {plan.recommended && <Badge type="primary">Recommended</Badge>}
+</Card>
+```
+
+<Spacer h={2} />
+
+### Say what happens after the click
+
+Put a short line under each button that removes the doubt about the next step, such as "No credit card needed" or "14 days free. Cancel anytime." Use a verb that names the plan on the button, like "Start Pro", instead of a generic "Send".
+
+```tsx
+// NAME: src/App.tsx
+<Button type="success" width="100%">Start Pro</Button>
+<Text small type="secondary">14 days free. Cancel anytime.</Text>
+```
+
+<Spacer h={2} />
+
+### Answer the questions in a list
+
+`Collapse.Group` opens one answer at a time, so the page stays short. Keep the answers about money and cancelling, which are the ones people look for before they decide.
+
+```tsx
+// NAME: src/App.tsx
+<Collapse.Group>
+  {faq.map(([question, answer]) => (
+    <Collapse key={question} title={question}>
+      <Text>{answer}</Text>
+    </Collapse>
+  ))}
+</Collapse.Group>
+```
+
+export default Docs.withMeta(meta)

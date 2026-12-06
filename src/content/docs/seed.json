@@ -9504,6 +9504,41 @@
     "path": "/docs/guide/account-pages-example#check-that-two-passwords-match"
   },
   {
+    "title": "Pricing page example",
+    "component": true,
+    "path": "/docs/guide/pricing-page-example"
+  },
+  {
+    "head": "Pricing page example",
+    "title": "Get the example",
+    "component": false,
+    "path": "/docs/guide/pricing-page-example#get-the-example"
+  },
+  {
+    "head": "Pricing page example",
+    "title": "Switch between monthly and yearly",
+    "component": false,
+    "path": "/docs/guide/pricing-page-example#switch-between-monthly-and-yearly"
+  },
+  {
+    "head": "Pricing page example",
+    "title": "Highlight the recommended plan",
+    "component": false,
+    "path": "/docs/guide/pricing-page-example#highlight-the-recommended-plan"
+  },
+  {
+    "head": "Pricing page example",
+    "title": "Say what happens after the click",
+    "component": false,
+    "path": "/docs/guide/pricing-page-example#say-what-happens-after-the-click"
+  },
+  {
+    "head": "Pricing page example",
+    "title": "Answer the questions in a list",
+    "component": false,
+    "path": "/docs/guide/pricing-page-example#answer-the-questions-in-a-list"
+  },
+  {
     "title": "Form recipes",
     "component": true,
     "path": "/docs/guide/form-recipes"
