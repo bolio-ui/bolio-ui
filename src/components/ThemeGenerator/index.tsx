@@ -455,7 +455,7 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
   const [base, setBase] = useState('default')
   const [font, setFont] = useState('inter')
   const [radius, setRadius] = useState('medium')
-  const [shadow, setShadow] = useState<ShadowLevel>('default')
+  const [shadow, setShadow] = useState<ShadowLevel>('none')
   const [links, setLinks] = useState<LinkLevel>('plain')
   const [format, setFormat] = useState<'typescript' | 'css' | 'json'>(
     'typescript'
@@ -505,7 +505,7 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
     setBase('default')
     setFont('inter')
     setRadius('medium')
-    setShadow('default')
+    setShadow('none')
     setLinks('plain')
   }
 
