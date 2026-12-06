@@ -36,7 +36,7 @@ const getGroupBorderColors = (
 
   // a light group keeps the soft border of its buttons instead of a seam
   const light = !ghost && type?.endsWith('-light')
-  if (light) {
+  if (light && type) {
     const lightBorder = getButtonLightColors(
       palette,
       type.replace('-light', '') as ButtonTypes
