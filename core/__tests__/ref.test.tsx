@@ -14,10 +14,13 @@ const {
   Badge,
   BarsList,
   BulletChart,
+  CompareSlider,
   Field,
   FileButton,
   MatrixChart,
+  Menubar,
   NativeSelect,
+  NavigationMenu,
   RangeSlider,
   ScrollShadow,
   SunburstChart,
@@ -555,6 +558,33 @@ const cases: Array<[string, (ref: Ref) => React.ReactElement, string?]> = [
   ['RangeSlider', (ref) => <RangeSlider ref={ref} />],
   ['ScrollShadow', (ref) => <ScrollShadow ref={ref}>Content</ScrollShadow>],
   ['ThemeIcon', (ref) => <ThemeIcon ref={ref}>A</ThemeIcon>, 'SPAN'],
+  [
+    'CompareSlider',
+    (ref) => (
+      <CompareSlider
+        ref={ref}
+        before={<div>Before</div>}
+        after={<div>After</div>}
+      />
+    )
+  ],
+  [
+    'Menubar',
+    (ref) => (
+      <Menubar ref={ref}>
+        <Menubar.Menu label="File">x</Menubar.Menu>
+      </Menubar>
+    )
+  ],
+  [
+    'NavigationMenu',
+    (ref) => (
+      <NavigationMenu ref={ref} aria-label="Main">
+        <NavigationMenu.Item label="Docs" href="#" />
+      </NavigationMenu>
+    ),
+    'NAV'
+  ],
   ['Alert', (ref) => <Alert ref={ref}>Your trial ends soon.</Alert>],
   ['Chip', (ref) => <Chip ref={ref}>React</Chip>, 'INPUT'],
   [

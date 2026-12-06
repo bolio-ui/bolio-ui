@@ -90,6 +90,9 @@ export type { ColorPickerProps } from './ColorPicker'
 export { default as Combobox } from './Combobox'
 export type { ComboboxProps, ComboboxOption } from './Combobox'
 
+export { default as CompareSlider } from './CompareSlider'
+export type { CompareSliderProps } from './CompareSlider'
+
 export { default as Container } from './Container'
 export type { ContainerProps } from './Container'
 
@@ -205,6 +208,9 @@ export type {
   ConfirmModalOptions
 } from './ModalsProvider'
 
+export { default as Menubar } from './Menubar'
+export type { MenubarProps } from './Menubar'
+
 export { default as Modal } from './Modal'
 export type {
   ModalProps,
@@ -222,6 +228,13 @@ export type { MonthPickerProps } from './MonthPicker'
 
 export { default as NativeSelect } from './NativeSelect'
 export type { NativeSelectProps } from './NativeSelect'
+
+export { default as NavigationMenu } from './NavigationMenu'
+export type {
+  NavigationMenuProps,
+  NavigationMenuItemProps,
+  NavigationMenuLinkProps
+} from './NavigationMenu'
 
 export { default as RangeSlider } from './RangeSlider'
 export type { RangeSliderProps, RangeSliderValue } from './RangeSlider'

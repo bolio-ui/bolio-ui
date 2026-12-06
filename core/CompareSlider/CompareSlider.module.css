@@ -1,0 +1,63 @@
+.compare {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  /* the pointer moves the divider sideways, the page can still scroll up and down */
+  touch-action: pan-y;
+  cursor: ew-resize;
+  border-radius: var(--compare-radius);
+}
+
+.after {
+  display: block;
+}
+
+.before {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--compare-position)) 0 0);
+}
+
+.compare img,
+.compare video {
+  display: block;
+  width: 100%;
+}
+
+.before > img,
+.before > video {
+  height: 100%;
+  object-fit: cover;
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--compare-position);
+  width: 2px;
+  margin-left: -1px;
+  background-color: var(--compare-color);
+  pointer-events: none;
+}
+
+.thumb {
+  position: absolute;
+  top: 50%;
+  left: var(--compare-position);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25em;
+  height: 2.25em;
+  margin: -1.125em 0 0 -1.125em;
+  color: var(--compare-thumb-color);
+  background-color: var(--compare-color);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 30%);
+  outline: none;
+}
+
+.thumb:focus-visible {
+  box-shadow: 0 0 0 3px var(--compare-focus);
+}

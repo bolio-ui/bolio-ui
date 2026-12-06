@@ -1,0 +1,69 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { Menubar, Menu } from 'core'
+
+export const meta = {
+  title: 'Menubar',
+  description: 'A bar of menus, like the File, Edit and View of a desktop app.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 139
+}
+
+## Menubar
+
+A bar of menus, like the File, Edit and View of a desktop app. Each menu holds the items of Menu, so shortcuts, checkboxes, radios and submenus work the same way.
+
+<Playground
+  desc="With a menu open, moving over another one switches to it."
+  scope={{ Menubar, Menu }}
+  code={`
+<Menubar>
+  <Menubar.Menu label="File">
+    <Menu.Item shortcut="⌘N">New</Menu.Item>
+    <Menu.Item shortcut="⌘O">Open</Menu.Item>
+    <Menu.Divider />
+    <Menu.Item>Export</Menu.Item>
+  </Menubar.Menu>
+  <Menubar.Menu label="Edit">
+    <Menu.Item shortcut="⌘Z">Undo</Menu.Item>
+    <Menu.Item shortcut="⇧⌘Z">Redo</Menu.Item>
+  </Menubar.Menu>
+  <Menubar.Menu label="Share">
+    <Menu.Sub label="Send">
+      <Menu.Item>Email</Menu.Item>
+      <Menu.Item>Message</Menu.Item>
+    </Menu.Sub>
+    <Menu.Item>Copy link</Menu.Item>
+  </Menubar.Menu>
+</Menubar>
+`}
+/>
+
+<Attributes edit="/content/docs/components/menubar.mdx">
+<Attributes.Title>Menubar.Props</Attributes.Title>
+
+| Attribute | Description             | Type             | Accepted values          | Default |
+| --------- | ----------------------- | ---------------- | ------------------------ | ------- |
+| ...       | native props of `div`   | `HTMLAttributes` | `'id', 'className', ...` | -       |
+
+<Attributes.Title>Menubar.Menu.Props</Attributes.Title>
+
+| Attribute    | Description                       | Type        | Accepted values | Default |
+| ------------ | --------------------------------- | ----------- | --------------- | ------- |
+| **label**    | the name of the menu on the bar   | `ReactNode` | -               | -       |
+| **disabled** | block the menu                    | `boolean`   | -               | `false` |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the bar, a `div`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The bar is a `menubar` and each name on it opens a `menu`.
+- • Left and Right move between the menus, and an open menu follows. In a right to left page the keys follow the direction.
+- • Down and Up on a name open its menu, and Escape closes it and returns to the name.
+
+</Attributes>
+
+export default Docs.withMeta(meta)
