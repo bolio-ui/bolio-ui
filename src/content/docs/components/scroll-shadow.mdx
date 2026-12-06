@@ -1,0 +1,67 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ScrollShadow, Tag, Text } from 'core'
+
+export const meta = {
+  title: 'ScrollShadow',
+  description: 'A scrollable area with a soft shadow on the side that still has content to scroll to.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 132
+}
+
+## ScrollShadow
+
+A scrollable area with a soft shadow on the side that still has content behind it. The shadow disappears at the start and at the end, and needs no script.
+
+<Playground
+  title="Vertical"
+  desc="Give the area a height, and it scrolls when the content is taller."
+  scope={{ ScrollShadow, Text }}
+  code={`
+<ScrollShadow h="9em">
+  {Array.from({ length: 14 }, (_, index) => (
+    <Text p key={index} my={0}>Line {index + 1}</Text>
+  ))}
+</ScrollShadow>
+`}
+/>
+
+<Playground
+  title="Horizontal"
+  desc="Use orientation for rows that overflow the width."
+  scope={{ ScrollShadow, Tag }}
+  code={`
+<ScrollShadow orientation="horizontal" w="20em">
+  <div style={{ display: 'flex', gap: 8, width: 'max-content', padding: '0.5em 0' }}>
+    {Array.from({ length: 12 }, (_, index) => (
+      <Tag key={index}>Item {index + 1}</Tag>
+    ))}
+  </div>
+</ScrollShadow>
+`}
+/>
+
+<Attributes edit="/content/docs/components/scroll-shadow.mdx">
+<Attributes.Title>ScrollShadow.Props</Attributes.Title>
+
+| Attribute       | Description                                         | Type                         | Accepted values                  | Default      |
+| --------------- | --------------------------------------------------- | ---------------------------- | -------------------------------- | ------------ |
+| **orientation** | direction of the scroll                             | `string`                     | `'vertical'`, `'horizontal'`     | `'vertical'` |
+| **size**        | length of the shadow                                | `string`                     | any CSS length                   | `'1.5em'`    |
+| **background**  | color of the surface behind the content             | `string`                     | any CSS color                    | page color   |
+| ...             | native props of `div`                               | `HTMLAttributes`             | `'id', 'className', ...`         | -            |
+
+Set `background` when the area sits on a card or any surface that is not the page color, so the shadow hides at the ends.
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the scrollable `div`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The area takes the focus with Tab, so the keyboard can scroll it with the arrows.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

@@ -1,0 +1,83 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { RangeSlider, Grid, Text } from 'core'
+
+export const meta = {
+  title: 'RangeSlider',
+  description: 'A slider with two thumbs to pick the lower and the upper end of a range.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 136
+}
+
+## RangeSlider
+
+A slider with two thumbs to pick the lower and the upper end of a range. The thumbs never cross, and a press on the rail moves the closer one.
+
+<Playground
+  desc="The value is a pair, the lower end first."
+  scope={{ RangeSlider, Grid, Text }}
+  code={`
+() => {
+  const [range, setRange] = React.useState([20, 80])
+  return (
+    <Grid.Container direction="column" gap={1}>
+      <Grid>
+        <RangeSlider value={range} onChange={setRange} />
+      </Grid>
+      <Grid>
+        <Text p b my={0}>{range[0]} to {range[1]}</Text>
+      </Grid>
+    </Grid.Container>
+  )
+}
+`}
+/>
+
+<Playground
+  title="Step and markers"
+  desc="Change the limits and the step, and show a marker for each step."
+  scope={{ RangeSlider }}
+  code={`
+<RangeSlider
+  type="success"
+  min={0}
+  max={50}
+  step={5}
+  initialValue={[10, 35]}
+  showMarkers
+/>
+`}
+/>
+
+<Attributes edit="/content/docs/components/range-slider.mdx">
+<Attributes.Title>RangeSlider.Props</Attributes.Title>
+
+| Attribute        | Description                                   | Type                                 | Accepted values                                                          | Default                  |
+| ---------------- | --------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------ | ------------------------ |
+| **value**        | the range, to control it                      | `[number, number]`                   | -                                                                        | -                        |
+| **initialValue** | the range to start with                       | `[number, number]`                   | -                                                                        | `[min, max]`             |
+| **onChange**     | called when either end moves                  | `(value: [number, number]) => void`  | -                                                                        | -                        |
+| **min**          | lowest value                                  | `number`                             | -                                                                        | `0`                      |
+| **max**          | highest value                                 | `number`                             | -                                                                        | `100`                    |
+| **step**         | distance between two values                   | `number`                             | -                                                                        | `1`                      |
+| **type**         | color of the range                            | `string`                             | `'default'`, `'primary'`, `'secondary'`, `'success'`, `'warning'`, `'error'`, `'info'` | `'default'` |
+| **hideValue**    | hide the numbers on the thumbs                | `boolean`                            | -                                                                        | `false`                  |
+| **showMarkers**  | show a marker at each step                    | `boolean`                            | -                                                                        | `false`                  |
+| **disabled**     | block changes                                 | `boolean`                            | -                                                                        | `false`                  |
+| **labels**       | accessible names of the two thumbs            | `[string, string]`                   | -                                                                        | `['Minimum', 'Maximum']` |
+| ...              | native props of `div`                         | `HTMLAttributes`                     | `'id', 'className', ...`                                                 | -                        |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the rail, a `div`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • Each thumb is a `slider` with `aria-valuemin`, `aria-valuemax` and `aria-valuenow`. The lower thumb stops at the upper one, and the other way around.
+- • Arrows change the value by `step`, Page Up and Page Down by ten steps, and Home and End go to the limits.
+- • In a right to left page the thumbs, the drag and the arrows follow the direction.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

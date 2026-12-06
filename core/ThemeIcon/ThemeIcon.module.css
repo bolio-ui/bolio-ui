@@ -1,0 +1,20 @@
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--theme-icon-size);
+  height: var(--theme-icon-size);
+  font-size: calc(var(--theme-icon-size) * 0.55);
+  color: var(--theme-icon-color);
+  background-color: var(--theme-icon-bg);
+  border: 1px solid var(--theme-icon-border);
+  border-radius: var(--theme-icon-radius);
+  vertical-align: middle;
+}
+
+.icon > svg {
+  width: 1em;
+  height: 1em;
+}

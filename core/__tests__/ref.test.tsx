@@ -7,14 +7,21 @@ const {
   Affix,
   Alert,
   AngleSlider,
+  AspectRatio,
   BolioUIProvider,
   Autocomplete,
   Avatar,
   Badge,
   BarsList,
   BulletChart,
+  Field,
+  FileButton,
   MatrixChart,
+  NativeSelect,
+  RangeSlider,
+  ScrollShadow,
   SunburstChart,
+  ThemeIcon,
   WaffleChart,
   GaugeChart,
   Heatmap,
@@ -526,6 +533,28 @@ const cases: Array<[string, (ref: Ref) => React.ReactElement, string?]> = [
   ['AngleSlider', (ref) => <AngleSlider ref={ref} aria-label="Angle" />],
   ['Affix', (ref) => <Affix ref={ref}>Pinned</Affix>],
   ['Burger', (ref) => <Burger ref={ref} label="Open menu" />, 'BUTTON'],
+  ['AspectRatio', (ref) => <AspectRatio ref={ref}>Frame</AspectRatio>],
+  [
+    'Field',
+    (ref) => (
+      <Field ref={ref} label="Email">
+        <Input />
+      </Field>
+    )
+  ],
+  ['FileButton', (ref) => <FileButton ref={ref}>Upload</FileButton>, 'BUTTON'],
+  [
+    'NativeSelect',
+    (ref) => (
+      <NativeSelect ref={ref} aria-label="Country">
+        <option value="br">Brazil</option>
+      </NativeSelect>
+    ),
+    'SELECT'
+  ],
+  ['RangeSlider', (ref) => <RangeSlider ref={ref} />],
+  ['ScrollShadow', (ref) => <ScrollShadow ref={ref}>Content</ScrollShadow>],
+  ['ThemeIcon', (ref) => <ThemeIcon ref={ref}>A</ThemeIcon>, 'SPAN'],
   ['Alert', (ref) => <Alert ref={ref}>Your trial ends soon.</Alert>],
   ['Chip', (ref) => <Chip ref={ref}>React</Chip>, 'INPUT'],
   [

@@ -6,13 +6,21 @@ const {
   Affix,
   Alert,
   AngleSlider,
+  AspectRatio,
   Autocomplete,
   Avatar,
   Badge,
   BarsList,
   BulletChart,
+  DownloadTrigger,
+  Field,
+  FileButton,
   MatrixChart,
+  NativeSelect,
+  RangeSlider,
+  ScrollShadow,
   SunburstChart,
+  ThemeIcon,
   WaffleChart,
   GaugeChart,
   Heatmap,
@@ -564,6 +572,53 @@ export const cases: Array<[string, () => React.ReactElement]> = [
     )
   ],
   ['Burger', () => <Burger label="Open menu" />],
+  [
+    'AspectRatio',
+    () => (
+      <AspectRatio ratio={2}>
+        <div>Frame</div>
+      </AspectRatio>
+    )
+  ],
+  [
+    'DownloadTrigger',
+    () => (
+      <DownloadTrigger data="a" fileName="a.txt">
+        <button type="button">Download</button>
+      </DownloadTrigger>
+    )
+  ],
+  [
+    'Field',
+    () => (
+      <Field
+        label="Email"
+        description="We send the receipt here."
+        error="Enter a valid email"
+      >
+        <Input />
+      </Field>
+    )
+  ],
+  ['FileButton', () => <FileButton>Upload</FileButton>],
+  [
+    'NativeSelect',
+    () => (
+      <NativeSelect aria-label="Country">
+        <option value="br">Brazil</option>
+      </NativeSelect>
+    )
+  ],
+  ['RangeSlider', () => <RangeSlider initialValue={[20, 80]} />],
+  ['ScrollShadow', () => <ScrollShadow h="5em">Content</ScrollShadow>],
+  [
+    'ThemeIcon',
+    () => (
+      <ThemeIcon type="success" light>
+        A
+      </ThemeIcon>
+    )
+  ],
   ['Alert', () => <Alert title="Heads up">Your trial ends soon.</Alert>],
   [
     'Chip',

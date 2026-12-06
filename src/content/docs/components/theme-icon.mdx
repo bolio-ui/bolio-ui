@@ -1,0 +1,68 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ThemeIcon, Grid } from 'core'
+import { Check, AlertTriangle, Info, Star } from '@bolio-ui/icons'
+
+export const meta = {
+  title: 'ThemeIcon',
+  description: 'An icon inside a square or circle painted with a theme color.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 133
+}
+
+## ThemeIcon
+
+An icon inside a square or circle painted with a theme color. It sizes the icon for you and follows the light and dark themes.
+
+<Playground
+  desc="Pick the color with type."
+  scope={{ ThemeIcon, Grid, Check, AlertTriangle, Info, Star }}
+  code={`
+<Grid.Container gap={1}>
+  <Grid><ThemeIcon light><Star /></ThemeIcon></Grid>
+  <Grid><ThemeIcon type="success" light><Check /></ThemeIcon></Grid>
+  <Grid><ThemeIcon type="warning" light><AlertTriangle /></ThemeIcon></Grid>
+  <Grid><ThemeIcon type="info" light><Info /></ThemeIcon></Grid>
+</Grid.Container>
+`}
+/>
+
+<Playground
+  title="Variants"
+  desc="Outline is the default. Add filled, light or subtle, and rounded for a circle."
+  scope={{ ThemeIcon, Grid, Check }}
+  code={`
+<Grid.Container gap={1}>
+  <Grid><ThemeIcon type="primary"><Check /></ThemeIcon></Grid>
+  <Grid><ThemeIcon type="primary" filled><Check /></ThemeIcon></Grid>
+  <Grid><ThemeIcon type="primary" light><Check /></ThemeIcon></Grid>
+  <Grid><ThemeIcon type="primary" subtle><Check /></ThemeIcon></Grid>
+  <Grid><ThemeIcon type="primary" filled rounded><Check /></ThemeIcon></Grid>
+</Grid.Container>
+`}
+/>
+
+<Attributes edit="/content/docs/components/theme-icon.mdx">
+<Attributes.Title>ThemeIcon.Props</Attributes.Title>
+
+| Attribute   | Description                              | Type                  | Accepted values                                                          | Default     |
+| ----------- | ---------------------------------------- | --------------------- | ------------------------------------------------------------------------ | ----------- |
+| **type**    | color of the icon                        | `string`              | `'default'`, `'primary'`, `'secondary'`, `'success'`, `'warning'`, `'error'`, `'info'` | `'default'` |
+| **filled**  | solid background                         | `boolean`             | -                                                                        | `false`     |
+| **light**   | tinted background                        | `boolean`             | -                                                                        | `false`     |
+| **subtle**  | no border and no background              | `boolean`             | -                                                                        | `false`     |
+| **rounded** | a circle instead of a rounded square     | `boolean`             | -                                                                        | `false`     |
+| ...         | native props of `span`                   | `HTMLAttributes`      | `'id', 'className', ...`                                                 | -           |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `span`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The icon is decoration by default. When it is the only thing that carries a meaning, pass `role="img"` and `aria-label`.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

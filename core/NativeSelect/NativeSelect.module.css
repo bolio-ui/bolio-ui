@@ -1,0 +1,52 @@
+.root {
+  position: relative;
+  display: inline-block;
+  font-size: var(--native-select-font-size);
+  width: var(--native-select-width);
+  max-width: 100%;
+  padding: var(--native-select-padding-top) var(--native-select-padding-right)
+    var(--native-select-padding-bottom) var(--native-select-padding-left);
+  margin: var(--native-select-margin-top) var(--native-select-margin-right)
+    var(--native-select-margin-bottom) var(--native-select-margin-left);
+}
+
+.field {
+  appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--native-select-height);
+  padding-block: 0;
+  padding-inline: 0.875em 2.25em;
+  font: inherit;
+  color: var(--native-select-color);
+  background-color: var(--native-select-bg);
+  border: 1px solid var(--native-select-border);
+  border-radius: var(--native-select-radius);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.field:hover {
+  border-color: var(--native-select-hover-border);
+  background-color: var(--native-select-hover-bg);
+}
+
+.field:focus-visible {
+  outline: none;
+  border-color: var(--native-select-focus-border);
+}
+
+.field:disabled {
+  cursor: not-allowed;
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.75em;
+  color: var(--native-select-icon);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
