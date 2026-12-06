@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   BolioUIProvider,
   BolioUIThemes,
@@ -22,22 +22,22 @@ import {
   RADII
 } from 'src/components/ThemeGallery/options'
 import { track } from 'src/utils/gtag'
+import {
+  buildShades,
+  buildTokens,
+  hexToRgb,
+  LINKS,
+  rgbToHex,
+  SHADOWS,
+  shadowsFor,
+  toCss,
+  toJson,
+  toTypeScript
+} from './theme-utils'
+import type { LinkLevel, ShadowLevel, ThemeConfig } from './theme-utils'
 import styles from './ThemeGenerator.module.css'
 
 const HEX_PATTERN = /^#[0-9a-fA-F]{6}$/
-
-const clamp = (value: number) => Math.min(255, Math.max(0, Math.round(value)))
-
-const hexToRgb = (hex: string) => {
-  const normalized = hex.replace('#', '')
-  const bigint = parseInt(normalized, 16)
-  return { r: (bigint >> 16) & 255, g: (bigint >> 8) & 255, b: bigint & 255 }
-}
-
-const rgbToHex = (r: number, g: number, b: number) => {
-  const toHex = (value: number) => clamp(value).toString(16).padStart(2, '0')
-  return `#${toHex(r)}${toHex(g)}${toHex(b)}`.toUpperCase()
-}
 
 // Picks black or white text for a given background, so labels stay readable
 // across the whole lightness range instead of relying on a blend mode.
@@ -96,45 +96,6 @@ const hexToHsv = (hex: string): Hsv => {
 const hsvToHex = (hsv: Hsv) => {
   const { r, g, b } = hsvToRgb(hsv)
   return rgbToHex(r, g, b)
-}
-
-// Mixes a color towards white (target 255) or black (target 0), keeping the hue.
-const mix = (hex: string, target: number, ratio: number) => {
-  const { r, g, b } = hexToRgb(hex)
-  return rgbToHex(
-    r + (target - r) * ratio,
-    g + (target - g) * ratio,
-    b + (target - b) * ratio
-  )
-}
-
-// Same idea as Mantine's shade scale: 10 stops from near white (0) to near
-// black (9), with the color the user typed sitting untouched at index 6.
-const SHADE_RATIOS = [0.92, 0.8, 0.68, 0.55, 0.4, 0.22, 0, 0.28, 0.55, 0.8]
-
-const buildShades = (hex: string): Array<string> =>
-  SHADE_RATIOS.map((ratio, index) => {
-    if (index === 6) return hex.toUpperCase()
-    return index < 6 ? mix(hex, 255, ratio) : mix(hex, 0, ratio)
-  })
-
-// The only 4 stops Bolio UI themes actually use.
-const TOKEN_SHADE_INDEX = { light: 1, lighter: 3, base: 6, dark: 9 } as const
-
-const buildPalette = (primary: string, secondary: string) => {
-  const primaryShades = buildShades(primary)
-  const secondaryShades = buildShades(secondary)
-
-  return {
-    primary: primaryShades[TOKEN_SHADE_INDEX.base],
-    primaryLighter: primaryShades[TOKEN_SHADE_INDEX.lighter],
-    primaryLight: primaryShades[TOKEN_SHADE_INDEX.light],
-    primaryDark: primaryShades[TOKEN_SHADE_INDEX.dark],
-    secondary: secondaryShades[TOKEN_SHADE_INDEX.base],
-    secondaryLighter: secondaryShades[TOKEN_SHADE_INDEX.lighter],
-    secondaryLight: secondaryShades[TOKEN_SHADE_INDEX.light],
-    secondaryDark: secondaryShades[TOKEN_SHADE_INDEX.dark]
-  }
 }
 
 const TOKEN_LABEL_BY_INDEX: Record<number, string> = {
@@ -494,6 +455,16 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
   const [base, setBase] = useState('default')
   const [font, setFont] = useState('inter')
   const [radius, setRadius] = useState('medium')
+  const [shadow, setShadow] = useState<ShadowLevel>('default')
+  const [links, setLinks] = useState<LinkLevel>('plain')
+  const [format, setFormat] = useState<'typescript' | 'css' | 'json'>(
+    'typescript'
+  )
+  // the colors the site starts with, which Reset goes back to
+  const initial = useRef({
+    primary: theme.palette.primary,
+    secondary: theme.palette.secondary
+  }).current
   const [tab, setTab] = useState<Tab>('components')
 
   // A preset or a shared link can set both colors at once, so state updates
@@ -518,6 +489,8 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
     setBase((prev) => pick('base', BASES) ?? prev)
     setFont((prev) => pick('font', FONTS) ?? prev)
     setRadius((prev) => pick('radius', RADII) ?? prev)
+    setShadow((prev) => (pick('shadow', SHADOWS) as ShadowLevel) ?? prev)
+    setLinks((prev) => (pick('links', LINKS) as LinkLevel) ?? prev)
     // Only read the query string once, when the page lands with one.
   }, [])
 
@@ -526,9 +499,30 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
     setSecondary(preset.secondary)
   }
 
+  const reset = () => {
+    setPrimary(initial.primary)
+    setSecondary(initial.secondary)
+    setBase('default')
+    setFont('inter')
+    setRadius('medium')
+    setShadow('default')
+    setLinks('plain')
+  }
+
   const palette = useMemo(
-    () => buildPalette(primary, secondary),
+    () => ({
+      ...buildTokens('primary', primary),
+      ...buildTokens('secondary', secondary)
+    }),
     [primary, secondary]
+  )
+
+  const expressivenessFor = useCallback(
+    (dark: boolean) => ({
+      ...(shadow === 'default' ? {} : shadowsFor(shadow, dark)),
+      ...(links === 'plain' ? {} : LINKS[links])
+    }),
+    [shadow, links]
   )
 
   const options = useMemo(
@@ -543,52 +537,57 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
     () =>
       Themes.createFromLight({
         type: 'theme-generator-preview-light',
-        palette: { ...neutralsFor(BASES[base], false), ...palette },
+        palette: {
+          ...neutralsFor(BASES[base], false),
+          ...palette
+        },
+        expressiveness: expressivenessFor(false),
         ...options
       }),
-    [palette, base, options]
+    [palette, base, options, expressivenessFor]
   )
 
   const darkPreviewTheme = useMemo<BolioUIThemes>(
     () =>
       Themes.createFromDark({
         type: 'theme-generator-preview-dark',
-        palette: { ...neutralsFor(BASES[base], true), ...palette },
+        palette: {
+          ...neutralsFor(BASES[base], true),
+          ...palette
+        },
+        expressiveness: expressivenessFor(true),
         ...options
       }),
-    [palette, base, options]
+    [palette, base, options, expressivenessFor]
   )
 
   const Content = TABS[tab][1]
 
+  const config = useMemo<ThemeConfig>(
+    () => ({
+      type: 'my-theme',
+      palette: {
+        ...palette,
+        ...neutralsFor(BASES[base], false)
+      },
+      ...(FONTS[font] ? { font: { sans: FONTS[font] } } : {}),
+      layout: { radius: `${RADII[radius]}px` },
+      ...(Object.keys(expressivenessFor(false)).length
+        ? { expressiveness: expressivenessFor(false) }
+        : {})
+    }),
+    [palette, base, font, radius, expressivenessFor]
+  )
+
   const code = useMemo(
-    () => [
-      "import { BolioUIProvider, Themes } from '@bolio-ui/core'",
-      '',
-      'const myTheme = Themes.createFromLight({',
-      "  type: 'my-theme',",
-      '  palette: {',
-      `    primary: '${palette.primary}',`,
-      `    primaryLighter: '${palette.primaryLighter}',`,
-      `    primaryLight: '${palette.primaryLight}',`,
-      `    primaryDark: '${palette.primaryDark}',`,
-      `    secondary: '${palette.secondary}',`,
-      `    secondaryLighter: '${palette.secondaryLighter}',`,
-      `    secondaryLight: '${palette.secondaryLight}',`,
-      `    secondaryDark: '${palette.secondaryDark}',`,
-      ...Object.entries(neutralsFor(BASES[base], false)).map(
-        ([token, hex]) => `    ${token}: '${hex}',`
-      ),
-      '  },',
-      ...(FONTS[font] ? [`  font: { sans: '${FONTS[font]}' },`] : []),
-      `  layout: { radius: '${RADII[radius]}px' }`,
-      '})',
-      '',
-      '<BolioUIProvider themes={[myTheme]} themeType="my-theme">',
-      '  <App />',
-      '</BolioUIProvider>'
-    ],
-    [palette, base, font, radius]
+    () =>
+      (format === 'css'
+        ? toCss(config)
+        : format === 'json'
+          ? toJson(config)
+          : toTypeScript(config)
+      ).split('\n'),
+    [config, format]
   )
 
   const copyUrl = () => {
@@ -598,6 +597,8 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
     url.searchParams.set('base', base)
     url.searchParams.set('font', font)
     url.searchParams.set('radius', radius)
+    url.searchParams.set('shadow', shadow)
+    url.searchParams.set('links', links)
     copy(url.toString())
     track('copy_theme', { kind: 'url' })
     setToast({ text: 'Link copied!', type: 'success' })
@@ -605,7 +606,7 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
 
   const copyCode = () => {
     copy(code.join('\n'))
-    track('copy_theme', { kind: 'code' })
+    track('copy_theme', { kind: format === 'typescript' ? 'code' : format })
     setToast({ text: 'Code copied!', type: 'success' })
   }
 
@@ -634,7 +635,19 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
               [
                 ['Base', base, BASES, setBase],
                 ['Font family', font, FONTS, setFont],
-                ['Radius', radius, RADII, setRadius]
+                ['Radius', radius, RADII, setRadius],
+                [
+                  'Shadow',
+                  shadow,
+                  SHADOWS,
+                  (value: string) => setShadow(value as ShadowLevel)
+                ],
+                [
+                  'Links',
+                  links,
+                  LINKS,
+                  (value: string) => setLinks(value as LinkLevel)
+                ]
               ] as const
             ).map(([label, value, source, set]) => (
               <div
@@ -654,9 +667,14 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
           </>
         )}
         {!compact && (
-          <Button auto scale={0.75} onClick={copyUrl}>
-            Copy URL
-          </Button>
+          <>
+            <Button auto scale={0.75} onClick={copyUrl}>
+              Copy URL
+            </Button>
+            <Button auto scale={0.75} type="abort" onClick={reset}>
+              Reset
+            </Button>
+          </>
         )}
       </div>
 
@@ -726,7 +744,24 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
       {!compact && (
         <div className={styles.section}>
           <div className={styles.codeHeader}>
-            <SectionHeading>Usage with BolioUIProvider</SectionHeading>
+            <SectionHeading>
+              {format === 'typescript'
+                ? 'Usage with BolioUIProvider'
+                : format === 'css'
+                  ? 'CSS variables'
+                  : 'Theme as JSON'}
+            </SectionHeading>
+            <SegmentedControl
+              value={format}
+              onChange={(value) => setFormat(value as typeof format)}
+              aria-label="Export format"
+            >
+              <SegmentedControl.Item value="typescript">
+                TypeScript
+              </SegmentedControl.Item>
+              <SegmentedControl.Item value="css">CSS</SegmentedControl.Item>
+              <SegmentedControl.Item value="json">JSON</SegmentedControl.Item>
+            </SegmentedControl>
             <Button auto scale={0.6} type="abort" onClick={copyCode}>
               Copy
             </Button>
