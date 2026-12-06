@@ -17,6 +17,7 @@ jobs:
       - run: yarn install --frozen-lockfile
       - run: yarn lint
       - run: yarn typecheck
+      - run: yarn build:types
       - run: yarn test
       - run: yarn test:react18
       - run: yarn build:registry
