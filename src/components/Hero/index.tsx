@@ -6,6 +6,7 @@ import PackageTabs from 'src/components/PackageTabs'
 import WindowFrame from 'src/components/WindowFrame'
 import { ThemeContext } from 'core/use-theme/theme-context'
 import { accents, mix, useSettings } from 'src/utils/use-settings'
+import { track } from 'src/utils/gtag'
 import SectionHeroComponents from 'src/templates/Home/SectionHeroComponents'
 
 // The showcase uses the secondary color, so it follows the chosen accent
@@ -62,7 +63,10 @@ function Hero() {
                   width="100%"
                   action={
                     <Button
-                      onClick={() => router.push('/docs/guide/getting-started')}
+                      onClick={() => {
+                        track('get_started_click')
+                        router.push('/docs/guide/getting-started')
+                      }}
                       type="secondary-light"
                       rounded
                       style={{ textTransform: 'none', flexShrink: 0 }}

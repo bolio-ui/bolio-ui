@@ -32,7 +32,9 @@ const Suggestion: React.FC<Props> = ({ hit, query, highlighted }) => {
   return (
     <NextLink
       href={hit.path}
-      onClick={() => track('search_select', { page_path: hit.path })}
+      onClick={() =>
+        track('search_select', { page_path: hit.path, search_term: query })
+      }
       style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}
     >
       <span
