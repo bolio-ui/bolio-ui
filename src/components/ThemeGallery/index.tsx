@@ -39,7 +39,8 @@ export const Tile: React.FC<React.PropsWithChildren<{ title?: string }>> = ({
           background: theme.palette.accents_1,
           '--tile-bg': theme.palette.accents_1,
           borderColor: theme.palette.border,
-          borderRadius: `calc(${theme.layout.radius} + 4px)`
+          borderRadius: `calc(${theme.layout.radius} + 4px)`,
+          boxShadow: theme.expressiveness.shadowSmall
         } as React.CSSProperties
       }
     >
@@ -50,6 +51,30 @@ export const Tile: React.FC<React.PropsWithChildren<{ title?: string }>> = ({
       )}
       {children}
     </div>
+  )
+}
+
+// A plain link. The theme sets its look, as the link style of the theme does
+// for an <a> under CssBaseline, which these previews do not render.
+export const PageLink: React.FC<React.PropsWithChildren<unknown>> = ({
+  children
+}) => {
+  const theme = useTheme()
+  return (
+    <a
+      href="#"
+      className={styles.link}
+      onClick={(event) => event.preventDefault()}
+      style={
+        {
+          '--link-color': theme.palette.link,
+          '--link-style': theme.expressiveness.linkStyle,
+          '--link-hover-style': theme.expressiveness.linkHoverStyle
+        } as React.CSSProperties
+      }
+    >
+      {children}
+    </a>
   )
 }
 
@@ -263,6 +288,9 @@ const ThemeGallery: React.FC = () => {
         <Button type="primary" width="100%">
           Upgrade to Pro
         </Button>
+        <Muted>
+          Need more room? <PageLink>Compare plans</PageLink>
+        </Muted>
       </Tile>
 
       <Tile title="Invite your team">
