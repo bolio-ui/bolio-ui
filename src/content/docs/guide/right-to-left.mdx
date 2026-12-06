@@ -1,0 +1,54 @@
+import Docs from 'src/templates/Docs'
+import { Spacer } from 'core'
+
+export const meta = {
+  title: 'Right to left',
+  description:
+    'Use Bolio UI with Arabic, Hebrew and other right to left languages by setting dir on the page.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## Right to left
+
+<Spacer h={2} />
+
+### Turn it on
+
+Set `dir="rtl"` on the `html` element. Menus, modals and dropdowns render outside your app tree, so the attribute needs to be on the document, not on a wrapper.
+
+```html
+<html lang="ar" dir="rtl">
+```
+
+To switch at runtime, change `document.documentElement.dir`. No provider and no prop on the components.
+
+<Spacer h={2} />
+
+### What follows the direction
+
+The component styles use logical properties, so spacing, borders, rounded corners, icons and text alignment flip on their own.
+
+- • Button groups, inputs with icons, Select, Tag, Tree, Timeline and Stepper.
+- • Toggle, Divider, Dropzone, FileInput and Alert.
+- • Rating, which also mirrors hover and the arrow keys.
+
+<Spacer h={2} />
+
+### What stays physical
+
+Anything named `left` or `right` keeps its meaning on the screen. A Tooltip with `placement="left"` opens on the left in both directions, and a Drawer with `placement="right"` slides in from the right. Toasts keep their configured corner.
+
+Choose the placement you want for each language, the same way you choose it for any other layout decision.
+
+<Spacer h={2} />
+
+### Not mirrored yet
+
+These still follow the left to right layout in a right to left page.
+
+- • Slider, which positions the thumb with a percentage from the left.
+- • Marquee, which scrolls from right to left.
+- • The arrow icons of Carousel, and the previous and next icons you pass to Pagination.
+
+export default Docs.withMeta(meta)

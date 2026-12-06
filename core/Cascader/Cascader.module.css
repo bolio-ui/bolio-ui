@@ -17,9 +17,10 @@
   box-sizing: border-box;
   width: 100%;
   height: var(--cascader-height);
-  padding: 0 0.5em 0 0.875em;
+  padding-block: 0 0;
+  padding-inline: 0.875em 0.5em;
   font: inherit;
-  text-align: left;
+  text-align: start;
   color: var(--cascader-color);
   cursor: pointer;
   background-color: var(--cascader-bg);
@@ -64,7 +65,7 @@
 .popup {
   position: absolute;
   top: calc(100% + 4px);
-  left: 0;
+  inset-inline-start: 0;
   z-index: 1100;
   display: flex;
   max-width: 90vw;
@@ -86,7 +87,7 @@
 }
 
 .column + .column {
-  border-left: 1px solid var(--cascader-popup-border);
+  border-inline-start: 1px solid var(--cascader-popup-border);
 }
 
 .option {
@@ -97,7 +98,7 @@
   padding: 0.5em 0.75em;
   font: inherit;
   color: var(--cascader-color);
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
   cursor: pointer;
   background: transparent;

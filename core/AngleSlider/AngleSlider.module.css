@@ -42,7 +42,7 @@
   left: 50%;
   width: 2px;
   height: 38%;
-  margin-left: -1px;
+  margin-inline-start: -1px;
   content: '';
   background-color: var(--angle-slider-color);
   border-radius: 1px;
@@ -54,7 +54,7 @@
   left: 50%;
   width: 14%;
   height: 14%;
-  margin-left: -7%;
+  margin-inline-start: -7%;
   background-color: var(--angle-slider-color);
   border-radius: 50%;
   box-shadow: 0 0 0 3px var(--angle-slider-track);

@@ -9714,6 +9714,35 @@
     "path": "/docs/guide/controlled-and-uncontrolled#in-your-own-components"
   },
   {
+    "title": "Right to left",
+    "component": true,
+    "path": "/docs/guide/right-to-left"
+  },
+  {
+    "head": "Right to left",
+    "title": "Turn it on",
+    "component": false,
+    "path": "/docs/guide/right-to-left#turn-it-on"
+  },
+  {
+    "head": "Right to left",
+    "title": "What follows the direction",
+    "component": false,
+    "path": "/docs/guide/right-to-left#what-follows-the-direction"
+  },
+  {
+    "head": "Right to left",
+    "title": "What stays physical",
+    "component": false,
+    "path": "/docs/guide/right-to-left#what-stays-physical"
+  },
+  {
+    "head": "Right to left",
+    "title": "Not mirrored yet",
+    "component": false,
+    "path": "/docs/guide/right-to-left#not-mirrored-yet"
+  },
+  {
     "title": "Affix",
     "component": true,
     "path": "/docs/components/affix"

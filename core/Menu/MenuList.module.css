@@ -14,7 +14,7 @@
 .sub {
   position: absolute;
   top: calc(-0.25em - 1px);
-  left: calc(100% + 0.25em);
+  inset-inline-start: calc(100% + 0.25em);
   z-index: 1;
   font-size: 1em;
 }

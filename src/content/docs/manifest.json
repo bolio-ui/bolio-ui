@@ -65,6 +65,11 @@
               "path": "/docs/guide/controlled-and-uncontrolled.mdx"
             },
             {
+              "title": "Right to left",
+              "keywords": "right to left, rtl, ltr, dir, direction, arabic, hebrew, logical properties, bidi, bolio ui",
+              "path": "/docs/guide/right-to-left.mdx"
+            },
+            {
               "title": "Form recipes",
               "keywords": "form, recipes, useForm, submit, errors, server errors, isDirty, initialize, transformValues, validation, bolio ui",
               "path": "/docs/guide/form-recipes.mdx"

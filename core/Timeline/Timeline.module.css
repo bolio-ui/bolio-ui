@@ -6,7 +6,8 @@
 
 .item {
   position: relative;
-  padding: 0 0 1.5em 2.25em;
+  padding-block: 0 1.5em;
+  padding-inline: 2.25em 0;
 }
 
 .item:last-child {
@@ -17,7 +18,7 @@
 .item:not(:last-child)::before {
   content: '';
   position: absolute;
-  left: 0.6875em;
+  inset-inline-start: 0.6875em;
   top: 1.5em;
   bottom: 0.25em;
   width: 1px;
@@ -26,7 +27,7 @@
 
 .marker {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   display: flex;
   align-items: center;

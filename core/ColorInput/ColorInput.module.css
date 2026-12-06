@@ -13,7 +13,8 @@
   gap: 0.625em;
   box-sizing: border-box;
   height: var(--colorinput-height);
-  padding: 0 0.875em 0 0.625em;
+  padding-block: 0 0;
+  padding-inline: 0.625em 0.875em;
   color: var(--colorinput-color);
   background-color: var(--colorinput-bg);
   border: 1px solid var(--colorinput-border);
@@ -88,7 +89,7 @@
 .popup {
   position: absolute;
   top: calc(100% + 4px);
-  left: 0;
+  inset-inline-start: 0;
   z-index: 1100;
   padding: 0.75em;
   background-color: var(--colorinput-popup-bg);

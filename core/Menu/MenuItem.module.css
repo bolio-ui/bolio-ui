@@ -47,7 +47,7 @@
 }
 
 .shortcut {
-  padding-left: 1.5em;
+  padding-inline-start: 1.5em;
   font-size: 0.875em;
   color: var(--menu-item-shortcut-color);
 }

@@ -78,7 +78,7 @@
   padding: 0.5em 0.25em;
   font-size: 0.75em;
   color: var(--schedule-muted-color);
-  text-align: right;
+  text-align: end;
 }
 
 .dayHead {
@@ -87,7 +87,7 @@
   gap: 0.125em;
   align-items: center;
   padding: 0.5em 0;
-  border-left: 1px solid var(--schedule-border-color);
+  border-inline-start: 1px solid var(--schedule-border-color);
 }
 
 .weekday {
@@ -127,7 +127,7 @@
   flex-direction: column;
   gap: 2px;
   padding: 2px;
-  border-left: 1px solid var(--schedule-border-color);
+  border-inline-start: 1px solid var(--schedule-border-color);
 }
 
 .body {
@@ -144,7 +144,7 @@
 
 .hour {
   position: absolute;
-  right: 0.375em;
+  inset-inline-end: 0.375em;
   font-size: 0.75em;
   line-height: 1;
   color: var(--schedule-muted-color);
@@ -153,7 +153,7 @@
 
 .column {
   position: relative;
-  border-left: 1px solid var(--schedule-border-color);
+  border-inline-start: 1px solid var(--schedule-border-color);
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
@@ -165,8 +165,8 @@
 
 .slot {
   position: absolute;
-  right: 0;
-  left: 0;
+  inset-inline-end: 0;
+  inset-inline-start: 0;
   padding: 0;
   cursor: pointer;
   background: none;
@@ -191,7 +191,7 @@
   font-size: 0.8125em;
   line-height: 1.25;
   color: var(--schedule-text-color);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   background-color: color-mix(
     in srgb,
@@ -199,7 +199,7 @@
     var(--schedule-bg, #fff)
   );
   border: 0;
-  border-left: 3px solid var(--schedule-event-color);
+  border-inline-start: 3px solid var(--schedule-event-color);
   border-radius: 4px;
 }
 
@@ -210,8 +210,8 @@
 
 .now {
   position: absolute;
-  right: 0;
-  left: 0;
+  inset-inline-end: 0;
+  inset-inline-start: 0;
   z-index: 2;
   height: 2px;
   pointer-events: none;
@@ -231,7 +231,7 @@
   font: inherit;
   font-size: 0.8125em;
   color: var(--schedule-text-color);
-  text-align: left;
+  text-align: start;
   white-space: nowrap;
   cursor: pointer;
   background-color: color-mix(
@@ -240,7 +240,7 @@
     transparent
   );
   border: 0;
-  border-left: 3px solid var(--schedule-event-color);
+  border-inline-start: 3px solid var(--schedule-event-color);
   border-radius: 4px;
 }
 
@@ -276,11 +276,11 @@
   padding: 0.25em;
   vertical-align: top;
   border-top: 1px solid var(--schedule-border-color);
-  border-left: 1px solid var(--schedule-border-color);
+  border-inline-start: 1px solid var(--schedule-border-color);
 }
 
 .cell:first-child {
-  border-left: 0;
+  border-inline-start: 0;
 }
 
 .outside .dayNumber {
@@ -299,7 +299,7 @@
   font: inherit;
   font-size: 0.75em;
   color: var(--schedule-muted-color);
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   background: none;
   border: 0;
@@ -386,7 +386,7 @@
   padding: 0.75em;
   font: inherit;
   color: inherit;
-  text-align: left;
+  text-align: start;
   cursor: pointer;
   background: none;
   border: 1px solid var(--schedule-border-color);

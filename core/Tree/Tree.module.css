@@ -23,7 +23,8 @@
   align-items: center;
   gap: 0.375em;
   box-sizing: border-box;
-  padding: 0.375em 0.5em 0.375em calc(0.5em + var(--tree-level) * 1.25em);
+  padding-block: 0.375em;
+  padding-inline: calc(0.5em + var(--tree-level) * 1.25em) 0.5em;
   cursor: pointer;
   user-select: none;
   border-radius: var(--tree-radius);

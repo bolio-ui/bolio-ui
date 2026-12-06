@@ -8,7 +8,7 @@
   padding: 0 0.5em;
   font-size: calc(0.75 * var(--table-font-size));
   font-weight: normal;
-  text-align: left;
+  text-align: start;
   letter-spacing: 0;
   vertical-align: middle;
   min-height: calc(2.5 * var(--table-font-size));
@@ -21,18 +21,18 @@
 
 .th:first-child {
   border-bottom: 1px solid var(--table-head-border-color);
-  border-left: 1px solid var(--table-head-border-color);
+  border-inline-start: 1px solid var(--table-head-border-color);
   border-top: 1px solid var(--table-head-border-color);
-  border-top-left-radius: var(--table-head-radius);
-  border-bottom-left-radius: var(--table-head-radius);
+  border-start-start-radius: var(--table-head-radius);
+  border-end-start-radius: var(--table-head-radius);
 }
 
 .th:last-child {
   border-bottom: 1px solid var(--table-head-border-color);
-  border-right: 1px solid var(--table-head-border-color);
+  border-inline-end: 1px solid var(--table-head-border-color);
   border-top: 1px solid var(--table-head-border-color);
-  border-top-right-radius: var(--table-head-radius);
-  border-bottom-right-radius: var(--table-head-radius);
+  border-start-end-radius: var(--table-head-radius);
+  border-end-end-radius: var(--table-head-radius);
 }
 
 .theadBox {

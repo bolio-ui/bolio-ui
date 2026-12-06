@@ -9,5 +9,5 @@
 .autoMargin :global(*) {
   margin-top: 0;
   margin-bottom: 0;
-  margin-right: var(--card-footer-gap);
+  margin-inline-end: var(--card-footer-gap);
 }

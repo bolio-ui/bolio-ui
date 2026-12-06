@@ -12,8 +12,8 @@
 }
 
 .card :global(.image) {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
 }
 
 .spotlight:hover {

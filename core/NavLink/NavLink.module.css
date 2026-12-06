@@ -13,7 +13,7 @@
   padding: 0.5em 0.75em;
   font: inherit;
   color: var(--nav-link-color);
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
   background: transparent;
@@ -82,7 +82,7 @@
 }
 
 .children {
-  padding-left: 1.25em;
+  padding-inline-start: 1.25em;
 }
 
 @media (prefers-reduced-motion: reduce) {

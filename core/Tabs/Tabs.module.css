@@ -31,7 +31,7 @@
   align-items: center;
   justify-content: var(--tabs-align);
   border-bottom: 1px solid var(--tabs-border-color);
-  padding-left: var(--tabs-left-space);
+  padding-inline-start: var(--tabs-left-space);
 }
 
 .hideDivider {
@@ -53,7 +53,7 @@
 .indicator {
   position: absolute;
   bottom: -1px;
-  left: 0;
+  inset-inline-start: 0;
   height: 2px;
   border-radius: 4px;
   transition:

@@ -13,5 +13,5 @@
 }
 
 .kbd span + span {
-  margin-left: 0.3em;
+  margin-inline-start: 0.3em;
 }

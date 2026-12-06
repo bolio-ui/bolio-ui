@@ -17,7 +17,7 @@
   width: 1%;
   min-width: 3ch;
   padding: 0 0.75em;
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
   color: var(--diff-number-color);
   user-select: none;

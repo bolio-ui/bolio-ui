@@ -10,5 +10,5 @@
 }
 
 .nav :global(button:last-of-type) {
-  margin-right: 0;
+  margin-inline-end: 0;
 }

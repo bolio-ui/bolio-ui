@@ -38,7 +38,8 @@
   gap: 0.25em;
   box-sizing: border-box;
   max-width: 100%;
-  padding: 0.125em 0.25em 0.125em 0.625em;
+  padding-block: 0.125em 0.125em;
+  padding-inline: 0.625em 0.25em;
   line-height: 1.5;
   color: var(--tag-color);
   background-color: var(--tag-bg);
