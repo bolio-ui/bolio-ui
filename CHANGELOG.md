@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 3.3.0
 
 A visual refresh of the core components, so controls, surfaces and the dark theme read as one system. No prop was removed, but several defaults and a few visuals change, so check the notes below before upgrading.
 
