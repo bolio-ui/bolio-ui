@@ -4,6 +4,7 @@ import axe from 'axe-core'
 import { BolioUIProvider, Schedule } from '..'
 import type { ScheduleEvent } from '..'
 import {
+  expandRecurring,
   layoutColumns,
   overlapsDay,
   segmentOn,
@@ -621,4 +622,176 @@ describe('<Schedule /> accessibility', () => {
       expect(result.violations.map((v) => v.id)).toEqual([])
     }
   )
+})
+
+describe('recurring events', () => {
+  const starts = (list: ScheduleEvent[]) =>
+    list.map(
+      (event) => `${event.start.getMonth() + 1}/${event.start.getDate()}`
+    )
+  const base = { id: 'r', title: 'Sync', start: at(2, 9), end: at(2, 10) }
+  const november = [new Date(2026, 10, 1), new Date(2026, 11, 1)] as const
+
+  it('repeats every few days, until a day or a count', () => {
+    expect(
+      starts(
+        expandRecurring(
+          [
+            {
+              ...base,
+              recurrence: { frequency: 'daily', interval: 3, count: 4 }
+            }
+          ],
+          ...november
+        )
+      )
+    ).toEqual(['11/2', '11/5', '11/8', '11/11'])
+    expect(
+      starts(
+        expandRecurring(
+          [{ ...base, recurrence: { frequency: 'daily', until: at(4, 0) } }],
+          ...november
+        )
+      )
+    ).toEqual(['11/2', '11/3', '11/4'])
+  })
+
+  it('repeats on weekdays, skipping the excluded days', () => {
+    const list = expandRecurring(
+      [
+        {
+          ...base,
+          recurrence: {
+            frequency: 'weekly',
+            weekdays: [1, 3],
+            exclude: [at(4, 0)],
+            until: at(16, 0)
+          }
+        }
+      ],
+      ...november
+    )
+    expect(starts(list)).toEqual(['11/2', '11/9', '11/11', '11/16'])
+    expect(list[1].end).toEqual(at(9, 10))
+  })
+
+  it('repeats monthly and yearly, leaving out days a month lacks', () => {
+    const monthly = expandRecurring(
+      [
+        {
+          ...base,
+          start: new Date(2026, 0, 31, 9),
+          end: new Date(2026, 0, 31, 10),
+          recurrence: { frequency: 'monthly' }
+        }
+      ],
+      new Date(2026, 0, 1),
+      new Date(2026, 5, 1)
+    )
+    expect(starts(monthly)).toEqual(['1/31', '3/31', '5/31'])
+    const yearly = expandRecurring(
+      [{ ...base, recurrence: { frequency: 'yearly' } }],
+      new Date(2026, 0, 1),
+      new Date(2029, 0, 1)
+    )
+    expect(yearly.map((event) => event.start.getFullYear())).toEqual([
+      2026, 2027, 2028
+    ])
+  })
+
+  it('counts the occurrences before the range', () => {
+    expect(
+      starts(
+        expandRecurring(
+          [{ ...base, recurrence: { frequency: 'daily', count: 5 } }],
+          new Date(2026, 10, 5),
+          new Date(2026, 10, 30)
+        )
+      )
+    ).toEqual(['11/5', '11/6'])
+  })
+
+  it('shows each occurrence in the week', () => {
+    draw({
+      events: [
+        {
+          id: 'gym',
+          title: 'Gym',
+          start: at(2, 7),
+          end: at(2, 8),
+          recurrence: { frequency: 'weekly', weekdays: [1, 3, 5] }
+        }
+      ]
+    })
+    expect(screen.getAllByRole('button', { name: /^Gym/ })).toHaveLength(3)
+  })
+})
+
+describe('<Schedule /> resources', () => {
+  const resources = [
+    { id: 'a', title: 'Room A', color: '#0ea5e9' },
+    { id: 'b', title: 'Room B' }
+  ]
+  const booked: ScheduleEvent[] = [
+    {
+      id: 1,
+      title: 'Interview',
+      start: at(9, 9),
+      end: at(9, 10),
+      resourceId: 'a'
+    },
+    {
+      id: 2,
+      title: 'Planning',
+      start: at(9, 11),
+      end: at(9, 12),
+      resourceId: 'b'
+    }
+  ]
+
+  it('gives each resource a column in the day view', () => {
+    draw({ events: booked, resources, initialView: 'day' })
+    expect(screen.getByText('Room A')).toBeInTheDocument()
+    const roomA = day('Room A')
+    expect(
+      within(roomA).getByRole('button', { name: /Interview/ })
+    ).toBeInTheDocument()
+    expect(within(roomA).queryByRole('button', { name: /Planning/ })).toBeNull()
+    expect(
+      within(roomA)
+        .getByRole('button', { name: /Interview/ })
+        .style.getPropertyValue('--schedule-event-color')
+    ).toBe('#0ea5e9')
+  })
+
+  it('tells which resource a slot belongs to', () => {
+    const onSlotClick = jest.fn()
+    draw({ events: booked, resources, initialView: 'day', onSlotClick })
+    fireEvent.click(
+      within(day('Room B')).getByRole('button', { name: /9:00 AM/ })
+    )
+    expect(onSlotClick).toHaveBeenCalledWith(at(9, 9), at(9, 10), 'b')
+  })
+
+  it('keeps a column per day in the week view', () => {
+    draw({ events: booked, resources })
+    expect(screen.queryByText('Room A')).toBeNull()
+    expect(screen.getAllByRole('group', { name: /2026$/ })).toHaveLength(7)
+  })
+
+  it('has no violations with resources', async () => {
+    const { container } = draw({
+      events: booked,
+      resources,
+      initialView: 'day',
+      onSlotClick: jest.fn()
+    })
+    const result = await axe.run(container, {
+      rules: {
+        region: { enabled: false },
+        'color-contrast': { enabled: false }
+      }
+    })
+    expect(result.violations.map((v) => v.id)).toEqual([])
+  })
 })

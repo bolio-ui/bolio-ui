@@ -1,4 +1,25 @@
-import { addDays, startOfDay } from '../Calendar/date-utils'
+import { addDays, isSameDay, startOfDay } from '../Calendar/date-utils'
+
+export interface ScheduleRecurrence {
+  frequency: 'daily' | 'weekly' | 'monthly' | 'yearly'
+  // repeats every this many days, weeks, months or years, 1 by default
+  interval?: number
+  // the weekdays of a weekly rule, 0 for Sunday; the start's weekday when missing
+  weekdays?: number[]
+  // the last day an occurrence can start on
+  until?: Date
+  // the most occurrences, the first one included
+  count?: number
+  // the days with no occurrence
+  exclude?: Date[]
+}
+
+export interface ScheduleResource {
+  id: string | number
+  title: string
+  // the color of its events that have none of their own
+  color?: string
+}
 
 export interface ScheduleEvent {
   id: string | number
@@ -8,6 +29,10 @@ export interface ScheduleEvent {
   // any CSS color, the theme primary when missing
   color?: string
   allDay?: boolean
+  // repeats the event; each occurrence keeps the id and moves start and end
+  recurrence?: ScheduleRecurrence
+  // the resource column it goes in, in the day view with resources
+  resourceId?: string | number
   // your own data, handed back by the callbacks
   payload?: unknown
 }
@@ -91,5 +116,77 @@ export const layoutColumns = (
     groupEnd = Math.max(groupEnd, item.end)
   })
   close()
+  return result
+}
+
+// The occurrences of the events that touch [from, to). An event without a
+// rule passes as it is.
+export const expandRecurring = (
+  events: ScheduleEvent[],
+  from: Date,
+  to: Date
+): ScheduleEvent[] => {
+  const result: ScheduleEvent[] = []
+  events.forEach((event) => {
+    const rule = event.recurrence
+    if (!rule) {
+      result.push(event)
+      return
+    }
+    const first = event.start
+    const length = event.end.getTime() - first.getTime()
+    const interval = Math.max(1, Math.floor(rule.interval || 1))
+    const limit = rule.until
+      ? addDays(startOfDay(rule.until), 1).getTime()
+      : Infinity
+    const at = (days: number, months = 0) =>
+      new Date(
+        first.getFullYear(),
+        first.getMonth() + months,
+        first.getDate() + days,
+        first.getHours(),
+        first.getMinutes(),
+        first.getSeconds()
+      )
+    const weekdays =
+      rule.frequency === 'weekly' && rule.weekdays && rule.weekdays.length
+        ? [...rule.weekdays].sort((a, b) => a - b)
+        : [first.getDay()]
+
+    let found = 0
+    // returns false once the rule has nothing more to give
+    const take = (start: Date) => {
+      if (start.getTime() >= to.getTime() || start.getTime() >= limit)
+        return false
+      if (rule.count !== undefined && found >= rule.count) return false
+      found += 1
+      const skipped = (rule.exclude || []).some((day) => isSameDay(day, start))
+      const end = new Date(start.getTime() + length)
+      if (!skipped && Math.max(end.getTime(), start.getTime() + 1) > +from)
+        result.push({ ...event, start, end })
+      return true
+    }
+
+    for (let step = 0; ; step += interval) {
+      if (rule.frequency === 'daily') {
+        if (!take(at(step))) break
+      } else if (rule.frequency === 'weekly') {
+        const weekStart = step * 7 - first.getDay()
+        const starts = weekdays
+          .map((weekday) => at(weekStart + weekday))
+          .filter((start) => start >= first)
+        if (starts.length && !starts.every(take)) break
+      } else {
+        const months = rule.frequency === 'monthly' ? step : step * 12
+        const start = at(0, months)
+        // the 31st or the 29th of February is missing in some months
+        if (start.getDate() !== first.getDate()) {
+          if (start.getTime() >= to.getTime()) break
+          continue
+        }
+        if (!take(start)) break
+      }
+    }
+  })
   return result
 }

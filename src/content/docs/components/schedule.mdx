@@ -82,6 +82,77 @@ A calendar of events, by day, week, month, agenda or year. Events sit on a grid 
 />
 
 <Playground
+  title="Recurring events"
+  desc="An event with `recurrence` repeats daily, weekly, monthly or yearly. `interval`, `weekdays`, `until`, `count` and `exclude` shape the rule. Each occurrence keeps the `id` of the event, with its own `start` and `end`."
+  scope={{ Schedule }}
+  code={`
+() => {
+  const at = (hour, minute = 0) => {
+    const d = new Date()
+    d.setDate(d.getDate() - d.getDay() + 1)
+    d.setHours(hour, minute, 0, 0)
+    return d
+  }
+  const events = [
+    {
+      id: 'standup',
+      title: 'Standup',
+      start: at(9),
+      end: at(9, 30),
+      recurrence: { frequency: 'weekly', weekdays: [1, 2, 3, 4, 5] }
+    },
+    {
+      id: 'gym',
+      title: 'Gym',
+      start: at(18),
+      end: at(19),
+      color: '#16a34a',
+      recurrence: { frequency: 'daily', interval: 2, count: 10 }
+    }
+  ]
+  return <Schedule events={events} height={380} startScrollHour={8} />
+}
+`}
+/>
+
+<Playground
+  title="Resources"
+  desc="With `resources`, the day view has a column per resource: a room, a person or a machine. An event goes in the column of its `resourceId`, with the color of the resource when it has none, and `onSlotClick` also reports the resource."
+  scope={{ Schedule }}
+  code={`
+() => {
+  const resources = [
+    { id: 'a', title: 'Room A' },
+    { id: 'b', title: 'Room B', color: '#16a34a' },
+    { id: 'c', title: 'Room C', color: '#8b5cf6' }
+  ]
+  const at = (hour) => {
+    const d = new Date()
+    d.setHours(hour, 0, 0, 0)
+    return d
+  }
+  const [events, setEvents] = React.useState([
+    { id: 1, title: 'Interview', start: at(9), end: at(10), resourceId: 'a' },
+    { id: 2, title: 'Planning', start: at(9), end: at(11), resourceId: 'b' },
+    { id: 3, title: 'Workshop', start: at(13), end: at(15), resourceId: 'c' }
+  ])
+  return (
+    <Schedule
+      initialView="day"
+      resources={resources}
+      events={events}
+      height={380}
+      startScrollHour={8}
+      onSlotClick={(start, end, resourceId) =>
+        setEvents([...events, { id: events.length + 1, title: 'Booked', start, end, resourceId }])
+      }
+    />
+  )
+}
+`}
+/>
+
+<Playground
   title="Create and open events"
   desc="With `onSlotClick`, each hour is a button that reports its start and end. `onEventClick` reports the event."
   scope={{ Schedule }}
@@ -114,6 +185,7 @@ A calendar of events, by day, week, month, agenda or year. Events sit on a grid 
 | Attribute | Description | Type | Accepted values | Default |
 | --- | --- | --- | --- | --- |
 | **events** | what to show | `ScheduleEvent[]` | [ScheduleEvent](#scheduleevent) | `[]` |
+| **resources** | columns of the day view, one per resource | `ScheduleResource[]` | [ScheduleResource](#scheduleresource) | `[]` |
 | **view** | the view, to control it | `string` | `'day', 'week', 'month', 'agenda', 'year'` | - |
 | **initialView** | the view at the start | `string` | `'day', 'week', 'month', 'agenda', 'year'` | `week` |
 | **onViewChange** | called with the new view | `(view: ScheduleView) => void` | - | - |
@@ -134,7 +206,7 @@ A calendar of events, by day, week, month, agenda or year. Events sit on a grid 
 | **getNow** | where the current time comes from | `() => Date` | - | the clock |
 | **labels** | texts of the header and the buttons | `Partial<ScheduleLabels>` | [ScheduleLabels](#schedulelabels) | English |
 | **onEventClick** | called when an event is clicked | `(event: ScheduleEvent) => void` | - | - |
-| **onSlotClick** | called with the start and the end of a slot, and turns the slots into buttons | `(start: Date, end: Date) => void` | - | - |
+| **onSlotClick** | called with the start and the end of a slot, and its resource in the day view with resources; turns the slots into buttons | `(start: Date, end: Date, resourceId?: string \| number) => void` | - | - |
 | **onDayClick** | called when a day number is clicked, which also opens that day | `(date: Date) => void` | - | - |
 | **...** | native props, passed to the root | `HTMLAttributes` | `'aria-label', 'className', ...` | - |
 
@@ -149,6 +221,33 @@ type ScheduleEvent = {
   color?: string // any CSS color, the theme primary when missing
   allDay?: boolean // events of a day or more also go to the all-day row
   payload?: unknown // your own data
+  recurrence?: ScheduleRecurrence // repeats the event
+  resourceId?: string | number // its column in the day view with resources
+}
+```
+
+<Attributes.Title>ScheduleRecurrence</Attributes.Title>
+
+```ts
+type ScheduleRecurrence = {
+  frequency: 'daily' | 'weekly' | 'monthly' | 'yearly'
+  interval?: number // every this many days, weeks, months or years, 1 by default
+  weekdays?: number[] // weekly only, 0 is Sunday; the weekday of start by default
+  until?: Date // the last day an occurrence can start on
+  count?: number // the most occurrences, the first one included
+  exclude?: Date[] // days with no occurrence
+}
+```
+
+A monthly event on the 31st skips the months without one, and a yearly one on February 29 shows only in leap years.
+
+<Attributes.Title>ScheduleResource</Attributes.Title>
+
+```ts
+type ScheduleResource = {
+  id: string | number
+  title: string
+  color?: string // for its events that have no color
 }
 ```
 

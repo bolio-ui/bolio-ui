@@ -96,6 +96,15 @@
   color: var(--schedule-muted-color);
 }
 
+.resource {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.875em;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .dayNumber {
   min-width: 2em;
   height: 2em;

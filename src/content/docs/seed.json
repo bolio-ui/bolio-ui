@@ -11514,6 +11514,18 @@
   },
   {
     "head": "Schedule",
+    "title": "Schedule Recurring events",
+    "component": false,
+    "path": "/docs/components/schedule#recurring-events"
+  },
+  {
+    "head": "Schedule",
+    "title": "Schedule Resources",
+    "component": false,
+    "path": "/docs/components/schedule#resources"
+  },
+  {
+    "head": "Schedule",
     "title": "Schedule Create and open events",
     "component": false,
     "path": "/docs/components/schedule#create-and-open-events"
@@ -11535,6 +11547,18 @@
     "title": "ScheduleEvent",
     "component": false,
     "path": "/docs/components/schedule#scheduleevent"
+  },
+  {
+    "head": "Schedule",
+    "title": "ScheduleRecurrence",
+    "component": false,
+    "path": "/docs/components/schedule#schedulerecurrence"
+  },
+  {
+    "head": "Schedule",
+    "title": "ScheduleResource",
+    "component": false,
+    "path": "/docs/components/schedule#scheduleresource"
   },
   {
     "head": "Schedule",

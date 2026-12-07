@@ -384,7 +384,9 @@ export type {
   ScheduleProps,
   ScheduleView,
   ScheduleLabels,
-  ScheduleEvent
+  ScheduleEvent,
+  ScheduleRecurrence,
+  ScheduleResource
 } from './Schedule'
 
 export { default as Section } from './Section'

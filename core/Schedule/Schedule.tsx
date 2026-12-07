@@ -10,6 +10,7 @@ import {
 } from '../Calendar/date-utils'
 import {
   byStart,
+  expandRecurring,
   isAllDay,
   layoutColumns,
   minutesOf,
@@ -17,7 +18,7 @@ import {
   segmentOn,
   startOfWeek
 } from './schedule-utils'
-import type { ScheduleEvent } from './schedule-utils'
+import type { ScheduleEvent, ScheduleResource } from './schedule-utils'
 import useGridFocus from './use-grid-focus'
 import styles from './Schedule.module.css'
 
@@ -60,6 +61,8 @@ const defaultLabels: ScheduleLabels = {
 
 interface Props {
   events?: ScheduleEvent[]
+  // the day view gives each one its own column
+  resources?: ScheduleResource[]
   view?: ScheduleView
   initialView?: ScheduleView
   onViewChange?: (view: ScheduleView) => void
@@ -80,7 +83,7 @@ interface Props {
   getNow?: () => Date
   labels?: Partial<ScheduleLabels>
   onEventClick?: (event: ScheduleEvent) => void
-  onSlotClick?: (start: Date, end: Date) => void
+  onSlotClick?: (start: Date, end: Date, resourceId?: string | number) => void
   onDayClick?: (date: Date) => void
   className?: string
 }
@@ -94,6 +97,7 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
   (
     {
       events = [],
+      resources = [],
       view: customView,
       initialView = 'week',
       onViewChange,
@@ -236,7 +240,34 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
       if (onDayClick) onDayClick(day)
     }
 
-    const sorted = useMemo(() => [...events].sort(byStart), [events])
+    // only the occurrences of repeating events that the view shows
+    const [rangeStart, rangeEnd] =
+      view === 'year'
+        ? [
+            new Date(date.getFullYear(), 0, 1),
+            new Date(date.getFullYear() + 1, 0, 1)
+          ]
+        : view === 'agenda'
+          ? [
+              new Date(date.getFullYear(), date.getMonth(), 1),
+              new Date(date.getFullYear(), date.getMonth() + 1, 1)
+            ]
+          : [days[0], addDays(days[days.length - 1], 1)]
+    const fromTime = rangeStart.getTime()
+    const toTime = rangeEnd.getTime()
+    const sorted = useMemo(
+      () =>
+        expandRecurring(events, new Date(fromTime), new Date(toTime)).sort(
+          byStart
+        ),
+      [events, fromTime, toTime]
+    )
+    const keyOf = (event: ScheduleEvent) =>
+      event.recurrence ? `${event.id}-${event.start.getTime()}` : event.id
+    const colorOf = (event: ScheduleEvent) =>
+      event.color ||
+      (resources.find((resource) => resource.id === event.resourceId) || {})
+        .color
     const timeRange = (event: ScheduleEvent) =>
       isAllDay(event)
         ? labels.allDay
@@ -247,7 +278,12 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
     const palette = theme.palette
     const rootStyle = {
       '--schedule-slot-height': `${slotHeight}px`,
-      '--schedule-columns': view === 'month' ? 7 : days.length,
+      '--schedule-columns':
+        view === 'month'
+          ? 7
+          : view === 'day' && resources.length > 0
+            ? resources.length
+            : days.length,
       '--schedule-bg': palette.background,
       '--schedule-text-color': palette.foreground,
       '--schedule-muted-color': palette.accents_5,
@@ -266,12 +302,14 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
 
     const chip = (event: ScheduleEvent, compact = false) => (
       <button
-        key={event.id}
+        key={keyOf(event)}
         type="button"
         className={joinClasses(styles.event, { [styles.compact]: compact })}
         style={
-          event.color
-            ? ({ '--schedule-event-color': event.color } as React.CSSProperties)
+          colorOf(event)
+            ? ({
+                '--schedule-event-color': colorOf(event)
+              } as React.CSSProperties)
             : undefined
         }
         aria-label={eventLabel(event)}
@@ -295,7 +333,23 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
     const slotsPerDay = Math.floor(
       ((endHour - startHour) * 60) / intervalMinutes
     )
-    const slotGrid = useGridFocus(slotsPerDay, days.length, 'column')
+    // the day view with resources has a column per resource, any other time
+    // view a column per day
+    const columns: Array<{ day: Date; resource?: ScheduleResource }> =
+      view === 'day' && resources.length > 0
+        ? resources.map((resource) => ({ day: date, resource }))
+        : days.map((day) => ({ day }))
+    const inColumn = (
+      event: ScheduleEvent,
+      column: { day: Date; resource?: ScheduleResource }
+    ) =>
+      overlapsDay(event, column.day) &&
+      (!column.resource || event.resourceId === column.resource.id)
+    const columnLabel = (column: { day: Date; resource?: ScheduleResource }) =>
+      column.resource
+        ? `${column.resource.title}, ${formats.long.format(column.day)}`
+        : formats.long.format(column.day)
+    const slotGrid = useGridFocus(slotsPerDay, columns.length, 'column')
     const dayGrid = useGridFocus(Math.ceil(days.length / 7), 7, 'row')
     const body = useRef<HTMLDivElement>(null)
 
@@ -307,8 +361,8 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
       )
     }, [view, startScrollHour, startHour, slotHeight])
 
-    const allDayByDay = days.map((day) =>
-      sorted.filter((event) => isAllDay(event) && overlapsDay(event, day))
+    const allDayByDay = columns.map((column) =>
+      sorted.filter((event) => isAllDay(event) && inColumn(event, column))
     )
     const hasAllDay = allDayByDay.some((list) => list.length > 0)
 
@@ -316,33 +370,44 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
       <>
         <div className={styles.head}>
           <div className={styles.corner} />
-          {days.map((day) => (
-            <div
-              key={day.getTime()}
-              className={joinClasses(styles.dayHead, {
-                [styles.today]: isSameDay(day, now)
-              })}
-            >
-              <span className={styles.weekday}>
-                {formats.weekday.format(day)}
-              </span>
-              <button
-                type="button"
-                className={styles.dayNumber}
-                aria-label={formats.long.format(day)}
-                aria-current={isSameDay(day, now) ? 'date' : undefined}
-                onClick={() => openDay(day)}
+          {columns.map(({ day, resource }) =>
+            resource ? (
+              <div key={resource.id} className={styles.dayHead}>
+                <span className={styles.resource}>{resource.title}</span>
+              </div>
+            ) : (
+              <div
+                key={day.getTime()}
+                className={joinClasses(styles.dayHead, {
+                  [styles.today]: isSameDay(day, now)
+                })}
               >
-                {day.getDate()}
-              </button>
-            </div>
-          ))}
+                <span className={styles.weekday}>
+                  {formats.weekday.format(day)}
+                </span>
+                <button
+                  type="button"
+                  className={styles.dayNumber}
+                  aria-label={formats.long.format(day)}
+                  aria-current={isSameDay(day, now) ? 'date' : undefined}
+                  onClick={() => openDay(day)}
+                >
+                  {day.getDate()}
+                </button>
+              </div>
+            )
+          )}
         </div>
         {hasAllDay && (
           <div className={styles.allDay}>
             <div className={styles.corner}>{labels.allDay}</div>
-            {days.map((day, index) => (
-              <div key={day.getTime()} className={styles.allDayCell}>
+            {columns.map((column, index) => (
+              <div
+                key={
+                  column.resource ? column.resource.id : column.day.getTime()
+                }
+                className={styles.allDayCell}
+              >
                 {allDayByDay[index].map((event) => chip(event))}
               </div>
             ))}
@@ -362,9 +427,10 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
                 </div>
               ))}
             </div>
-            {days.map((day, columnIndex) => {
+            {columns.map((column, columnIndex) => {
+              const { day, resource } = column
               const timed = sorted.filter(
-                (event) => !isAllDay(event) && overlapsDay(event, day)
+                (event) => !isAllDay(event) && inColumn(event, column)
               )
               const segments = timed
                 .map((event) => ({ event, ...segmentOn(event, day) }))
@@ -375,10 +441,10 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
               const layout = layoutColumns(segments)
               return (
                 <div
-                  key={day.getTime()}
+                  key={resource ? resource.id : day.getTime()}
                   className={styles.column}
                   role="group"
-                  aria-label={formats.long.format(day)}
+                  aria-label={columnLabel(column)}
                 >
                   {onSlotClick &&
                     Array.from({ length: slotsPerDay }, (_, slot) => {
@@ -404,10 +470,14 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
                             height: (intervalMinutes / 60) * slotHeight
                           }}
                           tabIndex={slotGrid.tabIndex(slot, columnIndex)}
-                          aria-label={`${formats.long.format(day)}, ${formats.time.format(start)}`}
+                          aria-label={`${columnLabel(column)}, ${formats.time.format(start)}`}
                           onFocus={slotGrid.onFocus(slot, columnIndex)}
                           onKeyDown={slotGrid.onKeyDown(slot, columnIndex)}
-                          onClick={() => onSlotClick(start, end)}
+                          onClick={() =>
+                            resource
+                              ? onSlotClick(start, end, resource.id)
+                              : onSlotClick(start, end)
+                          }
                         />
                       )
                     })}
@@ -415,10 +485,11 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
                     const top = Math.max(item.start - startHour * 60, 0)
                     const bottom =
                       Math.min(item.end, endHour * 60) - startHour * 60
-                    const { column, columns } = layout[index]
+                    const slot = layout[index]
+                    const color = colorOf(item.event)
                     return (
                       <button
-                        key={item.event.id}
+                        key={keyOf(item.event)}
                         type="button"
                         className={styles.block}
                         style={
@@ -428,10 +499,10 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
                               ((bottom - top) / 60) * slotHeight,
                               MIN_EVENT_HEIGHT
                             ),
-                            insetInlineStart: `${(column / columns) * 100}%`,
-                            width: `${100 / columns}%`,
-                            ...(item.event.color
-                              ? { '--schedule-event-color': item.event.color }
+                            insetInlineStart: `${(slot.column / slot.columns) * 100}%`,
+                            width: `${100 / slot.columns}%`,
+                            ...(color
+                              ? { '--schedule-event-color': color }
                               : {})
                           } as React.CSSProperties
                         }
