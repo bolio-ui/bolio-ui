@@ -251,7 +251,9 @@ const RichTextEditorComponent = React.forwardRef<
           saved.endOffset
         ]
         wrapped.forEach((list) =>
-          list.parentElement?.replaceWith(...list.parentElement.childNodes)
+          list.parentElement?.replaceWith(
+            ...Array.from(list.parentElement.childNodes)
+          )
         )
         if (selection && points) {
           const next = document.createRange()
