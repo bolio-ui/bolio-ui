@@ -251,6 +251,9 @@ export type { PromptInputProps } from './PromptInput'
 export { default as RangeSlider } from './RangeSlider'
 export type { RangeSliderProps, RangeSliderValue } from './RangeSlider'
 
+export { default as RichTextEditor } from './RichTextEditor'
+export type { RichTextEditorProps, RichTextControl } from './RichTextEditor'
+
 export { default as ScrollShadow } from './ScrollShadow'
 export type { ScrollShadowProps } from './ScrollShadow'
 

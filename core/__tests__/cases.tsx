@@ -25,6 +25,7 @@ const {
   NavigationMenu,
   PromptInput,
   RangeSlider,
+  RichTextEditor,
   ScrollShadow,
   SunburstChart,
   ThemeIcon,
@@ -663,6 +664,7 @@ export const cases: Array<[string, () => React.ReactElement]> = [
     'Kanban',
     () => <Kanban initialValue={[{ id: 'a', title: 'To do', cards: [] }]} />
   ],
+  ['RichTextEditor', () => <RichTextEditor initialValue="<p>Hello</p>" />],
   ['Alert', () => <Alert title="Heads up">Your trial ends soon.</Alert>],
   [
     'Chip',
