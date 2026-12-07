@@ -1,6 +1,7 @@
 import React from 'react'
 import { Section, Text, Container, Grid, Row, Link, useTheme } from 'core'
 import { Github, Instagram, Twitter } from '@bolio-ui/icons'
+import { track } from 'src/utils/gtag'
 import Logo from 'src/components/Logo'
 import FooterMeta from './FooterMeta'
 import styles from './Footer.module.css'
@@ -56,6 +57,7 @@ function Footer() {
                     href={href}
                     target="_blank"
                     rel="noopener"
+                    onClick={() => track('social_click', { network: label })}
                     aria-label={`Link to ${label} Bolio UI`}
                   >
                     <Icon fontSize={15} />
