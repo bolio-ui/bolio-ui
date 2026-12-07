@@ -665,6 +665,11 @@ export const components = [
     tag: 'New'
   },
   {
+    name: 'Kanban',
+    url: '/docs/components/kanban',
+    tag: 'New'
+  },
+  {
     name: 'LineChart',
     url: '/docs/components/line-chart',
     tag: 'New'
