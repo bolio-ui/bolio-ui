@@ -1192,6 +1192,47 @@
     "path": "/docs/components/cascader#accessibility"
   },
   {
+    "title": "ChatMessage",
+    "component": true,
+    "path": "/docs/components/chat-message"
+  },
+  {
+    "head": "ChatMessage",
+    "title": "ChatMessage General",
+    "component": false,
+    "path": "/docs/components/chat-message#general"
+  },
+  {
+    "head": "ChatMessage",
+    "title": "ChatMessage Waiting for the answer",
+    "component": false,
+    "path": "/docs/components/chat-message#waiting-for-the-answer"
+  },
+  {
+    "head": "ChatMessage",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/chat-message#apis"
+  },
+  {
+    "head": "ChatMessage",
+    "title": "ChatMessage Props",
+    "component": false,
+    "path": "/docs/components/chat-message#chatmessage.props"
+  },
+  {
+    "head": "ChatMessage",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/chat-message#ref"
+  },
+  {
+    "head": "ChatMessage",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/chat-message#accessibility"
+  },
+  {
     "title": "Checkbox",
     "component": true,
     "path": "/docs/components/checkbox"
@@ -4891,6 +4932,53 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/progress#accessibility"
+  },
+  {
+    "title": "PromptInput",
+    "component": true,
+    "path": "/docs/components/prompt-input"
+  },
+  {
+    "head": "PromptInput",
+    "title": "PromptInput General",
+    "component": false,
+    "path": "/docs/components/prompt-input#general"
+  },
+  {
+    "head": "PromptInput",
+    "title": "PromptInput Streaming",
+    "component": false,
+    "path": "/docs/components/prompt-input#streaming"
+  },
+  {
+    "head": "PromptInput",
+    "title": "PromptInput Suggestions",
+    "component": false,
+    "path": "/docs/components/prompt-input#suggestions"
+  },
+  {
+    "head": "PromptInput",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/prompt-input#apis"
+  },
+  {
+    "head": "PromptInput",
+    "title": "PromptInput Props",
+    "component": false,
+    "path": "/docs/components/prompt-input#promptinput.props"
+  },
+  {
+    "head": "PromptInput",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/prompt-input#ref"
+  },
+  {
+    "head": "PromptInput",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/prompt-input#accessibility"
   },
   {
     "title": "QuarterPicker",

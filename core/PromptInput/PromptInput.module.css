@@ -1,0 +1,10 @@
+.prompt {
+  display: flex;
+  gap: 0.5em;
+  align-items: flex-end;
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+}
