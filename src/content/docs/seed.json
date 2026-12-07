@@ -2957,6 +2957,41 @@
     "path": "/docs/components/file-button#ref"
   },
   {
+    "title": "FloatingIndicator",
+    "component": true,
+    "path": "/docs/components/floating-indicator"
+  },
+  {
+    "head": "FloatingIndicator",
+    "title": "FloatingIndicator General",
+    "component": false,
+    "path": "/docs/components/floating-indicator#general"
+  },
+  {
+    "head": "FloatingIndicator",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/floating-indicator#apis"
+  },
+  {
+    "head": "FloatingIndicator",
+    "title": "FloatingIndicator Props",
+    "component": false,
+    "path": "/docs/components/floating-indicator#floatingindicator.props"
+  },
+  {
+    "head": "FloatingIndicator",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/floating-indicator#ref"
+  },
+  {
+    "head": "FloatingIndicator",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/floating-indicator#accessibility"
+  },
+  {
     "title": "FunnelChart",
     "component": true,
     "path": "/docs/components/funnel-chart"

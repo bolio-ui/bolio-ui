@@ -54,6 +54,7 @@ export const CORE_EXPORT_NAMES = new Set([
   'Fieldset',
   'FileButton',
   'FileInput',
+  'FloatingIndicator',
   'GaugeChart',
   'Grid',
   'Heatmap',

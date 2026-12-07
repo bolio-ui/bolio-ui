@@ -942,6 +942,11 @@ export const components = [
     tag: 'Updated'
   },
   {
+    name: 'FloatingIndicator',
+    url: '/docs/components/floating-indicator',
+    tag: 'New'
+  },
+  {
     name: 'Menubar',
     url: '/docs/components/menubar',
     tag: 'New'

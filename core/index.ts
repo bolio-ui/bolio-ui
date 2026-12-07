@@ -173,6 +173,9 @@ export type {
   FieldsetContentProps
 } from './Fieldset'
 
+export { default as FloatingIndicator } from './FloatingIndicator'
+export type { FloatingIndicatorProps } from './FloatingIndicator'
+
 export { default as Grid } from './Grid'
 export type { GridProps, GridContainerProps } from './Grid'
 

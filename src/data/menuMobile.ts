@@ -452,6 +452,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'FloatingIndicator',
+            url: '/docs/components/floating-indicator',
+            group: 'Components'
+          },
+          {
             name: 'HueSlider',
             url: '/docs/components/hue-slider',
             group: 'Components'

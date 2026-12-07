@@ -1,0 +1,76 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { FloatingIndicator, useTheme } from 'core'
+
+export const meta = {
+  title: 'FloatingIndicator',
+  description: 'A highlight that slides to the active item of your own tabs, filters or menus.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 156
+}
+
+## FloatingIndicator
+
+A highlight that slides to the active item of a row you build yourself, such as tabs, filters or a menu. Pass the active element in `target` and the element around the items in `parent`. It follows the target when it moves or changes size, and does not move when the system asks for reduced motion.
+
+<Playground
+  desc="The parent needs `position: relative`, and the items sit above the indicator with `position: relative` and `z-index: 1`. Keep each element with a callback ref, so a change of element draws again."
+  scope={{ FloatingIndicator, useTheme }}
+  code={`
+() => {
+  const theme = useTheme()
+  const items = ['Day', 'Week', 'Month', 'Year']
+  const [parent, setParent] = React.useState(null)
+  const [buttons, setButtons] = React.useState({})
+  const [active, setActive] = React.useState('Day')
+  return (
+    <div
+      ref={setParent}
+      role="group"
+      aria-label="View"
+      style={{ position: 'relative', display: 'inline-flex', padding: 4, borderRadius: theme.layout.radius, background: theme.palette.accents_2 }}
+    >
+      {items.map((item) => (
+        <button
+          key={item}
+          type="button"
+          aria-pressed={active === item}
+          ref={(node) => {
+            if (node && buttons[item] !== node) setButtons((all) => ({ ...all, [item]: node }))
+          }}
+          onClick={() => setActive(item)}
+          style={{ position: 'relative', zIndex: 1, padding: '6px 14px', border: 0, background: 'none', color: theme.palette.foreground, font: 'inherit', cursor: 'pointer' }}
+        >
+          {item}
+        </button>
+      ))}
+      <FloatingIndicator target={buttons[active] || null} parent={parent} />
+    </div>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/floating-indicator.mdx">
+<Attributes.Title>FloatingIndicator.Props</Attributes.Title>
+
+| Attribute    | Description                                      | Type                  | Accepted values | Default |
+| ------------ | ------------------------------------------------ | --------------------- | --------------- | ------- |
+| **target**   | the element to cover                             | `HTMLElement \| null` | -               | -       |
+| **parent**   | the element the indicator is placed in           | `HTMLElement \| null` | -               | -       |
+| **duration** | length of the move in milliseconds               | `number`              | -               | `200`   |
+| ...          | native props of `span`, such as `className` and `style` to change the color | `HTMLAttributes` | - | -   |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `span` of the indicator. With no target, nothing renders.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The indicator is decorative and has `aria-hidden`. Tell the active item with the semantics of the items, such as `aria-pressed`, `aria-selected` or `aria-current`.
+- • With reduced motion on, the indicator jumps to the new item without sliding.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

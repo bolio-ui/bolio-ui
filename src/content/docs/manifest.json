@@ -282,6 +282,11 @@
               "path": "/docs/components/file-button.mdx"
             },
             {
+              "title": "FloatingIndicator",
+              "keywords": "floating indicator, active indicator, tabs, slide, highlight, animation, bolio ui",
+              "path": "/docs/components/floating-indicator.mdx"
+            },
+            {
               "title": "HueSlider",
               "keywords": "hue slider, hue, color, slider, color picker, bolio ui",
               "path": "/docs/components/hue-slider.mdx"
