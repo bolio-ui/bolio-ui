@@ -1,0 +1,55 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { HueSlider, Text } from 'core'
+
+export const meta = {
+  title: 'HueSlider',
+  description: 'A bar to choose the hue of a color, from 0 to 360 degrees.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 153
+}
+
+## HueSlider
+
+A bar to choose the hue of a color, from 0 to 360 degrees. It is a native `range` input, so the keys of the browser work. See <a href="/docs/components/color-area">ColorArea</a> for a picker built from the pieces.
+
+<Playground
+  desc="`onChange` receives the hue in degrees."
+  scope={{ HueSlider, Text }}
+  code={`
+() => {
+  const [hue, setHue] = React.useState(210)
+  return (
+    <>
+      <HueSlider value={hue} onChange={setHue} />
+      <Text p small>{hue} degrees</Text>
+    </>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/hue-slider.mdx">
+<Attributes.Title>HueSlider.Props</Attributes.Title>
+
+| Attribute        | Description                          | Type                    | Accepted values | Default  |
+| ---------------- | ------------------------------------ | ----------------------- | --------------- | -------- |
+| **value**        | the hue, from 0 to 360               | `number`                | -               | -        |
+| **initialValue** | the hue of an uncontrolled slider    | `number`                | -               | `0`      |
+| **onChange**     | called with the hue                  | `(hue: number) => void` | -               | -        |
+| **disabled**     | blocks the slider                    | `boolean`               | -               | `false`  |
+| **label**        | accessible name                      | `string`                | -               | `'Hue'`  |
+| ...              | native props of `input`, scale props such as `width` | `InputHTMLAttributes` | - | -     |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `input`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • It is a native `range` input named by `label`, and screen readers hear the value in degrees.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

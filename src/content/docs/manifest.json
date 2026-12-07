@@ -217,6 +217,11 @@
               "path": "/docs/components/affix.mdx"
             },
             {
+              "title": "AlphaSlider",
+              "keywords": "alpha slider, opacity, transparency, color, slider, bolio ui",
+              "path": "/docs/components/alpha-slider.mdx"
+            },
+            {
               "title": "AppShell",
               "keywords": "app shell, layout, header, navbar, sidebar, aside, footer, main, dashboard",
               "path": "/docs/components/app-shell.mdx"
@@ -242,6 +247,16 @@
               "path": "/docs/components/chip.mdx"
             },
             {
+              "title": "ColorArea",
+              "keywords": "color area, saturation, brightness, color picker, color, bolio ui",
+              "path": "/docs/components/color-area.mdx"
+            },
+            {
+              "title": "ColorSwatchPicker",
+              "keywords": "color swatch picker, swatches, colors, palette, choose color, bolio ui",
+              "path": "/docs/components/color-swatch-picker.mdx"
+            },
+            {
               "title": "CompareSlider",
               "keywords": "compare slider, before after, image comparison, divider, slider, reveal, bolio ui",
               "path": "/docs/components/compare-slider.mdx"
@@ -265,6 +280,11 @@
               "title": "FileButton",
               "keywords": "file button, upload, file picker, input file, accept, multiple, camera, bolio ui",
               "path": "/docs/components/file-button.mdx"
+            },
+            {
+              "title": "HueSlider",
+              "keywords": "hue slider, hue, color, slider, color picker, bolio ui",
+              "path": "/docs/components/hue-slider.mdx"
             },
             {
               "title": "JsonInput",

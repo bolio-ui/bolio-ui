@@ -1,0 +1,56 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { AlphaSlider, Text } from 'core'
+
+export const meta = {
+  title: 'AlphaSlider',
+  description: 'A bar to choose the opacity of a color, from transparent to solid.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 154
+}
+
+## AlphaSlider
+
+A bar to choose the opacity of a color, from 0 to 1, over a checkerboard that shows the transparency. Pass the color in `color` so the bar fades to it. See <a href="/docs/components/color-area">ColorArea</a> for a picker built from the pieces.
+
+<Playground
+  desc="`onChange` receives the opacity from 0 to 1."
+  scope={{ AlphaSlider, Text }}
+  code={`
+() => {
+  const [alpha, setAlpha] = React.useState(0.6)
+  return (
+    <>
+      <AlphaSlider color="#7928ca" value={alpha} onChange={setAlpha} />
+      <Text p small>{Math.round(alpha * 100)}% opacity</Text>
+    </>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/alpha-slider.mdx">
+<Attributes.Title>AlphaSlider.Props</Attributes.Title>
+
+| Attribute        | Description                            | Type                      | Accepted values | Default     |
+| ---------------- | -------------------------------------- | ------------------------- | --------------- | ----------- |
+| **value**        | the opacity, from 0 to 1               | `number`                  | -               | -           |
+| **initialValue** | the opacity of an uncontrolled slider  | `number`                  | -               | `1`         |
+| **onChange**     | called with the opacity                | `(alpha: number) => void` | -               | -           |
+| **color**        | the color the bar fades to             | `string`                  | -               | `'#000000'` |
+| **disabled**     | blocks the slider                      | `boolean`                 | -               | `false`     |
+| **label**        | accessible name                        | `string`                  | -               | `'Opacity'` |
+| ...              | native props of `input`, scale props such as `width` | `InputHTMLAttributes` | - | -      |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `input`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • It is a native `range` input named by `label`, and screen readers hear the value as a percentage.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

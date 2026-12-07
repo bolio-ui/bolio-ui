@@ -182,6 +182,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'AlphaSlider',
+            url: '/docs/components/alpha-slider',
+            group: 'Components'
+          },
+          {
             name: 'AppShell',
             url: '/docs/components/app-shell',
             group: 'Components'
@@ -292,6 +297,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'ColorArea',
+            url: '/docs/components/color-area',
+            group: 'Components'
+          },
+          {
             name: 'ColorSwatch',
             url: '/docs/components/color-swatch',
             group: 'Components'
@@ -339,6 +349,11 @@ export const menuMobile = [
           {
             name: 'Color Picker',
             url: '/docs/components/color-picker',
+            group: 'Components'
+          },
+          {
+            name: 'ColorSwatchPicker',
+            url: '/docs/components/color-swatch-picker',
             group: 'Components'
           },
           {
@@ -434,6 +449,11 @@ export const menuMobile = [
           {
             name: 'Flex',
             url: '/docs/components/flex',
+            group: 'Components'
+          },
+          {
+            name: 'HueSlider',
+            url: '/docs/components/hue-slider',
             group: 'Components'
           },
           {

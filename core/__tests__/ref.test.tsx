@@ -6,6 +6,7 @@ import type { AnyElement } from '../utils/types'
 const {
   Affix,
   Alert,
+  AlphaSlider,
   AngleSlider,
   AspectRatio,
   BolioUIProvider,
@@ -15,10 +16,13 @@ const {
   BarsList,
   BulletChart,
   ChatMessage,
+  ColorArea,
+  ColorSwatchPicker,
   CompareSlider,
   DataGrid,
   Field,
   FileButton,
+  HueSlider,
   JsonInput,
   Kanban,
   MaskInput,
@@ -641,6 +645,15 @@ const cases: Array<[string, (ref: Ref) => React.ReactElement, string?]> = [
       />
     ),
     'NAV'
+  ],
+  ['ColorArea', (ref) => <ColorArea ref={ref} />],
+  ['HueSlider', (ref) => <HueSlider ref={ref} />, 'INPUT'],
+  ['AlphaSlider', (ref) => <AlphaSlider ref={ref} />, 'INPUT'],
+  [
+    'ColorSwatchPicker',
+    (ref) => (
+      <ColorSwatchPicker ref={ref} aria-label="Color" colors={['#0070f3']} />
+    )
   ],
   ['Alert', (ref) => <Alert ref={ref}>Your trial ends soon.</Alert>],
   ['Chip', (ref) => <Chip ref={ref}>React</Chip>, 'INPUT'],

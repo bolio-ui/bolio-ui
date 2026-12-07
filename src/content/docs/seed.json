@@ -1,5 +1,40 @@
 [
   {
+    "title": "AlphaSlider",
+    "component": true,
+    "path": "/docs/components/alpha-slider"
+  },
+  {
+    "head": "AlphaSlider",
+    "title": "AlphaSlider General",
+    "component": false,
+    "path": "/docs/components/alpha-slider#general"
+  },
+  {
+    "head": "AlphaSlider",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/alpha-slider#apis"
+  },
+  {
+    "head": "AlphaSlider",
+    "title": "AlphaSlider Props",
+    "component": false,
+    "path": "/docs/components/alpha-slider#alphaslider.props"
+  },
+  {
+    "head": "AlphaSlider",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/alpha-slider#ref"
+  },
+  {
+    "head": "AlphaSlider",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/alpha-slider#accessibility"
+  },
+  {
     "title": "AngleSlider",
     "component": true,
     "path": "/docs/components/angle-slider"
@@ -1664,6 +1699,82 @@
     "path": "/docs/components/autocomplete#accessibility"
   },
   {
+    "title": "ColorArea",
+    "component": true,
+    "path": "/docs/components/color-area"
+  },
+  {
+    "head": "ColorArea",
+    "title": "ColorArea General",
+    "component": false,
+    "path": "/docs/components/color-area#general"
+  },
+  {
+    "head": "ColorArea",
+    "title": "ColorArea With a hue slider",
+    "component": false,
+    "path": "/docs/components/color-area#with-a-hue-slider"
+  },
+  {
+    "head": "ColorArea",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/color-area#apis"
+  },
+  {
+    "head": "ColorArea",
+    "title": "ColorArea Props",
+    "component": false,
+    "path": "/docs/components/color-area#colorarea.props"
+  },
+  {
+    "head": "ColorArea",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/color-area#ref"
+  },
+  {
+    "head": "ColorArea",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/color-area#accessibility"
+  },
+  {
+    "title": "ColorSwatchPicker",
+    "component": true,
+    "path": "/docs/components/color-swatch-picker"
+  },
+  {
+    "head": "ColorSwatchPicker",
+    "title": "ColorSwatchPicker General",
+    "component": false,
+    "path": "/docs/components/color-swatch-picker#general"
+  },
+  {
+    "head": "ColorSwatchPicker",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/color-swatch-picker#apis"
+  },
+  {
+    "head": "ColorSwatchPicker",
+    "title": "ColorSwatchPicker Props",
+    "component": false,
+    "path": "/docs/components/color-swatch-picker#colorswatchpicker.props"
+  },
+  {
+    "head": "ColorSwatchPicker",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/color-swatch-picker#ref"
+  },
+  {
+    "head": "ColorSwatchPicker",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/color-swatch-picker#accessibility"
+  },
+  {
     "title": "Combobox",
     "component": true,
     "path": "/docs/components/combobox"
@@ -3115,6 +3226,41 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/heatmap#accessibility"
+  },
+  {
+    "title": "HueSlider",
+    "component": true,
+    "path": "/docs/components/hue-slider"
+  },
+  {
+    "head": "HueSlider",
+    "title": "HueSlider General",
+    "component": false,
+    "path": "/docs/components/hue-slider#general"
+  },
+  {
+    "head": "HueSlider",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/hue-slider#apis"
+  },
+  {
+    "head": "HueSlider",
+    "title": "HueSlider Props",
+    "component": false,
+    "path": "/docs/components/hue-slider#hueslider.props"
+  },
+  {
+    "head": "HueSlider",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/hue-slider#ref"
+  },
+  {
+    "head": "HueSlider",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/hue-slider#accessibility"
   },
   {
     "title": "Icons",

@@ -5,6 +5,7 @@ import * as Bolio from '..'
 const {
   Affix,
   Alert,
+  AlphaSlider,
   AngleSlider,
   AspectRatio,
   Autocomplete,
@@ -13,11 +14,14 @@ const {
   BarsList,
   BulletChart,
   ChatMessage,
+  ColorArea,
+  ColorSwatchPicker,
   CompareSlider,
   DataGrid,
   DownloadTrigger,
   Field,
   FileButton,
+  HueSlider,
   JsonInput,
   Kanban,
   MaskInput,
@@ -685,6 +689,15 @@ export const cases: Array<[string, () => React.ReactElement]> = [
     'TableOfContents',
     () => (
       <TableOfContents headings={[{ id: 'a', label: 'Install', level: 2 }]} />
+    )
+  ],
+  ['ColorArea', () => <ColorArea initialValue="#0070f3" />],
+  ['HueSlider', () => <HueSlider initialValue={210} />],
+  ['AlphaSlider', () => <AlphaSlider color="#0070f3" />],
+  [
+    'ColorSwatchPicker',
+    () => (
+      <ColorSwatchPicker aria-label="Color" colors={['#0070f3', '#ff0080']} />
     )
   ],
   ['Alert', () => <Alert title="Heads up">Your trial ends soon.</Alert>],

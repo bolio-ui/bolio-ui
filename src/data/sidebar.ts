@@ -380,6 +380,11 @@ export const components = [
     icon: 'Edit3'
   },
   {
+    name: 'AlphaSlider',
+    url: '/docs/components/alpha-slider',
+    tag: 'New'
+  },
+  {
     name: 'AngleSlider',
     url: '/docs/components/angle-slider',
     tag: 'New'
@@ -400,6 +405,11 @@ export const components = [
     tag: 'Updated'
   },
   {
+    name: 'ColorArea',
+    url: '/docs/components/color-area',
+    tag: 'New'
+  },
+  {
     name: 'Color Input',
     url: '/docs/components/color-input',
     tag: 'New'
@@ -410,6 +420,11 @@ export const components = [
     tag: 'New'
   },
   {
+    name: 'ColorSwatchPicker',
+    url: '/docs/components/color-swatch-picker',
+    tag: 'New'
+  },
+  {
     name: 'Combobox',
     url: '/docs/components/combobox',
     tag: 'Updated'
@@ -417,6 +432,11 @@ export const components = [
   {
     name: 'Field',
     url: '/docs/components/field',
+    tag: 'New'
+  },
+  {
+    name: 'HueSlider',
+    url: '/docs/components/hue-slider',
     tag: 'New'
   },
   {

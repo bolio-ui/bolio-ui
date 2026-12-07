@@ -4,6 +4,9 @@ export type { AffixProps } from './Affix'
 export { default as Alert } from './Alert'
 export type { AlertProps } from './Alert'
 
+export { default as AlphaSlider } from './AlphaSlider'
+export type { AlphaSliderProps } from './AlphaSlider'
+
 export { default as AngleSlider } from './AngleSlider'
 export type { AngleSliderProps } from './AngleSlider'
 
@@ -84,11 +87,17 @@ export type { ColProps } from './Col'
 export { default as Collapse } from './Collapse'
 export type { CollapseProps, CollapseGroupProps } from './Collapse'
 
+export { default as ColorArea } from './ColorArea'
+export type { ColorAreaProps } from './ColorArea'
+
 export { default as ColorInput } from './ColorInput'
 export type { ColorInputProps } from './ColorInput'
 
 export { default as ColorPicker } from './ColorPicker'
 export type { ColorPickerProps } from './ColorPicker'
+
+export { default as ColorSwatchPicker } from './ColorSwatchPicker'
+export type { ColorSwatchPickerProps } from './ColorSwatchPicker'
 
 export { default as Combobox } from './Combobox'
 export type { ComboboxProps, ComboboxOption } from './Combobox'
@@ -166,6 +175,9 @@ export type {
 
 export { default as Grid } from './Grid'
 export type { GridProps, GridContainerProps } from './Grid'
+
+export { default as HueSlider } from './HueSlider'
+export type { HueSliderProps } from './HueSlider'
 
 export { default as Image } from './Image'
 export type { ImageProps, ImageBrowserProps } from './Image'
