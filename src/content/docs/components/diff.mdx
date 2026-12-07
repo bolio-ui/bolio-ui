@@ -19,8 +19,8 @@ Compare two texts line by line, with the words that changed highlighted. Use it 
   scope={{ Diff }}
   code={`
 <Diff
-  previousValue={'const total = price * 2\nreturn total'}
-  currentValue={'const total = price * quantity\nreturn total'}
+  previousValue={'const total = price * 2\\nreturn total'}
+  currentValue={'const total = price * quantity\\nreturn total'}
 />
 `}
 />
@@ -32,8 +32,8 @@ Compare two texts line by line, with the words that changed highlighted. Use it 
   code={`
 <Diff
   mode="split"
-  previousValue={'name: bolio\nversion: 1\nlicense: MIT'}
-  currentValue={'name: bolio-ui\nversion: 2\nlicense: MIT\nprivate: false'}
+  previousValue={'name: bolio\\nversion: 1\\nlicense: MIT'}
+  currentValue={'name: bolio-ui\\nversion: 2\\nlicense: MIT\\nprivate: false'}
 />
 `}
 />
@@ -45,8 +45,8 @@ Compare two texts line by line, with the words that changed highlighted. Use it 
   code={`
 <Diff
   contextLines={1}
-  previousValue={Array.from({ length: 20 }, (_, i) => 'line ' + (i + 1)).join('\n')}
-  currentValue={Array.from({ length: 20 }, (_, i) => (i === 9 ? 'a changed line' : 'line ' + (i + 1))).join('\n')}
+  previousValue={Array.from({ length: 20 }, (_, i) => 'line ' + (i + 1)).join('\\n')}
+  currentValue={Array.from({ length: 20 }, (_, i) => (i === 9 ? 'a changed line' : 'line ' + (i + 1))).join('\\n')}
 />
 `}
 />
