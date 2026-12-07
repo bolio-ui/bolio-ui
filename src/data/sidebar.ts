@@ -420,6 +420,16 @@ export const components = [
     tag: 'New'
   },
   {
+    name: 'JsonInput',
+    url: '/docs/components/json-input',
+    tag: 'New'
+  },
+  {
+    name: 'MaskInput',
+    url: '/docs/components/mask-input',
+    tag: 'New'
+  },
+  {
     name: 'MiniCalendar',
     url: '/docs/components/mini-calendar',
     tag: 'New'
@@ -535,6 +545,11 @@ export const components = [
   {
     name: 'Toggle',
     url: '/docs/components/toggle'
+  },
+  {
+    name: 'ToggleGroup',
+    url: '/docs/components/toggle-group',
+    tag: 'New'
   },
   {
     name: 'Data Display',
@@ -697,6 +712,11 @@ export const components = [
   {
     name: 'PieChart',
     url: '/docs/components/pie-chart',
+    tag: 'New'
+  },
+  {
+    name: 'QRCode',
+    url: '/docs/components/qr-code',
     tag: 'New'
   },
   {
@@ -923,6 +943,11 @@ export const components = [
   {
     name: 'Stepper',
     url: '/docs/components/stepper'
+  },
+  {
+    name: 'TableOfContents',
+    url: '/docs/components/table-of-contents',
+    tag: 'New'
   },
   {
     name: 'Tour',

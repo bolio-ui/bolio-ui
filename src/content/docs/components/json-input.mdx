@@ -1,0 +1,69 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { JsonInput } from 'core'
+
+export const meta = {
+  title: 'JsonInput',
+  description: 'A text area for JSON that checks the text and formats it when the field loses the focus.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 149
+}
+
+## JsonInput
+
+A text area for JSON. When the field loses the focus, valid JSON is rewritten with indentation, and invalid text shows an error that says what to check. The error goes away as soon as the text is valid again. It takes the props of <a href="/docs/components/textarea">Textarea</a>. To show JSON that does not change, use <a href="/docs/components/json-viewer">JsonViewer</a>.
+
+<Playground
+  desc="Type JSON and leave the field. Remove a quote to see the error."
+  scope={{ JsonInput }}
+  code={`
+<JsonInput
+  aria-label="Settings"
+  width="100%"
+  rows={6}
+  initialValue='{"theme":"dark","beta":true,"tags":["a","b"]}'
+/>
+`}
+/>
+
+<Playground
+  title="Without formatting"
+  desc="With `formatOnBlur` off, the text stays as typed and only the check runs."
+  scope={{ JsonInput }}
+  code={`
+<JsonInput
+  aria-label="Payload"
+  width="100%"
+  formatOnBlur={false}
+  validationError="The payload is not valid JSON. Fix it before you send it."
+  initialValue='{"id": 1}'
+/>
+`}
+/>
+
+<Attributes edit="/content/docs/components/json-input.mdx">
+<Attributes.Title>JsonInput.Props</Attributes.Title>
+
+| Attribute           | Description                                       | Type                      | Accepted values | Default                                                              |
+| ------------------- | ------------------------------------------------- | ------------------------- | --------------- | -------------------------------------------------------------------- |
+| **value**           | the text, to control the field                    | `string`                  | -               | -                                                                    |
+| **initialValue**    | the text of an uncontrolled field                 | `string`                  | -               | `''`                                                                 |
+| **onChange**        | called with the text, also after formatting       | `(value: string) => void` | -               | -                                                                    |
+| **formatOnBlur**    | rewrites valid JSON with indentation              | `boolean`                 | -               | `true`                                                               |
+| **indent**          | spaces of each level                              | `number`                  | -               | `2`                                                                  |
+| **validationError** | the error under the field                         | `string`                  | -               | `'This is not valid JSON. Check the commas, quotes and brackets.'` |
+| ...                 | the props of Textarea, such as `rows` and `width` | `TextareaProps`           | -               | -                                                                    |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `textarea`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The field gets `aria-invalid` and `aria-describedby` pointing at the error, as Textarea does with `error`.
+- • The error waits for the field to lose the focus, so it does not interrupt while typing.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

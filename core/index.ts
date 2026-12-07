@@ -176,6 +176,9 @@ export type { ImageZoomProps } from './ImageZoom'
 export { default as Input } from './Input'
 export type { InputProps, InputPasswordProps } from './Input'
 
+export { default as JsonInput } from './JsonInput'
+export type { JsonInputProps } from './JsonInput'
+
 export { default as JsonViewer } from './JsonViewer'
 export type { JsonViewerProps, JsonPath } from './JsonViewer'
 
@@ -193,6 +196,9 @@ export type { LinkProps } from './Link'
 
 export { default as Loading } from './Loading'
 export type { LoadingProps } from './Loading'
+
+export { default as MaskInput } from './MaskInput'
+export type { MaskInputProps } from './MaskInput'
 
 export { default as Mention } from './Mention'
 export type { MentionProps, MentionOption } from './Mention'
@@ -248,6 +254,9 @@ export type {
 export { default as PromptInput } from './PromptInput'
 export type { PromptInputProps } from './PromptInput'
 
+export { default as QRCode } from './QRCode'
+export type { QRCodeProps, QRLevel } from './QRCode'
+
 export { default as RangeSlider } from './RangeSlider'
 export type { RangeSliderProps, RangeSliderValue } from './RangeSlider'
 
@@ -257,8 +266,17 @@ export type { RichTextEditorProps, RichTextControl } from './RichTextEditor'
 export { default as ScrollShadow } from './ScrollShadow'
 export type { ScrollShadowProps } from './ScrollShadow'
 
+export { default as TableOfContents } from './TableOfContents'
+export type {
+  TableOfContentsProps,
+  TableOfContentsHeading
+} from './TableOfContents'
+
 export { default as ThemeIcon } from './ThemeIcon'
 export type { ThemeIconProps } from './ThemeIcon'
+
+export { default as ToggleGroup } from './ToggleGroup'
+export type { ToggleGroupProps, ToggleGroupItemProps } from './ToggleGroup'
 
 export { default as WeekPicker } from './WeekPicker'
 export type { WeekPickerProps, Week } from './WeekPicker'

@@ -267,9 +267,19 @@
               "path": "/docs/components/file-button.mdx"
             },
             {
+              "title": "JsonInput",
+              "keywords": "json input, json, editor, validate, format, textarea, bolio ui",
+              "path": "/docs/components/json-input.mdx"
+            },
+            {
               "title": "Kanban",
               "keywords": "kanban, board, columns, cards, drag, drop, tasks, workflow, bolio ui",
               "path": "/docs/components/kanban.mdx"
+            },
+            {
+              "title": "MaskInput",
+              "keywords": "mask input, mask, phone, date, card, pattern, format, bolio ui",
+              "path": "/docs/components/mask-input.mdx"
             },
             {
               "title": "MatrixChart",
@@ -722,6 +732,11 @@
               "path": "/docs/components/prompt-input.mdx"
             },
             {
+              "title": "QRCode",
+              "keywords": "qr code, qrcode, barcode, scan, link, share, bolio ui",
+              "path": "/docs/components/qr-code.mdx"
+            },
+            {
               "title": "QuarterPicker",
               "keywords": "quarter picker, quarter, quarterly, fiscal, financial, report period",
               "path": "/docs/components/quarter-picker.mdx"
@@ -867,6 +882,11 @@
               "path": "/docs/components/table.mdx"
             },
             {
+              "title": "TableOfContents",
+              "keywords": "table of contents, toc, on this page, headings, anchors, scrollspy, bolio ui",
+              "path": "/docs/components/table-of-contents.mdx"
+            },
+            {
               "title": "Tabs",
               "keywords": "tabs, disabled, hide divider, hide border, icon, scroll behavior, imperatively",
               "path": "/docs/components/tabs.mdx"
@@ -915,6 +935,11 @@
               "title": "Toggle",
               "keywords": "toggle, types, disabled, get change",
               "path": "/docs/components/toggle.mdx"
+            },
+            {
+              "title": "ToggleGroup",
+              "keywords": "toggle group, toggle buttons, button group, pressed, multiple, bold, italic, bolio ui",
+              "path": "/docs/components/toggle-group.mdx"
             },
             {
               "title": "Toolbar",

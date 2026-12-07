@@ -437,8 +437,18 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'JsonInput',
+            url: '/docs/components/json-input',
+            group: 'Components'
+          },
+          {
             name: 'Kanban',
             url: '/docs/components/kanban',
+            group: 'Components'
+          },
+          {
+            name: 'MaskInput',
+            url: '/docs/components/mask-input',
             group: 'Components'
           },
           {
@@ -687,6 +697,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'QRCode',
+            url: '/docs/components/qr-code',
+            group: 'Components'
+          },
+          {
             name: 'QuarterPicker',
             url: '/docs/components/quarter-picker',
             group: 'Components'
@@ -832,6 +847,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'TableOfContents',
+            url: '/docs/components/table-of-contents',
+            group: 'Components'
+          },
+          {
             name: 'Tabs',
             url: '/docs/components/tabs',
             group: 'Components'
@@ -884,6 +904,11 @@ export const menuMobile = [
           {
             name: 'Toggle',
             url: '/docs/components/toggle',
+            group: 'Components'
+          },
+          {
+            name: 'ToggleGroup',
+            url: '/docs/components/toggle-group',
             group: 'Components'
           },
           {

@@ -18,17 +18,22 @@ const {
   DownloadTrigger,
   Field,
   FileButton,
+  JsonInput,
   Kanban,
+  MaskInput,
   MatrixChart,
   Menubar,
   NativeSelect,
   NavigationMenu,
   PromptInput,
+  QRCode,
   RangeSlider,
   RichTextEditor,
   ScrollShadow,
   SunburstChart,
+  TableOfContents,
   ThemeIcon,
+  ToggleGroup,
   WaffleChart,
   GaugeChart,
   Heatmap,
@@ -665,6 +670,23 @@ export const cases: Array<[string, () => React.ReactElement]> = [
     () => <Kanban initialValue={[{ id: 'a', title: 'To do', cards: [] }]} />
   ],
   ['RichTextEditor', () => <RichTextEditor initialValue="<p>Hello</p>" />],
+  [
+    'ToggleGroup',
+    () => (
+      <ToggleGroup aria-label="Style">
+        <ToggleGroup.Item value="bold">Bold</ToggleGroup.Item>
+      </ToggleGroup>
+    )
+  ],
+  ['MaskInput', () => <MaskInput aria-label="Phone" mask="(###) ###-####" />],
+  ['JsonInput', () => <JsonInput aria-label="Data" initialValue='{"a":1}' />],
+  ['QRCode', () => <QRCode value="https://bolio-ui.com" />],
+  [
+    'TableOfContents',
+    () => (
+      <TableOfContents headings={[{ id: 'a', label: 'Install', level: 2 }]} />
+    )
+  ],
   ['Alert', () => <Alert title="Heads up">Your trial ends soon.</Alert>],
   [
     'Chip',

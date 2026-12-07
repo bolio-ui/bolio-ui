@@ -1,0 +1,72 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { TableOfContents } from 'core'
+
+export const meta = {
+  title: 'TableOfContents',
+  description: 'A list of the headings of the page that marks the section in view as the page scrolls.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 151
+}
+
+## TableOfContents
+
+A list of the headings of the page, with links to each one. As the page scrolls, it marks the last heading that passed the top of the window.
+
+<Playground
+  desc="Without `headings`, it reads the headings of the page that have an `id`, the `h2` and `h3` by default. Here `selector` picks the `h3` of this page. Scroll the page to see the mark move."
+  scope={{ TableOfContents }}
+  code={`
+<TableOfContents selector="h3[id]" />
+`}
+/>
+
+<Playground
+  title="Headings by hand"
+  desc="Pass `headings` when they come from your data, or the page renders them later."
+  scope={{ TableOfContents }}
+  code={`
+<TableOfContents
+  label="Contents"
+  headings={[
+    { id: 'install', label: 'Install', level: 2 },
+    { id: 'usage', label: 'Usage', level: 2 },
+    { id: 'props', label: 'Props', level: 3 },
+    { id: 'faq', label: 'Questions', level: 2 }
+  ]}
+/>
+`}
+/>
+
+<Attributes edit="/content/docs/components/table-of-contents.mdx">
+<Attributes.Title>TableOfContents.Props</Attributes.Title>
+
+| Attribute    | Description                                                      | Type                       | Accepted values | Default            |
+| ------------ | ---------------------------------------------------------------- | -------------------------- | --------------- | ------------------ |
+| **headings** | the headings to list, read from the page when not given          | `TableOfContentsHeading[]` | -               | -                  |
+| **selector** | the headings to read from the page, they need an `id`            | `string`                   | -               | `'h2[id], h3[id]'` |
+| **offset**   | pixels from the top where a heading counts as passed             | `number`                   | -               | `80`               |
+| **label**    | accessible name of the navigation                                | `string`                   | -               | `'On this page'`   |
+| ...          | native props of `nav`                                            | `HTMLAttributes`           | -               | -                  |
+
+<Attributes.Title>TableOfContentsHeading</Attributes.Title>
+
+| Attribute | Description                   | Type     | Accepted values | Default |
+| --------- | ----------------------------- | -------- | --------------- | ------- |
+| **id**    | the `id` of the heading       | `string` | -               | -       |
+| **label** | the text of the link          | `string` | -               | -       |
+| **level** | 2 for `h2`, 3 for `h3` and so on | `number` | -            | -       |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `nav`. With no heading, nothing renders.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • It is a `nav` named by `label`, with a list of links.
+- • The link of the section in view has `aria-current="location"`.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

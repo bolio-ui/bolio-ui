@@ -1,0 +1,69 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { MaskInput, Text } from 'core'
+
+export const meta = {
+  title: 'MaskInput',
+  description: 'A text field that follows a pattern, such as a phone number, a date or a card number.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 148
+}
+
+## MaskInput
+
+A text field that follows a pattern. In `mask`, `#` is a digit, `A` is a letter and `*` is a letter or a digit. The field writes everything else, such as parentheses, spaces and dashes, and drops what does not fit. It takes the props of <a href="/docs/components/input">Input</a>. For the logic without the field, use the `useMask` hook.
+
+<Playground
+  desc="The placeholder shows the mask with `_` in the places to fill, unless you pass one."
+  scope={{ MaskInput }}
+  code={`
+<>
+  <MaskInput label="Phone" mask="(###) ###-####" />
+  <MaskInput label="Date" mask="##/##/####" mt={1} />
+  <MaskInput label="Plate" mask="AAA-#*##" mt={1} />
+</>
+`}
+/>
+
+<Playground
+  title="Controlled"
+  desc="`onChange` receives the text as the field shows it, with the mask."
+  scope={{ MaskInput, Text }}
+  code={`
+() => {
+  const [card, setCard] = React.useState('')
+  return (
+    <>
+      <MaskInput label="Card number" mask="#### #### #### ####" value={card} onChange={setCard} />
+      <Text small>Digits: {card.replace(/\\D/g, '').length} of 16</Text>
+    </>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/mask-input.mdx">
+<Attributes.Title>MaskInput.Props</Attributes.Title>
+
+| Attribute        | Description                                    | Type                      | Accepted values | Default                 |
+| ---------------- | ---------------------------------------------- | ------------------------- | --------------- | ----------------------- |
+| **mask**         | the pattern: `#` digit, `A` letter, `*` either | `string`                  | -               | -                       |
+| **value**        | the text, to control the field                 | `string`                  | -               | -                       |
+| **initialValue** | the text of an uncontrolled field              | `string`                  | -               | `''`                    |
+| **onChange**     | called with the text, mask included            | `(value: string) => void` | -               | -                       |
+| **placeholder**  | hint in the empty field                        | `string`                  | -               | the mask with `_`       |
+| ...              | the props of Input, such as `label` and `error` | `InputProps`             | -               | -                       |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `input`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • Name the field with `label` or `aria-label`, the placeholder is not a name.
+- • A mask with only `#` sets `inputMode="numeric"`, so phones open the number keyboard.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

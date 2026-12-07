@@ -19,17 +19,22 @@ const {
   DataGrid,
   Field,
   FileButton,
+  JsonInput,
   Kanban,
+  MaskInput,
   MatrixChart,
   Menubar,
   NativeSelect,
   NavigationMenu,
   PromptInput,
+  QRCode,
   RangeSlider,
   RichTextEditor,
   ScrollShadow,
   SunburstChart,
+  TableOfContents,
   ThemeIcon,
+  ToggleGroup,
   WaffleChart,
   GaugeChart,
   Heatmap,
@@ -612,6 +617,31 @@ const cases: Array<[string, (ref: Ref) => React.ReactElement, string?]> = [
     )
   ],
   ['RichTextEditor', (ref) => <RichTextEditor ref={ref} />],
+  [
+    'ToggleGroup',
+    (ref) => (
+      <ToggleGroup ref={ref} aria-label="Style">
+        <ToggleGroup.Item value="bold">Bold</ToggleGroup.Item>
+      </ToggleGroup>
+    )
+  ],
+  [
+    'MaskInput',
+    (ref) => <MaskInput ref={ref} aria-label="Phone" mask="###" />,
+    'INPUT'
+  ],
+  ['JsonInput', (ref) => <JsonInput ref={ref} aria-label="Data" />, 'TEXTAREA'],
+  ['QRCode', (ref) => <QRCode ref={ref} value="Hello" />, 'svg'],
+  [
+    'TableOfContents',
+    (ref) => (
+      <TableOfContents
+        ref={ref}
+        headings={[{ id: 'a', label: 'Install', level: 2 }]}
+      />
+    ),
+    'NAV'
+  ],
   ['Alert', (ref) => <Alert ref={ref}>Your trial ends soon.</Alert>],
   ['Chip', (ref) => <Chip ref={ref}>React</Chip>, 'INPUT'],
   [
@@ -660,9 +690,15 @@ describe('ref: every component forwards it to a DOM element', () => {
         })
       )
     } else {
-      // Sparkline and Heatmap are svg, every other component is an HTML element
+      // Sparkline, Heatmap and QRCode are svg, every other component is an HTML element
       expect(ref.current).toBeInstanceOf(
-        ['Sparkline', 'Heatmap', 'MatrixChart', 'SunburstChart'].includes(name)
+        [
+          'Sparkline',
+          'Heatmap',
+          'MatrixChart',
+          'SunburstChart',
+          'QRCode'
+        ].includes(name)
           ? SVGElement
           : HTMLElement
       )
