@@ -197,6 +197,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'AspectRatio',
+            url: '/docs/components/aspect-ratio',
+            group: 'Components'
+          },
+          {
             name: 'Autocomplete',
             url: '/docs/components/autocomplete',
             group: 'Components'
@@ -392,8 +397,28 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'DownloadTrigger',
+            url: '/docs/components/download-trigger',
+            group: 'Components'
+          },
+          {
+            name: 'Field',
+            url: '/docs/components/field',
+            group: 'Components'
+          },
+          {
+            name: 'FileButton',
+            url: '/docs/components/file-button',
+            group: 'Components'
+          },
+          {
             name: 'Flex',
             url: '/docs/components/flex',
+            group: 'Components'
+          },
+          {
+            name: 'NativeSelect',
+            url: '/docs/components/native-select',
             group: 'Components'
           },
           {
@@ -642,6 +667,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'RangeSlider',
+            url: '/docs/components/range-slider',
+            group: 'Components'
+          },
+          {
             name: 'Rating',
             url: '/docs/components/rating',
             group: 'Components'
@@ -654,6 +684,11 @@ export const menuMobile = [
           {
             name: 'Row',
             url: '/docs/components/row',
+            group: 'Components'
+          },
+          {
+            name: 'ScrollShadow',
+            url: '/docs/components/scroll-shadow',
             group: 'Components'
           },
           {
@@ -759,6 +794,11 @@ export const menuMobile = [
           {
             name: 'Tag',
             url: '/docs/components/tag',
+            group: 'Components'
+          },
+          {
+            name: 'ThemeIcon',
+            url: '/docs/components/theme-icon',
             group: 'Components'
           },
           {

@@ -1,0 +1,23 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375em;
+  align-items: flex-start;
+  color: var(--field-color);
+}
+
+.label {
+  font-weight: 600;
+}
+
+.required {
+  color: var(--field-error);
+}
+
+.description {
+  color: var(--field-muted);
+}
+
+.error {
+  color: var(--field-error);
+}

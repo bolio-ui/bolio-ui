@@ -1,0 +1,4 @@
+/* the pointer moves the thumb, so the browser must not scroll the page */
+.range {
+  touch-action: none;
+}

@@ -222,9 +222,29 @@
               "path": "/docs/components/alert.mdx"
             },
             {
+              "title": "AspectRatio",
+              "keywords": "aspect ratio, ratio, frame, image, video, embed, 16 / 9, responsive, aspect-ratio, bolio ui",
+              "path": "/docs/components/aspect-ratio.mdx"
+            },
+            {
               "title": "Chip",
               "keywords": "chip, pill, tag select, filter, toggle button, multi select, choice",
               "path": "/docs/components/chip.mdx"
+            },
+            {
+              "title": "DownloadTrigger",
+              "keywords": "download, trigger, export, csv, file, blob, save, bolio ui",
+              "path": "/docs/components/download-trigger.mdx"
+            },
+            {
+              "title": "Field",
+              "keywords": "field, label, description, hint, error, required, form, accessibility, aria-describedby, bolio ui",
+              "path": "/docs/components/field.mdx"
+            },
+            {
+              "title": "FileButton",
+              "keywords": "file button, upload, file picker, input file, accept, multiple, camera, bolio ui",
+              "path": "/docs/components/file-button.mdx"
             },
             {
               "title": "MatrixChart",
@@ -440,6 +460,11 @@
               "title": "Flex",
               "keywords": "flex, stack, group, center, grid, row, column, gap, layout, align, justify",
               "path": "/docs/components/flex.mdx"
+            },
+            {
+              "title": "NativeSelect",
+              "keywords": "native select, select, dropdown, option, mobile, picker, form, bolio ui",
+              "path": "/docs/components/native-select.mdx"
             },
             {
               "title": "Overlay",
@@ -677,6 +702,11 @@
               "path": "/docs/components/radio.mdx"
             },
             {
+              "title": "RangeSlider",
+              "keywords": "range slider, slider, range, two thumbs, min max, price, filter, bolio ui",
+              "path": "/docs/components/range-slider.mdx"
+            },
+            {
               "title": "Rating",
               "keywords": "rating, types, precision, reviews, custom amount, icon, vote",
               "path": "/docs/components/rating.mdx"
@@ -710,6 +740,11 @@
               "title": "Scroll Area",
               "keywords": "scroll area, scrollbar, overflow, scroll, scrollable, horizontal, vertical, custom scrollbar",
               "path": "/docs/components/scroll-area.mdx"
+            },
+            {
+              "title": "ScrollShadow",
+              "keywords": "scroll shadow, scroll, overflow, shadow, fade, scrollable, bolio ui",
+              "path": "/docs/components/scroll-shadow.mdx"
             },
             {
               "title": "Section",
@@ -810,6 +845,11 @@
               "title": "Textarea",
               "keywords": "textarea, disabled, types, get change, imperative",
               "path": "/docs/components/textarea.mdx"
+            },
+            {
+              "title": "ThemeIcon",
+              "keywords": "theme icon, icon, badge, color, avatar, circle, square, bolio ui",
+              "path": "/docs/components/theme-icon.mdx"
             },
             {
               "title": "Timeline",

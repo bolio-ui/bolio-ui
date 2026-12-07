@@ -1,0 +1,82 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { NativeSelect, Grid } from 'core'
+
+export const meta = {
+  title: 'NativeSelect',
+  description: 'The browser select styled like the other inputs, with the native picker on phones.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 137
+}
+
+## NativeSelect
+
+The browser select styled like the other inputs. It opens the native picker, which is the best choice on phones and the lightest one for long lists. Use Select when you need search, tags or custom options.
+
+<Playground
+  desc="Write the options as option elements, and read the choice from onChange."
+  scope={{ NativeSelect }}
+  code={`
+<NativeSelect aria-label="Country" defaultValue="br">
+  <option value="br">Brazil</option>
+  <option value="pt">Portugal</option>
+  <option value="ar">Argentina</option>
+</NativeSelect>
+`}
+/>
+
+<Playground
+  title="Variants"
+  desc="The same variants as Input, plus the error state."
+  scope={{ NativeSelect, Grid }}
+  code={`
+<Grid.Container gap={1}>
+  <Grid>
+    <NativeSelect aria-label="Plan" filled>
+      <option>Free</option>
+      <option>Pro</option>
+    </NativeSelect>
+  </Grid>
+  <Grid>
+    <NativeSelect aria-label="Plan" light rounded>
+      <option>Free</option>
+      <option>Pro</option>
+    </NativeSelect>
+  </Grid>
+  <Grid>
+    <NativeSelect aria-label="Plan" error>
+      <option>Free</option>
+      <option>Pro</option>
+    </NativeSelect>
+  </Grid>
+</Grid.Container>
+`}
+/>
+
+<Attributes edit="/content/docs/components/native-select.mdx">
+<Attributes.Title>NativeSelect.Props</Attributes.Title>
+
+| Attribute    | Description                              | Type                    | Accepted values                                                          | Default     |
+| ------------ | ---------------------------------------- | ----------------------- | ------------------------------------------------------------------------ | ----------- |
+| **type**     | color of the border and the focus        | `string`                | `'default'`, `'primary'`, `'secondary'`, `'success'`, `'warning'`, `'error'`, `'info'` | `'default'` |
+| **error**    | error state, with the error color        | `boolean`               | -                                                                        | `false`     |
+| **filled**   | solid background                         | `boolean`               | -                                                                        | `false`     |
+| **light**    | tinted background                        | `boolean`               | -                                                                        | `false`     |
+| **ghost**    | no border until hover                    | `boolean`               | -                                                                        | `false`     |
+| **subtle**   | no border and no background              | `boolean`               | -                                                                        | `false`     |
+| **rounded**  | pill shape                               | `boolean`               | -                                                                        | `false`     |
+| ...          | native props of `select`                 | `SelectHTMLAttributes`  | `'value', 'defaultValue', 'onChange', 'disabled', ...`                   | -           |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `select`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • It is a native `select`, so it keeps the keyboard, the screen reader and the phone picker of the browser.
+- • Without a visible label, pass `aria-label`, or wrap it in Field.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

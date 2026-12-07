@@ -88,6 +88,35 @@
     "path": "/docs/components/area-chart#accessibility"
   },
   {
+    "title": "AspectRatio",
+    "component": true,
+    "path": "/docs/components/aspect-ratio"
+  },
+  {
+    "head": "AspectRatio",
+    "title": "AspectRatio General",
+    "component": false,
+    "path": "/docs/components/aspect-ratio#general"
+  },
+  {
+    "head": "AspectRatio",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/aspect-ratio#apis"
+  },
+  {
+    "head": "AspectRatio",
+    "title": "AspectRatio Props",
+    "component": false,
+    "path": "/docs/components/aspect-ratio#aspectratio.props"
+  },
+  {
+    "head": "AspectRatio",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/aspect-ratio#ref"
+  },
+  {
     "title": "Avatar",
     "component": true,
     "path": "/docs/components/avatar"
@@ -2294,6 +2323,29 @@
     "path": "/docs/components/dot#dottypes"
   },
   {
+    "title": "DownloadTrigger",
+    "component": true,
+    "path": "/docs/components/download-trigger"
+  },
+  {
+    "head": "DownloadTrigger",
+    "title": "DownloadTrigger General",
+    "component": false,
+    "path": "/docs/components/download-trigger#general"
+  },
+  {
+    "head": "DownloadTrigger",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/download-trigger#apis"
+  },
+  {
+    "head": "DownloadTrigger",
+    "title": "DownloadTrigger Props",
+    "component": false,
+    "path": "/docs/components/download-trigger#downloadtrigger.props"
+  },
+  {
     "title": "Drawer",
     "component": true,
     "path": "/docs/components/drawer"
@@ -2524,6 +2576,47 @@
     "path": "/docs/components/dropzone#accessibility"
   },
   {
+    "title": "Field",
+    "component": true,
+    "path": "/docs/components/field"
+  },
+  {
+    "head": "Field",
+    "title": "Field General",
+    "component": false,
+    "path": "/docs/components/field#general"
+  },
+  {
+    "head": "Field",
+    "title": "Field Error",
+    "component": false,
+    "path": "/docs/components/field#error"
+  },
+  {
+    "head": "Field",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/field#apis"
+  },
+  {
+    "head": "Field",
+    "title": "Field Props",
+    "component": false,
+    "path": "/docs/components/field#field.props"
+  },
+  {
+    "head": "Field",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/field#ref"
+  },
+  {
+    "head": "Field",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/field#accessibility"
+  },
+  {
     "title": "Fieldset",
     "component": true,
     "path": "/docs/components/fieldset"
@@ -2581,6 +2674,35 @@
     "title": "Fieldset Group Props",
     "component": false,
     "path": "/docs/components/fieldset#fieldset.group.props"
+  },
+  {
+    "title": "FileButton",
+    "component": true,
+    "path": "/docs/components/file-button"
+  },
+  {
+    "head": "FileButton",
+    "title": "FileButton General",
+    "component": false,
+    "path": "/docs/components/file-button#general"
+  },
+  {
+    "head": "FileButton",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/file-button#apis"
+  },
+  {
+    "head": "FileButton",
+    "title": "FileButton Props",
+    "component": false,
+    "path": "/docs/components/file-button#filebutton.props"
+  },
+  {
+    "head": "FileButton",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/file-button#ref"
   },
   {
     "title": "FunnelChart",
@@ -3870,6 +3992,47 @@
     "path": "/docs/components/modals-provider#accessibility"
   },
   {
+    "title": "NativeSelect",
+    "component": true,
+    "path": "/docs/components/native-select"
+  },
+  {
+    "head": "NativeSelect",
+    "title": "NativeSelect General",
+    "component": false,
+    "path": "/docs/components/native-select#general"
+  },
+  {
+    "head": "NativeSelect",
+    "title": "NativeSelect Variants",
+    "component": false,
+    "path": "/docs/components/native-select#variants"
+  },
+  {
+    "head": "NativeSelect",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/native-select#apis"
+  },
+  {
+    "head": "NativeSelect",
+    "title": "NativeSelect Props",
+    "component": false,
+    "path": "/docs/components/native-select#nativeselect.props"
+  },
+  {
+    "head": "NativeSelect",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/native-select#ref"
+  },
+  {
+    "head": "NativeSelect",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/native-select#accessibility"
+  },
+  {
     "title": "NavLink",
     "component": true,
     "path": "/docs/components/nav-link"
@@ -4843,6 +5006,47 @@
     "path": "/docs/components/radio#accessibility"
   },
   {
+    "title": "RangeSlider",
+    "component": true,
+    "path": "/docs/components/range-slider"
+  },
+  {
+    "head": "RangeSlider",
+    "title": "RangeSlider General",
+    "component": false,
+    "path": "/docs/components/range-slider#general"
+  },
+  {
+    "head": "RangeSlider",
+    "title": "RangeSlider Step and markers",
+    "component": false,
+    "path": "/docs/components/range-slider#step-and-markers"
+  },
+  {
+    "head": "RangeSlider",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/range-slider#apis"
+  },
+  {
+    "head": "RangeSlider",
+    "title": "RangeSlider Props",
+    "component": false,
+    "path": "/docs/components/range-slider#rangeslider.props"
+  },
+  {
+    "head": "RangeSlider",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/range-slider#ref"
+  },
+  {
+    "head": "RangeSlider",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/range-slider#accessibility"
+  },
+  {
     "title": "Rating",
     "component": true,
     "path": "/docs/components/rating"
@@ -4994,6 +5198,47 @@
     "title": "Ref",
     "component": false,
     "path": "/docs/components/row#ref"
+  },
+  {
+    "title": "ScrollShadow",
+    "component": true,
+    "path": "/docs/components/scroll-shadow"
+  },
+  {
+    "head": "ScrollShadow",
+    "title": "ScrollShadow Vertical",
+    "component": false,
+    "path": "/docs/components/scroll-shadow#vertical"
+  },
+  {
+    "head": "ScrollShadow",
+    "title": "ScrollShadow Horizontal",
+    "component": false,
+    "path": "/docs/components/scroll-shadow#horizontal"
+  },
+  {
+    "head": "ScrollShadow",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/scroll-shadow#apis"
+  },
+  {
+    "head": "ScrollShadow",
+    "title": "ScrollShadow Props",
+    "component": false,
+    "path": "/docs/components/scroll-shadow#scrollshadow.props"
+  },
+  {
+    "head": "ScrollShadow",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/scroll-shadow#ref"
+  },
+  {
+    "head": "ScrollShadow",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/scroll-shadow#accessibility"
   },
   {
     "title": "Section",
@@ -6242,6 +6487,47 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/textarea#accessibility"
+  },
+  {
+    "title": "ThemeIcon",
+    "component": true,
+    "path": "/docs/components/theme-icon"
+  },
+  {
+    "head": "ThemeIcon",
+    "title": "ThemeIcon General",
+    "component": false,
+    "path": "/docs/components/theme-icon#general"
+  },
+  {
+    "head": "ThemeIcon",
+    "title": "ThemeIcon Variants",
+    "component": false,
+    "path": "/docs/components/theme-icon#variants"
+  },
+  {
+    "head": "ThemeIcon",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/theme-icon#apis"
+  },
+  {
+    "head": "ThemeIcon",
+    "title": "ThemeIcon Props",
+    "component": false,
+    "path": "/docs/components/theme-icon#themeicon.props"
+  },
+  {
+    "head": "ThemeIcon",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/theme-icon#ref"
+  },
+  {
+    "head": "ThemeIcon",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/theme-icon#accessibility"
   },
   {
     "title": "Timeline",

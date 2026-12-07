@@ -7,6 +7,9 @@ export type { AlertProps } from './Alert'
 export { default as AngleSlider } from './AngleSlider'
 export type { AngleSliderProps } from './AngleSlider'
 
+export { default as AspectRatio } from './AspectRatio'
+export type { AspectRatioProps } from './AspectRatio'
+
 export { default as Autocomplete } from './Autocomplete'
 export type { AutocompleteProps } from './Autocomplete'
 
@@ -114,6 +117,9 @@ export type { DividerProps } from './Divider'
 export { default as Dot } from './Dot'
 export type { DotProps } from './Dot'
 
+export { default as DownloadTrigger } from './DownloadTrigger'
+export type { DownloadTriggerProps } from './DownloadTrigger'
+
 export { default as EmojiPicker } from './EmojiPicker'
 export type { EmojiPickerProps, EmojiItem, EmojiCategory } from './EmojiPicker'
 
@@ -129,6 +135,12 @@ export type {
   FileRejection,
   FileRejectionReason
 } from './Dropzone'
+
+export { default as Field } from './Field'
+export type { FieldProps } from './Field'
+
+export { default as FileButton } from './FileButton'
+export type { FileButtonProps } from './FileButton'
 
 export { default as FileInput } from './FileInput'
 export type { FileInputProps, FileInputValue } from './FileInput'
@@ -207,6 +219,18 @@ export type { MiniCalendarProps } from './MiniCalendar'
 
 export { default as MonthPicker } from './MonthPicker'
 export type { MonthPickerProps } from './MonthPicker'
+
+export { default as NativeSelect } from './NativeSelect'
+export type { NativeSelectProps } from './NativeSelect'
+
+export { default as RangeSlider } from './RangeSlider'
+export type { RangeSliderProps, RangeSliderValue } from './RangeSlider'
+
+export { default as ScrollShadow } from './ScrollShadow'
+export type { ScrollShadowProps } from './ScrollShadow'
+
+export { default as ThemeIcon } from './ThemeIcon'
+export type { ThemeIconProps } from './ThemeIcon'
 
 export { default as WeekPicker } from './WeekPicker'
 export type { WeekPickerProps, Week } from './WeekPicker'
