@@ -57,6 +57,7 @@ export const CORE_EXPORT_NAMES = new Set([
   'Highlight',
   'Image',
   'Input',
+  'Kanban',
   'KeyCode',
   'KeyMod',
   'JsonViewer',

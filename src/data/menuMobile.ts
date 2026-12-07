@@ -437,6 +437,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'Kanban',
+            url: '/docs/components/kanban',
+            group: 'Components'
+          },
+          {
             name: 'Menubar',
             url: '/docs/components/menubar',
             group: 'Components'

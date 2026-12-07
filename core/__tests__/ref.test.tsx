@@ -19,6 +19,7 @@ const {
   DataGrid,
   Field,
   FileButton,
+  Kanban,
   MatrixChart,
   Menubar,
   NativeSelect,
@@ -597,6 +598,15 @@ const cases: Array<[string, (ref: Ref) => React.ReactElement, string?]> = [
         ref={ref}
         data={[{ name: 'Ada' }]}
         columns={[{ prop: 'name', label: 'Name' }]}
+      />
+    )
+  ],
+  [
+    'Kanban',
+    (ref) => (
+      <Kanban
+        ref={ref}
+        initialValue={[{ id: 'a', title: 'To do', cards: [] }]}
       />
     )
   ],

@@ -18,6 +18,7 @@ const {
   DownloadTrigger,
   Field,
   FileButton,
+  Kanban,
   MatrixChart,
   Menubar,
   NativeSelect,
@@ -657,6 +658,10 @@ export const cases: Array<[string, () => React.ReactElement]> = [
         columns={[{ prop: 'name', label: 'Name' }]}
       />
     )
+  ],
+  [
+    'Kanban',
+    () => <Kanban initialValue={[{ id: 'a', title: 'To do', cards: [] }]} />
   ],
   ['Alert', () => <Alert title="Heads up">Your trial ends soon.</Alert>],
   [
