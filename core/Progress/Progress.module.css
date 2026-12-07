@@ -12,7 +12,7 @@
 
 .fixed {
   position: fixed;
-  left: 0;
+  inset-inline-start: 0;
   border-radius: 0;
 }
 
@@ -23,7 +23,7 @@
 .inner {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   height: 100%;
   bottom: 0;
   transition: all 100ms ease-in;

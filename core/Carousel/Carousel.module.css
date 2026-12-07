@@ -65,6 +65,10 @@
   -webkit-appearance: none;
 }
 
+:global([dir='rtl']) .control svg {
+  transform: scaleX(-1);
+}
+
 .control:hover:not(:disabled) {
   background-color: var(--carousel-hover-bg);
 }

@@ -20,11 +20,11 @@
 
 .start {
   transform: translateY(-50%);
-  left: 7%;
+  inset-inline-start: 7%;
 }
 
 .end {
   transform: translateY(-50%);
-  left: auto;
-  right: 7%;
+  inset-inline-start: auto;
+  inset-inline-end: 7%;
 }

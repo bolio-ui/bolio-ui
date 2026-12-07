@@ -4,6 +4,6 @@
 
 .chevron {
   display: inline-flex;
-  margin-left: auto;
-  padding-left: 1em;
+  margin-inline-start: auto;
+  padding-inline-start: 1em;
 }

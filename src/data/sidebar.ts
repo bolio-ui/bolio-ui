@@ -66,6 +66,11 @@ export const guide = [
     tag: 'New'
   },
   {
+    name: 'Right to left',
+    url: '/docs/guide/right-to-left',
+    tag: 'New'
+  },
+  {
     name: 'About Bolio UI',
     url: '/docs/guide/about-bolio-ui'
   },

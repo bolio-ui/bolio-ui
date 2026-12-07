@@ -428,7 +428,7 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
                               ((bottom - top) / 60) * slotHeight,
                               MIN_EVENT_HEIGHT
                             ),
-                            left: `${(column / columns) * 100}%`,
+                            insetInlineStart: `${(column / columns) * 100}%`,
                             width: `${100 / columns}%`,
                             ...(item.event.color
                               ? { '--schedule-event-color': item.event.color }

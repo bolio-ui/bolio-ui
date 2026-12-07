@@ -19,7 +19,7 @@
 }
 
 .valueLabel {
-  text-align: right;
+  text-align: end;
 }
 
 .list {
@@ -49,7 +49,7 @@
   padding: 0 0.75em;
   overflow: hidden;
   background-color: color-mix(in srgb, var(--bars-list-color) 22%, transparent);
-  border-left: 3px solid var(--bars-list-color);
+  border-inline-start: 3px solid var(--bars-list-color);
   border-radius: var(--bars-list-radius);
 }
 
@@ -61,6 +61,6 @@
 
 .value {
   font-variant-numeric: tabular-nums;
-  text-align: right;
+  text-align: end;
   white-space: nowrap;
 }

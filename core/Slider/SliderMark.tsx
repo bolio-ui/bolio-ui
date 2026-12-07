@@ -6,6 +6,7 @@ interface Props {
   max: number
   min: number
   step: number
+  rtl?: boolean
 }
 
 export type MarkLeftValue = number
@@ -23,7 +24,7 @@ const getMarks = (min: number, max: number, step: number): Marks => {
   )
 }
 
-function SliderMark({ step, max, min }: Props) {
+function SliderMark({ step, max, min, rtl }: Props) {
   const theme = useTheme()
   const marks = useMemo(() => getMarks(min, max, step), [min, max, step])
 
@@ -33,7 +34,10 @@ function SliderMark({ step, max, min }: Props) {
         <span
           key={`${val}-${index}`}
           className={styles.span}
-          style={{ left: `${val}%`, backgroundColor: theme.palette.background }}
+          style={{
+            left: `${rtl ? 100 - val : val}%`,
+            backgroundColor: theme.palette.background
+          }}
         />
       ))}
     </>

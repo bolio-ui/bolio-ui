@@ -1,6 +1,6 @@
 .container {
-  padding-left: 15px;
-  padding-right: 15px;
-  margin-right: auto;
-  margin-left: auto;
+  padding-inline-start: 15px;
+  padding-inline-end: 15px;
+  margin-inline-end: auto;
+  margin-inline-start: auto;
 }

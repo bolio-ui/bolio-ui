@@ -5,8 +5,8 @@
   height: auto;
   position: absolute;
   bottom: 0;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
 }
 
 /* The action sets its border inline, so the divider is drawn as a pseudo-element */
@@ -15,7 +15,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
   width: 1px;
   background-color: var(--modal-actions-border);
 }
