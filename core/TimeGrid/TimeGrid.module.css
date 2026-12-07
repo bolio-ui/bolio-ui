@@ -1,6 +1,9 @@
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5.5em, 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(var(--time-grid-column, 5.5em), 1fr)
+  );
   gap: 0.5em;
   box-sizing: border-box;
   font-size: var(--time-grid-font-size);
@@ -17,6 +20,7 @@
   padding: 0 0.5em;
   font: inherit;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   color: inherit;
   cursor: pointer;
   background-color: transparent;
