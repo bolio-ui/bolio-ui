@@ -3472,6 +3472,59 @@
     "path": "/docs/components/json-viewer#accessibility"
   },
   {
+    "title": "Kanban",
+    "component": true,
+    "path": "/docs/components/kanban"
+  },
+  {
+    "head": "Kanban",
+    "title": "Kanban General",
+    "component": false,
+    "path": "/docs/components/kanban#general"
+  },
+  {
+    "head": "Kanban",
+    "title": "Kanban Controlled",
+    "component": false,
+    "path": "/docs/components/kanban#controlled"
+  },
+  {
+    "head": "Kanban",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/kanban#apis"
+  },
+  {
+    "head": "Kanban",
+    "title": "Kanban Props",
+    "component": false,
+    "path": "/docs/components/kanban#kanban.props"
+  },
+  {
+    "head": "Kanban",
+    "title": "KanbanColumn",
+    "component": false,
+    "path": "/docs/components/kanban#kanbancolumn"
+  },
+  {
+    "head": "Kanban",
+    "title": "KanbanCard",
+    "component": false,
+    "path": "/docs/components/kanban#kanbancard"
+  },
+  {
+    "head": "Kanban",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/kanban#ref"
+  },
+  {
+    "head": "Kanban",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/kanban#accessibility"
+  },
+  {
     "title": "Keyboard",
     "component": true,
     "path": "/docs/components/keyboard"

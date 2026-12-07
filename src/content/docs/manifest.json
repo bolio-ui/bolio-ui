@@ -267,6 +267,11 @@
               "path": "/docs/components/file-button.mdx"
             },
             {
+              "title": "Kanban",
+              "keywords": "kanban, board, columns, cards, drag, drop, tasks, workflow, bolio ui",
+              "path": "/docs/components/kanban.mdx"
+            },
+            {
               "title": "MatrixChart",
               "keywords": "matrix chart, heatmap, grid, two categories, cross table, data visualization",
               "path": "/docs/components/matrix-chart.mdx"

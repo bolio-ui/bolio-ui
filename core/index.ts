@@ -179,6 +179,9 @@ export type { InputProps, InputPasswordProps } from './Input'
 export { default as JsonViewer } from './JsonViewer'
 export type { JsonViewerProps, JsonPath } from './JsonViewer'
 
+export { default as Kanban } from './Kanban'
+export type { KanbanProps, KanbanColumn, KanbanCard } from './Kanban'
+
 export { default as Keyboard } from './Keyboard'
 export type { KeyboardProps } from './Keyboard'
 
