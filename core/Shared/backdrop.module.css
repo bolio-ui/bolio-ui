@@ -29,6 +29,8 @@
   content: '';
 }
 
+/* The layer starts clear: the first frame has no transition class yet, and
+   a dark layer there would flash before the fade in. */
 .layer {
   position: fixed;
   top: 0;
@@ -37,7 +39,7 @@
   bottom: 0;
   width: 100%;
   height: 100%;
-  opacity: var(--backdrop-portal-opacity);
+  opacity: 0;
   background-color: black;
   transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   pointer-events: none;

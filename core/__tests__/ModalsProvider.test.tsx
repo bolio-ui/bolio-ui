@@ -243,4 +243,22 @@ describe('<ModalsProvider />', () => {
     await act(() => new Promise((resolve) => setTimeout(resolve, 350)))
     expect(document.body.style.overflow).not.toBe('hidden')
   })
+
+  it('shows only the last modal of the stack and brings back the one below', () => {
+    setup()
+    let second = ''
+    act(() => {
+      api.open({ title: 'Step 1' })
+      second = api.open({ title: 'Step 2' })
+    })
+    const backdropOf = (text: string) =>
+      screen.getByText(text).closest('[role=dialog]')!.parentElement!
+        .parentElement!
+    expect(backdropOf('Step 1').className).toMatch(/waiting/)
+    expect(backdropOf('Step 2').className).not.toMatch(/waiting/)
+    act(() => {
+      api.close(second)
+    })
+    expect(backdropOf('Step 1').className).not.toMatch(/waiting/)
+  })
 })

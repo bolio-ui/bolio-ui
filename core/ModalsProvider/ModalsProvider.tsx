@@ -9,6 +9,7 @@ import React, {
 import Modal from '../Modal'
 import type { ModalProps } from '../Modal'
 import type { ModalActionProps } from '../Modal'
+import styles from './ModalsProvider.module.css'
 
 type FrameProps = Omit<ModalProps, 'visible' | 'children' | 'title'>
 
@@ -92,7 +93,10 @@ const ModalsProvider: React.FC<ModalsProviderProps> = ({
   return (
     <ModalsContext.Provider value={api}>
       {children}
-      {items.map(({ id, kind, options }) => {
+      {items.map(({ id, kind, options }, index) => {
+        // only the last modal shows; the ones under it wait hidden, so the
+        // backdrops do not pile up and a step replaces the one before
+        const top = index === items.length - 1
         const {
           title,
           subtitle,
@@ -120,6 +124,17 @@ const ModalsProvider: React.FC<ModalsProviderProps> = ({
             key={id}
             {...frame}
             visible
+            backdropClassName={
+              top
+                ? frame.backdropClassName
+                : `${styles.waiting} ${frame.backdropClassName ?? ''}`
+            }
+            // a modal opened over another keeps the page dark, with no fade
+            layerClassName={
+              top && index > 0
+                ? `${styles.instant} ${frame.layerClassName ?? ''}`
+                : frame.layerClassName
+            }
             role={kind === 'confirm' ? 'alertdialog' : frame.role}
             // closed by the user, with Escape, the backdrop or an action
             onClose={() => {

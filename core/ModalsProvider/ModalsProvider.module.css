@@ -1,0 +1,9 @@
+.waiting {
+  visibility: hidden;
+}
+
+/* beats the enter and leave classes of the backdrop, which would fade it */
+.instant {
+  opacity: var(--backdrop-portal-opacity) !important;
+  transition: none !important;
+}
