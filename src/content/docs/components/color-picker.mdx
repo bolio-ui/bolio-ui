@@ -39,6 +39,23 @@ opens this panel in a popover, see <a href="/docs/components/color-input">Color 
 />
 
 <Playground
+  title="Opacity"
+  desc="`alpha` adds a bar for the opacity. The color then has eight digits, the last two being the opacity."
+  scope={{ ColorPicker }}
+  code={`
+() => {
+  const [color, setColor] = React.useState('#2563eb80')
+  return (
+    <>
+      <ColorPicker aria-label="Overlay color" alpha value={color} onChange={setColor} />
+      <p>{color}</p>
+    </>
+  )
+}
+`}
+/>
+
+<Playground
   title="Controlled"
   desc="Use `value` and `onChange` to keep the color in your own state, for example to show a preview or to reset it."
   scope={{ ColorPicker, Grid, Text, Button, useTheme }}
@@ -90,16 +107,18 @@ opens this panel in a popover, see <a href="/docs/components/color-input">Color 
 | **initialValue** | the color on the first render                                | `string`                | `'#rrggbb'`, `'#rgb'`     | `#000000`                     |
 | **onChange**     | called with the color as `#rrggbb` in lowercase              | `(hex: string) => void` | -                         | -                             |
 | **swatches**     | colors to pick with one click                                | `string[]`              | -                         | -                             |
+| **alpha**        | add the opacity bar, and read and report `#rrggbbaa`        | `boolean`               | -                         | `false`                       |
 | **hexInput**     | show the field for the hex code                              | `boolean`               | -                         | `true`                        |
 | **disabled**     | disable the component                                        | `boolean`               | -                         | `false`                       |
 | **panelLabel**   | name of the square, for screen readers                       | `string`                | -                         | `Saturation and brightness`   |
 | **hueLabel**     | name of the hue bar                                          | `string`                | -                         | `Hue`                         |
+| **alphaLabel**   | name of the opacity bar                                      | `string`                | -                         | `Opacity`                     |
 | **hexLabel**     | name of the hex field                                        | `string`                | -                         | `Hex color`                   |
 | ...              | native props, passed to the root `div`                       | `HTMLAttributes`        | `'aria-label', 'id', ...` | -                             |
 
 <Attributes.Title>Hex field</Attributes.Title>
 
-The field changes the color as soon as it holds six digits, with or without the `#`. A short code like `#abc` is read when the field loses the focus, and becomes `#aabbcc`. Any other text is dropped on blur, and the field goes back to the current color.
+The field changes the color as soon as it holds six digits (eight with `alpha`), with or without the `#`. A short code like `#abc` is read when the field loses the focus, and becomes `#aabbcc`. Any other text is dropped on blur, and the field goes back to the current color.
 
 <Attributes.Title>Ref</Attributes.Title>
 
