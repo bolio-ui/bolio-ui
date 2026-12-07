@@ -47,6 +47,11 @@ export const guide = [
     tag: 'New'
   },
   {
+    name: 'Blocks',
+    url: '/docs/guide/blocks',
+    tag: 'New'
+  },
+  {
     name: 'Controlled and uncontrolled',
     url: '/docs/guide/controlled-and-uncontrolled',
     tag: 'New'

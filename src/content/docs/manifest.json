@@ -60,6 +60,11 @@
               "path": "/docs/guide/pricing-page-example.mdx"
             },
             {
+              "title": "Blocks",
+              "keywords": "blocks, templates, sign in, login, sign up, sidebar, mail, chat, layout, copy, bolio ui",
+              "path": "/docs/guide/blocks.mdx"
+            },
+            {
               "title": "Controlled and uncontrolled",
               "keywords": "controlled, uncontrolled, value, initialValue, checked, initialChecked, onChange, state, useUncontrolled, bolio ui",
               "path": "/docs/guide/controlled-and-uncontrolled.mdx"

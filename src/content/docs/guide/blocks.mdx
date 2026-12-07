@@ -1,0 +1,261 @@
+import Docs from 'src/templates/Docs'
+import { Playground } from 'src/components'
+import {
+  Spacer,
+  AppShell,
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Checkbox,
+  Divider,
+  Group,
+  Input,
+  Link,
+  NavLink,
+  Stack,
+  Text,
+  Textarea,
+  useTheme
+} from 'core'
+
+export const meta = {
+  title: 'Blocks',
+  description:
+    'Ready to copy page blocks built only with Bolio UI components: sign in, sign up, a sidebar layout, a mail inbox and a chat.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## Blocks
+
+<Spacer h={2} />
+
+Page blocks you can copy and change. Each one uses only components from `@bolio-ui/core` and the colors of the theme, so it follows light, dark and your own themes. For a full dashboard, see the [Dashboard example](/docs/guide/dashboard-example).
+
+<Spacer h={2} />
+
+### Sign in
+
+A card with the e-mail, the password and a remember option, and the way to a new account right under the button.
+
+<Playground
+  title="Sign in block"
+  scope={{ Card, Stack, Input, Checkbox, Button, Link, Text, Group }}
+  code={`
+<Card width="22em" style={{ maxWidth: '100%' }}>
+  <Card.Content>
+  <Stack gap={1}>
+    <div>
+      <Text h4 my={0}>Sign in to Acme</Text>
+      <Text p small type="secondary" my={0}>Use the e-mail of your account.</Text>
+    </div>
+    <Input width="100%" label="E-mail" placeholder="name@company.com" />
+    <Input width="100%" htmlType="password" label="Password" />
+    <Group justify="space-between">
+      <Checkbox initialChecked>Remember me</Checkbox>
+      <Link href="#" color>Forgot password?</Link>
+    </Group>
+    <Button type="primary">Sign in</Button>
+    <Text p small type="secondary" my={0}>
+      New here? <Link href="#" color>Create an account</Link>
+    </Text>
+  </Stack>
+  </Card.Content>
+</Card>
+`}
+/>
+
+<Spacer h={2} />
+
+### Sign up
+
+The same card with the name, a password and the terms. The button names the result, and the line under it lowers the doubt.
+
+<Playground
+  title="Sign up block"
+  scope={{ Card, Stack, Input, Checkbox, Button, Link, Text }}
+  code={`
+<Card width="22em" style={{ maxWidth: '100%' }}>
+  <Card.Content>
+  <Stack gap={1}>
+    <div>
+      <Text h4 my={0}>Create your account</Text>
+      <Text p small type="secondary" my={0}>Free for 14 days, no card needed.</Text>
+    </div>
+    <Input width="100%" label="Name" placeholder="Ana Lima" />
+    <Input width="100%" label="E-mail" placeholder="name@company.com" />
+    <Input width="100%" htmlType="password" label="Password" placeholder="At least 8 characters" />
+    <Checkbox>I accept the <Link href="#" color>terms of use</Link></Checkbox>
+    <Button type="primary">Create account</Button>
+    <Text p small type="secondary" my={0}>
+      Already have one? <Link href="#" color>Sign in</Link>
+    </Text>
+  </Stack>
+  </Card.Content>
+</Card>
+`}
+/>
+
+<Spacer h={2} />
+
+### Sidebar layout
+
+An `AppShell` with a header, a navbar of `NavLink` and the page. A parent item opens its children.
+
+<Playground
+  title="Sidebar layout block"
+  scope={{ AppShell, NavLink, Avatar, Group, Text, Button }}
+  code={`
+<AppShell height={360}>
+  <AppShell.Header height={52} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 16px' }}>
+    <Text p b my={0}>Acme</Text>
+    <Group gap={0.75}>
+      <Button auto scale={0.7}>Invite</Button>
+      <Avatar text="AL" />
+    </Group>
+  </AppShell.Header>
+  <AppShell.Navbar width={200} aria-label="Main" style={{ padding: 8 }}>
+    <NavLink label="Overview" href="#" active />
+    <NavLink label="Customers" href="#" />
+    <NavLink label="Settings" defaultOpened>
+      <NavLink label="Profile" href="#" />
+      <NavLink label="Billing" href="#" />
+    </NavLink>
+  </AppShell.Navbar>
+  <AppShell.Main style={{ padding: 16 }}>
+    <Text h4 my={0}>Overview</Text>
+    <Text p type="secondary">The content of the page goes here and scrolls on its own.</Text>
+  </AppShell.Main>
+</AppShell>
+`}
+/>
+
+<Spacer h={2} />
+
+### Mail
+
+A list of messages on the left and the open message on the right. The unread ones are bold and have a dot.
+
+<Playground
+  title="Mail block"
+  scope={{ Card, Stack, Badge, Divider, Group, Text, Button, useTheme }}
+  code={`
+() => {
+  const theme = useTheme()
+  const [mails, setMails] = React.useState([
+    { id: 1, from: 'Ana Lima', subject: 'Contract for review', body: 'Hi, the contract is attached. Can you check the third clause before Friday?', unread: true },
+    { id: 2, from: 'Billing', subject: 'Your invoice is ready', body: 'The invoice of this month is ready and will be charged on the 5th.', unread: true },
+    { id: 3, from: 'Rafael Costa', subject: 'Lunch on Thursday', body: 'Are you free on Thursday at noon? I know a good place near the office.', unread: false }
+  ])
+  const [openId, setOpenId] = React.useState(1)
+  const open = mails.find((mail) => mail.id === openId)
+  const read = (id) => {
+    setOpenId(id)
+    setMails(mails.map((mail) => (mail.id === id ? { ...mail, unread: false } : mail)))
+  }
+  return (
+    <Card style={{ display: 'flex', width: '100%', minHeight: 260 }}>
+      <div style={{ width: '40%', borderInlineEnd: '1px solid ' + theme.palette.border }}>
+        {mails.map((mail) => (
+          <button
+            key={mail.id}
+            type="button"
+            onClick={() => read(mail.id)}
+            style={{
+              display: 'block',
+              width: '100%',
+              padding: '12px 16px',
+              textAlign: 'start',
+              cursor: 'pointer',
+              border: 0,
+              borderBottom: '1px solid ' + theme.palette.border,
+              color: theme.palette.foreground,
+              background: mail.id === openId ? theme.palette.accents_1 : 'transparent'
+            }}
+          >
+            <Group gap={0.5}>
+              {mail.unread && <Badge dot type="primary" />}
+              <Text span b={mail.unread}>{mail.from}</Text>
+            </Group>
+            <Text p small type="secondary" my={0}>{mail.subject}</Text>
+          </button>
+        ))}
+      </div>
+      <div style={{ flex: 1, padding: 16 }}>
+        <Text h5 my={0}>{open.subject}</Text>
+        <Text p small type="secondary">From {open.from}</Text>
+        <Divider />
+        <Text p>{open.body}</Text>
+        <Button auto scale={0.8}>Reply</Button>
+      </div>
+    </Card>
+  )
+}
+`}
+/>
+
+<Spacer h={2} />
+
+### Chat
+
+Messages in two colors, yours at the end and theirs at the start, with a field to send. Enter sends, and an empty message is ignored.
+
+<Playground
+  title="Chat block"
+  scope={{ Card, Group, Textarea, Button, Text, useTheme }}
+  code={`
+() => {
+  const theme = useTheme()
+  const [messages, setMessages] = React.useState([
+    { id: 1, mine: false, text: 'Hi! Did the new plan go live?' },
+    { id: 2, mine: true, text: 'Yes, it went live this morning.' }
+  ])
+  const [draft, setDraft] = React.useState('')
+  const send = () => {
+    const text = draft.trim()
+    if (!text) return
+    setMessages([...messages, { id: messages.length + 1, mine: true, text }])
+    setDraft('')
+  }
+  return (
+    <Card style={{ width: '24em', maxWidth: '100%' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: 16, height: 220, overflowY: 'auto' }}>
+        {messages.map((message) => (
+          <div
+            key={message.id}
+            style={{
+              alignSelf: message.mine ? 'flex-end' : 'flex-start',
+              maxWidth: '80%',
+              padding: '8px 12px',
+              borderRadius: theme.layout.radius,
+              color: message.mine ? theme.palette.background : theme.palette.foreground,
+              background: message.mine ? theme.palette.foreground : theme.palette.accents_2
+            }}
+          >
+            {message.text}
+          </div>
+        ))}
+      </div>
+      <Group gap={0.5} align="flex-end" style={{ padding: 12, borderTop: '1px solid ' + theme.palette.border }}>
+        <Textarea
+          width="100%"
+          placeholder="Write a message"
+          value={draft}
+          onChange={(event) => setDraft(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && !event.shiftKey) {
+              event.preventDefault()
+              send()
+            }
+          }}
+        />
+        <Button auto type="primary" onClick={send}>Send</Button>
+      </Group>
+    </Card>
+  )
+}
+`}
+/>
+
+export default Docs.withMeta(meta)
