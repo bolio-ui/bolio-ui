@@ -614,6 +614,11 @@ export const components = [
     tag: 'New'
   },
   {
+    name: 'DataGrid',
+    url: '/docs/components/data-grid',
+    tag: 'New'
+  },
+  {
     name: 'Diff',
     url: '/docs/components/diff',
     tag: 'New'
