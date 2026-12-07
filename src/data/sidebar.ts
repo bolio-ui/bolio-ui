@@ -462,6 +462,11 @@ export const components = [
     url: '/docs/components/number-input'
   },
   {
+    name: 'PromptInput',
+    url: '/docs/components/prompt-input',
+    tag: 'New'
+  },
+  {
     name: 'RangeSlider',
     url: '/docs/components/range-slider',
     tag: 'New'
@@ -577,6 +582,11 @@ export const components = [
   {
     name: 'Card',
     url: '/docs/components/card'
+  },
+  {
+    name: 'ChatMessage',
+    url: '/docs/components/chat-message',
+    tag: 'New'
   },
   {
     name: 'ColorSwatch',
