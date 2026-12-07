@@ -27,15 +27,18 @@ const {
   MaskInput,
   MatrixChart,
   Menubar,
+  ModelSelector,
   NativeSelect,
   NavigationMenu,
   PromptInput,
   QRCode,
   RangeSlider,
+  Reasoning,
   RichTextEditor,
   ScrollShadow,
   SunburstChart,
   TableOfContents,
+  Terminal,
   ThemeIcon,
   ToggleGroup,
   WaffleChart,
@@ -698,6 +701,27 @@ export const cases: Array<[string, () => React.ReactElement]> = [
     'ColorSwatchPicker',
     () => (
       <ColorSwatchPicker aria-label="Color" colors={['#0070f3', '#ff0080']} />
+    )
+  ],
+  [
+    'Reasoning',
+    () => <Reasoning duration={3}>Two seats fit the Team plan.</Reasoning>
+  ],
+  [
+    'ModelSelector',
+    () => (
+      <ModelSelector
+        models={[{ value: 'fast', label: 'Fast', provider: 'Acme' }]}
+      />
+    )
+  ],
+  [
+    'Terminal',
+    () => (
+      <Terminal
+        title="~/app"
+        lines={[{ type: 'command', text: 'yarn' }, { text: 'Done' }]}
+      />
     )
   ],
   ['Alert', () => <Alert title="Heads up">Your trial ends soon.</Alert>],

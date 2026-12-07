@@ -527,6 +527,11 @@
               "path": "/docs/components/menubar.mdx"
             },
             {
+              "title": "ModelSelector",
+              "keywords": "model selector, model picker, ai, llm, select, chat, bolio ui",
+              "path": "/docs/components/model-selector.mdx"
+            },
+            {
               "title": "NativeSelect",
               "keywords": "native select, select, dropdown, option, mobile, picker, form, bolio ui",
               "path": "/docs/components/native-select.mdx"
@@ -792,6 +797,11 @@
               "path": "/docs/components/rating.mdx"
             },
             {
+              "title": "Reasoning",
+              "keywords": "reasoning, thinking, chain of thought, ai, chat, collapse, bolio ui",
+              "path": "/docs/components/reasoning.mdx"
+            },
+            {
               "title": "RichTextEditor",
               "keywords": "rich text editor, wysiwyg, editor, text, bold, italic, heading, list, link, html, bolio ui",
               "path": "/docs/components/rich-text-editor.mdx"
@@ -925,6 +935,11 @@
               "title": "Tags Input",
               "keywords": "tags input, tags, chips, multi value, token field, keywords, emails, labels",
               "path": "/docs/components/tags-input.mdx"
+            },
+            {
+              "title": "Terminal",
+              "keywords": "terminal, console, shell, commands, output, log, agent, bolio ui",
+              "path": "/docs/components/terminal.mdx"
             },
             {
               "title": "Text",

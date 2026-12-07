@@ -1,0 +1,18 @@
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125em;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.description {
+  font-size: 0.85em;
+  white-space: normal;
+  opacity: 0.65;
+}
+
+/* the field shows only the name of the chosen model */
+.selector [data-description] {
+  display: none;
+}

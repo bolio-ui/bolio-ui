@@ -253,6 +253,9 @@ export type {
 export { default as MiniCalendar } from './MiniCalendar'
 export type { MiniCalendarProps } from './MiniCalendar'
 
+export { default as ModelSelector } from './ModelSelector'
+export type { ModelSelectorProps, ModelOption } from './ModelSelector'
+
 export { default as MonthPicker } from './MonthPicker'
 export type { MonthPickerProps } from './MonthPicker'
 
@@ -275,6 +278,9 @@ export type { QRCodeProps, QRLevel } from './QRCode'
 export { default as RangeSlider } from './RangeSlider'
 export type { RangeSliderProps, RangeSliderValue } from './RangeSlider'
 
+export { default as Reasoning } from './Reasoning'
+export type { ReasoningProps } from './Reasoning'
+
 export { default as RichTextEditor } from './RichTextEditor'
 export type { RichTextEditorProps, RichTextControl } from './RichTextEditor'
 
@@ -286,6 +292,9 @@ export type {
   TableOfContentsProps,
   TableOfContentsHeading
 } from './TableOfContents'
+
+export { default as Terminal } from './Terminal'
+export type { TerminalProps, TerminalLine } from './Terminal'
 
 export { default as ThemeIcon } from './ThemeIcon'
 export type { ThemeIconProps } from './ThemeIcon'

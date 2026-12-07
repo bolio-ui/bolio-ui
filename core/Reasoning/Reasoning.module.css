@@ -1,0 +1,86 @@
+.reasoning {
+  color: var(--reasoning-muted);
+}
+
+.trigger {
+  display: inline-flex;
+  gap: 0.375em;
+  align-items: center;
+  padding: 0.25em 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.trigger:hover {
+  color: var(--reasoning-color);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--reasoning-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* a light sweeps over the label while the model thinks */
+.trigger[data-streaming] .label {
+  color: transparent;
+  background: linear-gradient(
+      90deg,
+      var(--reasoning-muted) 35%,
+      var(--reasoning-color) 50%,
+      var(--reasoning-muted) 65%
+    )
+    0 0 / 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shimmer 2s linear infinite;
+}
+
+.chevron {
+  transition: transform 0.2s ease;
+}
+
+.trigger[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+.content {
+  padding-inline-start: 0.875em;
+  margin: 0.5em 0 0;
+  line-height: 1.6;
+  border-inline-start: 2px solid var(--reasoning-line);
+}
+
+.content > :first-child {
+  margin-top: 0;
+}
+
+.content > :last-child {
+  margin-bottom: 0;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger[data-streaming] .label {
+    animation: none;
+    color: var(--reasoning-color);
+    background: none;
+  }
+
+  .chevron {
+    transition: none;
+  }
+}

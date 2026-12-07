@@ -302,7 +302,8 @@ export const components = [
   },
   {
     name: 'Code',
-    url: '/docs/components/code'
+    url: '/docs/components/code',
+    tag: 'Updated'
   },
   {
     name: 'DateTimePicker',
@@ -452,6 +453,11 @@ export const components = [
   {
     name: 'MiniCalendar',
     url: '/docs/components/mini-calendar',
+    tag: 'New'
+  },
+  {
+    name: 'ModelSelector',
+    url: '/docs/components/model-selector',
     tag: 'New'
   },
   {
@@ -755,6 +761,11 @@ export const components = [
     tag: 'New'
   },
   {
+    name: 'Reasoning',
+    url: '/docs/components/reasoning',
+    tag: 'New'
+  },
+  {
     name: 'SankeyChart',
     url: '/docs/components/sankey-chart',
     tag: 'New'
@@ -792,6 +803,11 @@ export const components = [
     name: 'Tag',
     url: '/docs/components/tag',
     tag: 'Updated'
+  },
+  {
+    name: 'Terminal',
+    url: '/docs/components/terminal',
+    tag: 'New'
   },
   {
     name: 'ThemeIcon',

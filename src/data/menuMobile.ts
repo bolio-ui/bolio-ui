@@ -482,6 +482,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'ModelSelector',
+            url: '/docs/components/model-selector',
+            group: 'Components'
+          },
+          {
             name: 'NativeSelect',
             url: '/docs/components/native-select',
             group: 'Components'
@@ -757,6 +762,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'Reasoning',
+            url: '/docs/components/reasoning',
+            group: 'Components'
+          },
+          {
             name: 'RichTextEditor',
             url: '/docs/components/rich-text-editor',
             group: 'Components'
@@ -884,6 +894,11 @@ export const menuMobile = [
           {
             name: 'Tag',
             url: '/docs/components/tag',
+            group: 'Components'
+          },
+          {
+            name: 'Terminal',
+            url: '/docs/components/terminal',
             group: 'Components'
           },
           {

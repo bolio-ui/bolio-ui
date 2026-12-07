@@ -1,0 +1,75 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ModelSelector, Text } from 'core'
+
+export const meta = {
+  title: 'ModelSelector',
+  description: 'A select of AI models, grouped by provider, with a short description of each.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 158
+}
+
+## ModelSelector
+
+A <a href="/docs/components/select">Select</a> of models for a chat. The list groups the models by provider and shows a short description under each name, and the field shows only the name of the chosen one. The other props of Select work too.
+
+<Playground
+  desc="Describe each model in `models`. `onChange` receives the `value` of the chosen one."
+  scope={{ ModelSelector, Text }}
+  code={`
+() => {
+  const [model, setModel] = React.useState('swift')
+  return (
+    <>
+      <ModelSelector
+        value={model}
+        onChange={setModel}
+        models={[
+          { value: 'swift', label: 'Swift', description: 'Quick answers for everyday tasks', provider: 'Northwind' },
+          { value: 'atlas', label: 'Atlas', description: 'Long documents and hard questions', provider: 'Northwind' },
+          { value: 'pixel', label: 'Pixel', description: 'Reads images and charts', provider: 'Contoso' },
+          { value: 'legacy', label: 'Legacy', description: 'Retired next month', provider: 'Contoso', disabled: true }
+        ]}
+      />
+      <Text p small>Chosen: {model}</Text>
+    </>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/model-selector.mdx">
+<Attributes.Title>ModelSelector.Props</Attributes.Title>
+
+| Attribute        | Description                            | Type                      | Accepted values | Default            |
+| ---------------- | -------------------------------------- | ------------------------- | --------------- | ------------------ |
+| **models**       | the models to choose from              | `ModelOption[]`           | -               | -                  |
+| **value**        | the chosen model, to control it        | `string`                  | -               | -                  |
+| **initialValue** | the model of an uncontrolled selector  | `string`                  | -               | -                  |
+| **onChange**     | called with the `value` of the model   | `(value: string) => void` | -               | -                  |
+| **placeholder**  | shown with no model chosen             | `string`                  | -               | `'Choose a model'` |
+| ...              | the props of Select, such as `disabled` and `width` | `SelectProps` | -           | -                  |
+
+<Attributes.Title>ModelOption</Attributes.Title>
+
+| Attribute       | Description                                  | Type      | Accepted values | Default |
+| --------------- | -------------------------------------------- | --------- | --------------- | ------- |
+| **value**       | unique id of the model                       | `string`  | -               | -       |
+| **label**       | the name                                     | `string`  | -               | -       |
+| **description** | a short line under the name in the list      | `string`  | -               | -       |
+| **provider**    | the group the model is listed under          | `string`  | -               | -       |
+| **disabled**    | listed but cannot be chosen                  | `boolean` | -               | `false` |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` is the one of Select, with `focus` and `blur`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The field is named "Model" by default; pass `aria-label` to change it.
+- • The keys and roles are the ones of Select, and the providers are labels the keys skip.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

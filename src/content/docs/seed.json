@@ -1405,6 +1405,12 @@
   },
   {
     "head": "Code",
+    "title": "Code Copy button",
+    "component": false,
+    "path": "/docs/components/code#copy-button"
+  },
+  {
+    "head": "Code",
     "title": "APIs",
     "component": false,
     "path": "/docs/components/code#apis"
@@ -4259,6 +4265,47 @@
     "path": "/docs/components/mini-calendar#accessibility"
   },
   {
+    "title": "ModelSelector",
+    "component": true,
+    "path": "/docs/components/model-selector"
+  },
+  {
+    "head": "ModelSelector",
+    "title": "ModelSelector General",
+    "component": false,
+    "path": "/docs/components/model-selector#general"
+  },
+  {
+    "head": "ModelSelector",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/model-selector#apis"
+  },
+  {
+    "head": "ModelSelector",
+    "title": "ModelSelector Props",
+    "component": false,
+    "path": "/docs/components/model-selector#modelselector.props"
+  },
+  {
+    "head": "ModelSelector",
+    "title": "ModelOption",
+    "component": false,
+    "path": "/docs/components/model-selector#modeloption"
+  },
+  {
+    "head": "ModelSelector",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/model-selector#ref"
+  },
+  {
+    "head": "ModelSelector",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/model-selector#accessibility"
+  },
+  {
     "title": "MonthPicker",
     "component": true,
     "path": "/docs/components/month-picker"
@@ -5763,6 +5810,47 @@
     "path": "/docs/components/rating#accessibility"
   },
   {
+    "title": "Reasoning",
+    "component": true,
+    "path": "/docs/components/reasoning"
+  },
+  {
+    "head": "Reasoning",
+    "title": "Reasoning General",
+    "component": false,
+    "path": "/docs/components/reasoning#general"
+  },
+  {
+    "head": "Reasoning",
+    "title": "Reasoning While the model thinks",
+    "component": false,
+    "path": "/docs/components/reasoning#while-the-model-thinks"
+  },
+  {
+    "head": "Reasoning",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/reasoning#apis"
+  },
+  {
+    "head": "Reasoning",
+    "title": "Reasoning Props",
+    "component": false,
+    "path": "/docs/components/reasoning#reasoning.props"
+  },
+  {
+    "head": "Reasoning",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/reasoning#ref"
+  },
+  {
+    "head": "Reasoning",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/reasoning#accessibility"
+  },
+  {
     "title": "RichTextEditor",
     "component": true,
     "path": "/docs/components/rich-text-editor"
@@ -7072,6 +7160,53 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/tags-input#accessibility"
+  },
+  {
+    "title": "Terminal",
+    "component": true,
+    "path": "/docs/components/terminal"
+  },
+  {
+    "head": "Terminal",
+    "title": "Terminal General",
+    "component": false,
+    "path": "/docs/components/terminal#general"
+  },
+  {
+    "head": "Terminal",
+    "title": "Terminal Streaming",
+    "component": false,
+    "path": "/docs/components/terminal#streaming"
+  },
+  {
+    "head": "Terminal",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/terminal#apis"
+  },
+  {
+    "head": "Terminal",
+    "title": "Terminal Props",
+    "component": false,
+    "path": "/docs/components/terminal#terminal.props"
+  },
+  {
+    "head": "Terminal",
+    "title": "TerminalLine",
+    "component": false,
+    "path": "/docs/components/terminal#terminalline"
+  },
+  {
+    "head": "Terminal",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/terminal#ref"
+  },
+  {
+    "head": "Terminal",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/terminal#accessibility"
   },
   {
     "title": "Text",

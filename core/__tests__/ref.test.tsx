@@ -33,10 +33,12 @@ const {
   PromptInput,
   QRCode,
   RangeSlider,
+  Reasoning,
   RichTextEditor,
   ScrollShadow,
   SunburstChart,
   TableOfContents,
+  Terminal,
   ThemeIcon,
   ToggleGroup,
   WaffleChart,
@@ -655,6 +657,8 @@ const cases: Array<[string, (ref: Ref) => React.ReactElement, string?]> = [
       <ColorSwatchPicker ref={ref} aria-label="Color" colors={['#0070f3']} />
     )
   ],
+  ['Reasoning', (ref) => <Reasoning ref={ref}>Text</Reasoning>],
+  ['Terminal', (ref) => <Terminal ref={ref} lines={[{ text: 'Done' }]} />],
   ['Alert', (ref) => <Alert ref={ref}>Your trial ends soon.</Alert>],
   ['Chip', (ref) => <Chip ref={ref}>React</Chip>, 'INPUT'],
   [
