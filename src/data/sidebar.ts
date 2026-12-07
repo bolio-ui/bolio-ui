@@ -199,6 +199,11 @@ export const components = [
     tag: 'New'
   },
   {
+    name: 'AspectRatio',
+    url: '/docs/components/aspect-ratio',
+    tag: 'New'
+  },
+  {
     name: 'Chip',
     url: '/docs/components/chip',
     tag: 'New'
@@ -256,6 +261,11 @@ export const components = [
   {
     name: 'Row',
     url: '/docs/components/row'
+  },
+  {
+    name: 'ScrollShadow',
+    url: '/docs/components/scroll-shadow',
+    tag: 'New'
   },
   {
     name: 'Splitter',
@@ -345,6 +355,16 @@ export const components = [
     url: '/docs/components/button-group'
   },
   {
+    name: 'DownloadTrigger',
+    url: '/docs/components/download-trigger',
+    tag: 'New'
+  },
+  {
+    name: 'FileButton',
+    url: '/docs/components/file-button',
+    tag: 'New'
+  },
+  {
     name: 'Menu',
     url: '/docs/components/menu',
     tag: 'Updated'
@@ -390,6 +410,11 @@ export const components = [
     tag: 'Updated'
   },
   {
+    name: 'Field',
+    url: '/docs/components/field',
+    tag: 'New'
+  },
+  {
     name: 'MiniCalendar',
     url: '/docs/components/mini-calendar',
     tag: 'New'
@@ -423,8 +448,18 @@ export const components = [
     url: '/docs/components/input'
   },
   {
+    name: 'NativeSelect',
+    url: '/docs/components/native-select',
+    tag: 'New'
+  },
+  {
     name: 'Number Input',
     url: '/docs/components/number-input'
+  },
+  {
+    name: 'RangeSlider',
+    url: '/docs/components/range-slider',
+    tag: 'New'
   },
   {
     name: 'Tags Input',
@@ -682,6 +717,11 @@ export const components = [
     name: 'Tag',
     url: '/docs/components/tag',
     tag: 'Updated'
+  },
+  {
+    name: 'ThemeIcon',
+    url: '/docs/components/theme-icon',
+    tag: 'New'
   },
   {
     name: 'Timeline',
