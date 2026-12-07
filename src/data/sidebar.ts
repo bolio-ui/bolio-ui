@@ -129,6 +129,11 @@ export const guide = [
     tag: 'New'
   },
   {
+    name: 'DESIGN.md',
+    url: '/docs/guide/design-md',
+    tag: 'New'
+  },
+  {
     name: 'Frameworks',
     url: '',
     icon: 'Package'

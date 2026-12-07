@@ -130,6 +130,11 @@ export const menuMobile = [
             name: 'AGENTS.md',
             url: '/docs/guide/agents-md',
             group: 'Guide'
+          },
+          {
+            name: 'DESIGN.md',
+            url: '/docs/guide/design-md',
+            group: 'Guide'
           }
         ]
       },

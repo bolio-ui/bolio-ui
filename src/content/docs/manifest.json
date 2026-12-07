@@ -141,6 +141,11 @@
               "title": "AGENTS.md",
               "keywords": "agents.md, claude.md, ai, agents, bolio ui",
               "path": "/docs/guide/agents-md.mdx"
+            },
+            {
+              "title": "DESIGN.md",
+              "keywords": "design.md, design system, tokens, colors, typography, ai, agents, bolio ui",
+              "path": "/docs/guide/design-md.mdx"
             }
           ]
         },

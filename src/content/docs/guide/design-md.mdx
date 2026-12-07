@@ -1,0 +1,139 @@
+import Docs from 'src/templates/Docs'
+import { Spacer } from 'core'
+
+export const meta = {
+  title: 'DESIGN.md',
+  description:
+    'A DESIGN.md with the colors, type, spacing and rules of Bolio UI, so AI coding agents build screens that look like the rest of your app.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## DESIGN.md
+
+<Spacer h={2} />
+
+### Why a DESIGN.md
+
+[AGENTS.md](/docs/guide/agents-md) tells an agent where the props of each component are. `DESIGN.md` tells it how the screens should look: which color goes where, the type scale, the spacing and the patterns to follow. With both files, an agent picks the right component and uses it the way the rest of the app does.
+
+Save the file below as `DESIGN.md` at the root of your project, and link it from `AGENTS.md` or `CLAUDE.md` so the agent reads it. It describes the default themes; change the values when you [customize the theme](/docs/guide/customize-themes).
+
+<Spacer h={2} />
+
+### The file
+
+````md
+# Design
+
+This app is built with Bolio UI (@bolio-ui/core) and its default light and dark themes.
+Read this file before writing UI code. For the props of a component, read
+https://bolio-ui.com/md/components/<name>, or the index at https://bolio-ui.com/llms.txt.
+
+## Principles
+
+- Calm surfaces: the background and one border color. Depth comes from borders;
+  shadows only go on things that float, like popovers, dropdowns and modals.
+- One accent: the primary color marks the main action of a view. Everything else
+  uses the default style.
+- Status colors only for status: success, warning and error never decorate.
+- Every screen works in light and dark, so colors always come from the theme.
+
+## Colors
+
+Read colors from `useTheme().palette`. The names are the same in both themes,
+so never write a hex value in a component.
+
+| Token       | Use                                   | Light   | Dark    |
+| ----------- | ------------------------------------- | ------- | ------- |
+| background  | page and card surface                 | #fff    | #08090c |
+| foreground  | main text                             | #000    | #fff    |
+| accents_1   | subtle fill, hovered row              | #fafafa | #0d0e12 |
+| accents_2   | fill of inputs and tracks             | #eaeaea | #14171d |
+| accents_5   | secondary text, captions, icons       | #666    | #868c98 |
+| border      | dividers and outlines                 | #eaeaea | #14171d |
+| primary     | main action, focus ring, selection    | #60A5FA | #60A5FA |
+| secondary   | second accent, used sparingly         | #A78BFA | #A78BFA |
+| success     | done, saved, online                   | #4ADE80 | #4ADE80 |
+| warning     | needs attention soon                  | #FFD666 | #FFD666 |
+| error       | failed, destructive, invalid          | #F87171 | #F87171 |
+| info        | neutral notice                        | #FF6A3D | #FF6A3D |
+| link        | text links                            | #0070f3 | #3291ff |
+
+Each status color also has `Light`, `Lighter` and `Dark` shades, for example
+`successLight` and `successDark`: the light shade is a tinted background, the
+dark shade is the text on top of it.
+
+## Typography
+
+- Font: Inter (`theme.font.sans`); code uses `theme.font.mono`.
+- Base size 16px, line height 1.5.
+- Headings: h1 3rem bold, h2 2.25rem, h3 1.5rem, h4 1.25rem, h5 1rem, h6 0.875rem,
+  all semibold with tight letter spacing.
+- Write text with `Text`: `h1` to `h6`, `p`, `small`, `b`. `small` and `b` are
+  inline, so put a title and its text on separate lines with `Text p b my={0}`.
+- Secondary text uses `accents_5`, never a lighter gray.
+
+## Spacing and size
+
+- The unit is 16px (`theme.layout.unit`). The gap between blocks is 16pt,
+  with half and quarter steps of 8pt and 4pt.
+- Every component takes `w`, `h`, `px`, `py`, `mx`, `my`, `font` and `scale`.
+  A number multiplies the unit, so `my={2}` is 32px; a string is used as it is.
+- Space blocks with `Spacer h={...}`, lay out with `Grid` and `Flex`.
+- Make a component bigger or smaller with `scale`, not with font sizes.
+- Pages are at most 900pt wide, with a 16pt margin.
+
+## Shape and elevation
+
+- Radius: 10px (`theme.layout.radius`) on cards, inputs and buttons.
+- Shadows: `shadowSmall` for dropdowns and popovers, `shadowMedium` for raised
+  cards, `shadowLarge` for modals. Flat cards use a border instead.
+- The backdrop of modals and drawers is black at 25% in light and 75% in dark.
+
+## Motion
+
+- Short and functional: 0.1s to 0.35s, ease or `cubic-bezier(0.4, 0, 0.2, 1)`.
+- Motion explains a change of state, like opening, closing or moving.
+- Your own animations check `useReducedMotion` and stay still when it is on.
+
+## Components
+
+- Buttons: one `type="primary"` per view for the main action; `type="error"`
+  for destructive actions, behind a confirmation. Others stay `default`.
+- Forms: `Input`, `Select` and the other inputs, with a visible label above.
+  Errors are written under the field and say what to do next.
+- Feedback: `Note` for messages on the page, `useToasts` for short news after an
+  action, `Modal` to confirm, `Drawer` for side tasks.
+- Loading: `Skeleton` where content will appear, `Loading` or `Spinner` in a
+  button or small area.
+- Empty states: `EmptyState` that says how to fill the space, with one action.
+- Labels: `Badge` for counts, `Tag` for categories and status.
+
+## Accessibility
+
+- Contrast of at least 4.5:1 for text. Text over primary or status colors uses
+  the `Dark` shade, or foreground.
+- Every control has a visible label or an `aria-label`.
+- Keep the focus ring of the components; never remove `outline`.
+- Do not show meaning with color alone: add text or an icon.
+````
+
+<Spacer h={2} />
+
+### Keep it in sync
+
+- • Change the colors table and the numbers when you change the theme, so the agent and the app agree.
+- • Add the patterns your team settles on, like the layout of a settings page or the wording of buttons.
+- • Keep it short: an agent reads it on every task, and a long file costs time and tokens.
+
+<Spacer h={2} />
+
+### Related documentation
+
+- • [AGENTS.md](/docs/guide/agents-md): links the Bolio UI docs for agents
+- • [Default theme](/docs/guide/default-theme): every token of the light and dark themes
+- • [Scale and spacing](/docs/guide/scale-and-spacing): how the size props work
+- • [MCP Server](/docs/guide/mcp-server): lets an agent read the theme variables and the docs of each component
+
+export default Docs.withMeta(meta)

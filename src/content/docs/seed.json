@@ -10100,6 +10100,35 @@
     "path": "/docs/guide/agents-md#related-documentation"
   },
   {
+    "title": "DESIGN.md",
+    "component": true,
+    "path": "/docs/guide/design-md"
+  },
+  {
+    "head": "DESIGN.md",
+    "title": "Why a DESIGN.md",
+    "component": false,
+    "path": "/docs/guide/design-md#why-a-design.md"
+  },
+  {
+    "head": "DESIGN.md",
+    "title": "The file",
+    "component": false,
+    "path": "/docs/guide/design-md#the-file"
+  },
+  {
+    "head": "DESIGN.md",
+    "title": "Keep it in sync",
+    "component": false,
+    "path": "/docs/guide/design-md#keep-it-in-sync"
+  },
+  {
+    "head": "DESIGN.md",
+    "title": "Related documentation",
+    "component": false,
+    "path": "/docs/guide/design-md#related-documentation"
+  },
+  {
     "title": "Example with Gatsby",
     "component": true,
     "path": "/docs/guide/bolio-ui-plus-gatsby"
