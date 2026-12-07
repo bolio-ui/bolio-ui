@@ -2,11 +2,19 @@
    shows only on the side that still has content behind it. */
 .root {
   overflow: auto;
+  outline: none;
   background-repeat: no-repeat;
   background-attachment: local, local, scroll, scroll;
 }
 
+.root:focus-visible {
+  outline: 2px solid var(--scroll-shadow-focus);
+  outline-offset: -2px;
+}
+
 .vertical {
+  overflow-x: hidden;
+  overflow-y: auto;
   background-image:
     linear-gradient(var(--scroll-shadow-bg) 30%, transparent),
     linear-gradient(transparent, var(--scroll-shadow-bg) 70%),
@@ -33,6 +41,8 @@
 }
 
 .horizontal {
+  overflow-x: auto;
+  overflow-y: hidden;
   background-image:
     linear-gradient(to right, var(--scroll-shadow-bg) 30%, transparent),
     linear-gradient(to left, var(--scroll-shadow-bg) 30%, transparent),

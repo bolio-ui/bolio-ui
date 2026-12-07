@@ -176,6 +176,28 @@ describe('<ScrollShadow />', () => {
     draw(<ScrollShadow data-testid="scroll">Content</ScrollShadow>)
     expect(screen.getByTestId('scroll')).toHaveAttribute('tabindex', '0')
   })
+
+  it('scrolls a sideways area with the wheel until an end', () => {
+    draw(
+      <ScrollShadow data-testid="row" orientation="horizontal">
+        Content
+      </ScrollShadow>
+    )
+    const row = screen.getByTestId('row')
+    Object.defineProperty(row, 'scrollWidth', { value: 300 })
+    Object.defineProperty(row, 'clientWidth', { value: 100 })
+    const wheel = (deltaY: number) => {
+      const event = new WheelEvent('wheel', { deltaY, cancelable: true })
+      row.dispatchEvent(event)
+      return event.defaultPrevented
+    }
+    expect(wheel(150)).toBe(true)
+    expect(row.scrollLeft).toBe(150)
+    expect(wheel(100)).toBe(true)
+    expect(row.scrollLeft).toBe(200)
+    // at the end the page scrolls instead
+    expect(wheel(50)).toBe(false)
+  })
 })
 
 describe('<Field />', () => {
