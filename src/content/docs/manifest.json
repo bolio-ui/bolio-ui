@@ -80,6 +80,21 @@
               "path": "/docs/guide/form-recipes.mdx"
             },
             {
+              "title": "Form libraries",
+              "keywords": "form libraries, react hook form, tanstack form, controller, register, validation, bolio ui",
+              "path": "/docs/guide/form-libraries.mdx"
+            },
+            {
+              "title": "Animation",
+              "keywords": "animation, motion, transition, reduced motion, useCollapse, useInViewport, bolio ui",
+              "path": "/docs/guide/animation.mdx"
+            },
+            {
+              "title": "Composition",
+              "keywords": "composition, compound components, render props, wrapper, forwardRef, refs, bolio ui",
+              "path": "/docs/guide/composition.mdx"
+            },
+            {
               "title": "Page structure",
               "keywords": "page structure, layout, section, container, row, col, grid",
               "path": "/docs/guide/page-structure.mdx"

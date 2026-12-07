@@ -62,6 +62,21 @@ export const guide = [
     tag: 'New'
   },
   {
+    name: 'Form libraries',
+    url: '/docs/guide/form-libraries',
+    tag: 'New'
+  },
+  {
+    name: 'Animation',
+    url: '/docs/guide/animation',
+    tag: 'New'
+  },
+  {
+    name: 'Composition',
+    url: '/docs/guide/composition',
+    tag: 'New'
+  },
+  {
     name: 'Page structure',
     url: '/docs/guide/page-structure'
   },

@@ -1,0 +1,209 @@
+import Docs from 'src/templates/Docs'
+import { Spacer } from 'core'
+
+export const meta = {
+  title: 'Form libraries',
+  description:
+    'Connect the fields of Bolio UI to React Hook Form and TanStack Form, with errors, selects, checkboxes and toggles.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## Form libraries
+
+Bolio UI has its own [useForm](/docs/hooks/use-form), and the [Form recipes](/docs/guide/form-recipes) show it in use. When your app already uses React Hook Form or TanStack Form, the fields connect to them in a few lines. This page shows how, field by field.
+
+<Spacer h={2} />
+
+### Two hooks with the same name
+
+Bolio UI, React Hook Form and TanStack Form all export a `useForm`. Import the one of the library under another name, so the file says which one it uses.
+
+```tsx
+import { useForm as useHookForm } from 'react-hook-form'
+import { useForm as useTanStackForm } from '@tanstack/react-form'
+```
+
+<Spacer h={2} />
+
+### React Hook Form with text fields
+
+`register` gives a field its `name`, `ref`, `onChange` and `onBlur`. Input and Textarea pass the `ref` to the native `input` and `textarea`, so the spread is all they need. Show the error with `error` and `errorMessage`, which also set `aria-invalid` and tie the message to the field.
+
+```tsx
+import { useForm as useHookForm } from 'react-hook-form'
+import { Button, Input, Textarea } from '@bolio-ui/core'
+
+type Values = { email: string; message: string }
+
+export function ContactForm() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting }
+  } = useHookForm<Values>()
+
+  return (
+    <form onSubmit={handleSubmit(send)}>
+      <Input
+        label="E-mail"
+        {...register('email', {
+          required: 'Enter your e-mail so we can answer.',
+          pattern: { value: /@/, message: 'Enter an e-mail such as name@company.com' }
+        })}
+        error={Boolean(errors.email)}
+        errorMessage={errors.email?.message}
+      />
+      <Textarea
+        aria-label="Message"
+        {...register('message', { required: 'Write a message before you send it.' })}
+        error={Boolean(errors.message)}
+        errorMessage={errors.message?.message}
+      />
+      <Button htmlType="submit" loading={isSubmitting}>
+        Send message
+      </Button>
+    </form>
+  )
+}
+```
+
+The fields stay uncontrolled, as React Hook Form prefers, so typing does not render the whole form. Start values go in `defaultValues` of the hook, not in `initialValue` of each field.
+
+<Spacer h={2} />
+
+### React Hook Form with selects, checkboxes and toggles
+
+Select, Checkbox and Toggle draw their own controls and have no native `input` to take the `ref`. Connect them with `Controller`, which gives `value` and `onChange` to pass on.
+
+```tsx
+import { Controller, useForm as useHookForm } from 'react-hook-form'
+import { Checkbox, Select, Toggle } from '@bolio-ui/core'
+
+const { control } = useHookForm({
+  defaultValues: { plan: 'pro', terms: false, newsletter: true }
+})
+
+<Controller
+  name="plan"
+  control={control}
+  render={({ field }) => (
+    <Select aria-label="Plan" value={field.value} onChange={field.onChange}>
+      <Select.Option value="free">Free</Select.Option>
+      <Select.Option value="pro">Pro</Select.Option>
+    </Select>
+  )}
+/>
+
+<Controller
+  name="terms"
+  control={control}
+  rules={{ required: 'Accept the terms to continue.' }}
+  render={({ field }) => (
+    <Checkbox
+      checked={field.value}
+      onChange={(event) => field.onChange(event.target.checked)}
+    >
+      I accept the terms
+    </Checkbox>
+  )}
+/>
+
+<Controller
+  name="newsletter"
+  control={control}
+  render={({ field }) => (
+    <Toggle
+      aria-label="Newsletter"
+      checked={field.value}
+      onChange={(event) => field.onChange(event.target.checked)}
+    />
+  )}
+/>
+```
+
+Select calls `onChange` with the value, so it goes straight to the field. Checkbox and Toggle call it with an event, so pass `event.target.checked`.
+
+<Spacer h={2} />
+
+### TanStack Form
+
+TanStack Form keeps the value in its state and gives it to each field in `form.Field`. Pass `field.state.value` and `field.handleChange` to the component, and `field.handleBlur` so validation on blur runs. The errors are in `field.state.meta.errors`.
+
+```tsx
+import { useForm as useTanStackForm } from '@tanstack/react-form'
+import { Button, Input, Select } from '@bolio-ui/core'
+
+export function SignupForm() {
+  const form = useTanStackForm({
+    defaultValues: { email: '', plan: 'free' },
+    onSubmit: async ({ value }) => {
+      await fetch('/api/signup', { method: 'POST', body: JSON.stringify(value) })
+    }
+  })
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        form.handleSubmit()
+      }}
+    >
+      <form.Field
+        name="email"
+        validators={{
+          onBlur: ({ value }) =>
+            value.includes('@') ? undefined : 'Enter an e-mail such as name@company.com'
+        }}
+      >
+        {(field) => (
+          <Input
+            label="E-mail"
+            name={field.name}
+            value={field.state.value}
+            onChange={(event) => field.handleChange(event.target.value)}
+            onBlur={field.handleBlur}
+            error={field.state.meta.errors.length > 0}
+            errorMessage={field.state.meta.errors.join(' ')}
+          />
+        )}
+      </form.Field>
+
+      <form.Field name="plan">
+        {(field) => (
+          <Select
+            aria-label="Plan"
+            value={field.state.value}
+            onChange={(value) => field.handleChange(value as string)}
+          >
+            <Select.Option value="free">Free</Select.Option>
+            <Select.Option value="pro">Pro</Select.Option>
+          </Select>
+        )}
+      </form.Field>
+
+      <form.Subscribe selector={(state) => state.isSubmitting}>
+        {(isSubmitting) => (
+          <Button htmlType="submit" loading={isSubmitting}>
+            Create account
+          </Button>
+        )}
+      </form.Subscribe>
+    </form>
+  )
+}
+```
+
+Here the fields are controlled, so an Input shows the value the form gives back. A field that should refuse or rewrite what was typed can do it in `handleChange`.
+
+<Spacer h={2} />
+
+### Which one to pick
+
+- • **useForm of Bolio UI** has no dependency and covers validation, errors from the server, dirty state and lists. Start with it.
+- • **React Hook Form** suits long forms where typing should not render the whole form.
+- • **TanStack Form** suits apps that already use TanStack and want typed field names and async validators.
+
+Any of them works with every field of the library. The difference is only in how the value reaches the field.
+
+export default Docs.withMeta(meta)

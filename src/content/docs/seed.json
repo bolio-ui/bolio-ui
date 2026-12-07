@@ -10858,6 +10858,117 @@
     "path": "/docs/guide/form-recipes#edit-a-record-that-loads-later"
   },
   {
+    "title": "Form libraries",
+    "component": true,
+    "path": "/docs/guide/form-libraries"
+  },
+  {
+    "head": "Form libraries",
+    "title": "Two hooks with the same name",
+    "component": false,
+    "path": "/docs/guide/form-libraries#two-hooks-with-the-same-name"
+  },
+  {
+    "head": "Form libraries",
+    "title": "React Hook Form with text fields",
+    "component": false,
+    "path": "/docs/guide/form-libraries#react-hook-form-with-text-fields"
+  },
+  {
+    "head": "Form libraries",
+    "title": "React Hook Form with selects, checkboxes and toggles",
+    "component": false,
+    "path": "/docs/guide/form-libraries#react-hook-form-with-selects-checkboxes-and-toggles"
+  },
+  {
+    "head": "Form libraries",
+    "title": "TanStack Form",
+    "component": false,
+    "path": "/docs/guide/form-libraries#tanstack-form"
+  },
+  {
+    "head": "Form libraries",
+    "title": "Which one to pick",
+    "component": false,
+    "path": "/docs/guide/form-libraries#which-one-to-pick"
+  },
+  {
+    "title": "Animation",
+    "component": true,
+    "path": "/docs/guide/animation"
+  },
+  {
+    "head": "Animation",
+    "title": "What moves on its own",
+    "component": false,
+    "path": "/docs/guide/animation#what-moves-on-its-own"
+  },
+  {
+    "head": "Animation",
+    "title": "Reduced motion",
+    "component": false,
+    "path": "/docs/guide/animation#reduced-motion"
+  },
+  {
+    "head": "Animation",
+    "title": "Open and close a block",
+    "component": false,
+    "path": "/docs/guide/animation#open-and-close-a-block"
+  },
+  {
+    "head": "Animation",
+    "title": "Show a block when it scrolls into view",
+    "component": false,
+    "path": "/docs/guide/animation#show-a-block-when-it-scrolls-into-view"
+  },
+  {
+    "head": "Animation",
+    "title": "With a motion library",
+    "component": false,
+    "path": "/docs/guide/animation#with-a-motion-library"
+  },
+  {
+    "head": "Animation",
+    "title": "Good motion",
+    "component": false,
+    "path": "/docs/guide/animation#good-motion"
+  },
+  {
+    "title": "Composition",
+    "component": true,
+    "path": "/docs/guide/composition"
+  },
+  {
+    "head": "Composition",
+    "title": "Compound components",
+    "component": false,
+    "path": "/docs/guide/composition#compound-components"
+  },
+  {
+    "head": "Composition",
+    "title": "Render props",
+    "component": false,
+    "path": "/docs/guide/composition#render-props"
+  },
+  {
+    "head": "Composition",
+    "title": "Your own components",
+    "component": false,
+    "path": "/docs/guide/composition#your-own-components"
+  },
+  {
+    "head": "Composition",
+    "title": "Fields with a label and an error",
+    "component": false,
+    "path": "/docs/guide/composition#fields-with-a-label-and-an-error"
+  },
+  {
+    "head": "Composition",
+    "title": "Refs",
+    "component": false,
+    "path": "/docs/guide/composition#refs"
+  },
+  {
     "title": "Page structure",
     "component": true,
     "path": "/docs/guide/page-structure"

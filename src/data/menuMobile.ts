@@ -66,6 +66,21 @@ export const menuMobile = [
             group: 'Guide'
           },
           {
+            name: 'Form libraries',
+            url: '/docs/guide/form-libraries',
+            group: 'Guide'
+          },
+          {
+            name: 'Animation',
+            url: '/docs/guide/animation',
+            group: 'Guide'
+          },
+          {
+            name: 'Composition',
+            url: '/docs/guide/composition',
+            group: 'Guide'
+          },
+          {
             name: 'Page structure',
             url: '/docs/guide/page-structure',
             group: 'Guide'
