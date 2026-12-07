@@ -78,6 +78,7 @@ export const CORE_EXPORT_NAMES = new Set([
   'NavigationMenu',
   'PromptInput',
   'RangeSlider',
+  'RichTextEditor',
   'ScrollShadow',
   'ThemeIcon',
   'WeekPicker',

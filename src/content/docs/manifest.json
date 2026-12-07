@@ -752,6 +752,11 @@
               "path": "/docs/components/rating.mdx"
             },
             {
+              "title": "RichTextEditor",
+              "keywords": "rich text editor, wysiwyg, editor, text, bold, italic, heading, list, link, html, bolio ui",
+              "path": "/docs/components/rich-text-editor.mdx"
+            },
+            {
               "title": "RollingNumber",
               "keywords": "rolling number, odometer, counter, animated number, digits, stat",
               "path": "/docs/components/rolling-number.mdx"

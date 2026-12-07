@@ -26,6 +26,7 @@ const {
   NavigationMenu,
   PromptInput,
   RangeSlider,
+  RichTextEditor,
   ScrollShadow,
   SunburstChart,
   ThemeIcon,
@@ -610,6 +611,7 @@ const cases: Array<[string, (ref: Ref) => React.ReactElement, string?]> = [
       />
     )
   ],
+  ['RichTextEditor', (ref) => <RichTextEditor ref={ref} />],
   ['Alert', (ref) => <Alert ref={ref}>Your trial ends soon.</Alert>],
   ['Chip', (ref) => <Chip ref={ref}>React</Chip>, 'INPUT'],
   [

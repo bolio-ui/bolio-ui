@@ -717,6 +717,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'RichTextEditor',
+            url: '/docs/components/rich-text-editor',
+            group: 'Components'
+          },
+          {
             name: 'RollingNumber',
             url: '/docs/components/rolling-number',
             group: 'Components'

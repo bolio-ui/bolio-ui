@@ -5453,6 +5453,65 @@
     "path": "/docs/components/rating#accessibility"
   },
   {
+    "title": "RichTextEditor",
+    "component": true,
+    "path": "/docs/components/rich-text-editor"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "RichTextEditor General",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#general"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "RichTextEditor Controlled",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#controlled"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "RichTextEditor Controls",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#controls"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "RichTextEditor Disabled",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#disabled"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#apis"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "RichTextEditor Props",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#richtexteditor.props"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "HTML and safety",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#html-and-safety"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#ref"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#accessibility"
+  },
+  {
     "title": "RollingNumber",
     "component": true,
     "path": "/docs/components/rolling-number"
