@@ -472,6 +472,11 @@ export const components = [
     tag: 'New'
   },
   {
+    name: 'RichTextEditor',
+    url: '/docs/components/rich-text-editor',
+    tag: 'New'
+  },
+  {
     name: 'Tags Input',
     url: '/docs/components/tags-input',
     tag: 'New'
