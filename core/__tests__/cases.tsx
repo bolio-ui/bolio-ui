@@ -14,6 +14,7 @@ const {
   BulletChart,
   ChatMessage,
   CompareSlider,
+  DataGrid,
   DownloadTrigger,
   Field,
   FileButton,
@@ -648,6 +649,15 @@ export const cases: Array<[string, () => React.ReactElement]> = [
   ],
   ['ChatMessage', () => <ChatMessage copyValue="Hi">Hello</ChatMessage>],
   ['PromptInput', () => <PromptInput onSubmit={() => {}} />],
+  [
+    'DataGrid',
+    () => (
+      <DataGrid
+        data={[{ name: 'Ada' }]}
+        columns={[{ prop: 'name', label: 'Name' }]}
+      />
+    )
+  ],
   ['Alert', () => <Alert title="Heads up">Your trial ends soon.</Alert>],
   [
     'Chip',

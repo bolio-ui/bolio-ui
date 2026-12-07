@@ -377,6 +377,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'DataGrid',
+            url: '/docs/components/data-grid',
+            group: 'Components'
+          },
+          {
             name: 'DatePicker',
             url: '/docs/components/date-picker',
             group: 'Components'

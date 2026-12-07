@@ -14,6 +14,9 @@ export type TableColumnProps<TableDataItem extends TableDataItemBase> = {
   className?: string
   // the header becomes a button that sorts the rows by this column
   sortable?: boolean
+  // keeps the column out of the table, with the order and the state of the
+  // table untouched
+  hidden?: boolean
   // how two rows compare, when the default order of the values does not fit
   sorter?: (a: TableDataItem, b: TableDataItem) => number
   render?: TableColumnRender<TableDataItem>
@@ -29,6 +32,7 @@ const TableColumn = <TableDataItem extends TableDataItemBase>(
     width,
     className = '',
     sortable = false,
+    hidden = false,
     sorter,
     render: renderHandler = defaultRender
   } = columnProps
@@ -45,6 +49,7 @@ const TableColumn = <TableDataItem extends TableDataItemBase>(
       width,
       className,
       sortable,
+      hidden,
       sorter,
       renderHandler
     })
@@ -55,6 +60,7 @@ const TableColumn = <TableDataItem extends TableDataItemBase>(
     width,
     className,
     sortable,
+    hidden,
     sorter,
     renderHandler,
     updateColumn

@@ -1,0 +1,33 @@
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  align-items: center;
+}
+
+.search {
+  flex: 1 1 14em;
+  max-width: 24em;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.count {
+  font-size: 0.875em;
+  color: var(--grid-muted);
+}
+
+.empty {
+  margin: 0;
+  padding: 1.5em 0;
+  text-align: center;
+  color: var(--grid-muted);
+}
