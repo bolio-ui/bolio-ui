@@ -1735,6 +1735,47 @@
     "path": "/docs/components/command#accessibility"
   },
   {
+    "title": "CompareSlider",
+    "component": true,
+    "path": "/docs/components/compare-slider"
+  },
+  {
+    "head": "CompareSlider",
+    "title": "CompareSlider General",
+    "component": false,
+    "path": "/docs/components/compare-slider#general"
+  },
+  {
+    "head": "CompareSlider",
+    "title": "CompareSlider Controlled",
+    "component": false,
+    "path": "/docs/components/compare-slider#controlled"
+  },
+  {
+    "head": "CompareSlider",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/compare-slider#apis"
+  },
+  {
+    "head": "CompareSlider",
+    "title": "CompareSlider Props",
+    "component": false,
+    "path": "/docs/components/compare-slider#compareslider.props"
+  },
+  {
+    "head": "CompareSlider",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/compare-slider#ref"
+  },
+  {
+    "head": "CompareSlider",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/compare-slider#accessibility"
+  },
+  {
     "title": "CompositeChart",
     "component": true,
     "path": "/docs/components/composite-chart"
@@ -3714,6 +3755,47 @@
     "path": "/docs/components/menu#accessibility"
   },
   {
+    "title": "Menubar",
+    "component": true,
+    "path": "/docs/components/menubar"
+  },
+  {
+    "head": "Menubar",
+    "title": "Menubar General",
+    "component": false,
+    "path": "/docs/components/menubar#general"
+  },
+  {
+    "head": "Menubar",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/menubar#apis"
+  },
+  {
+    "head": "Menubar",
+    "title": "Menubar Props",
+    "component": false,
+    "path": "/docs/components/menubar#menubar.props"
+  },
+  {
+    "head": "Menubar",
+    "title": "Menubar.Menu Props",
+    "component": false,
+    "path": "/docs/components/menubar#menubar.menu.props"
+  },
+  {
+    "head": "Menubar",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/menubar#ref"
+  },
+  {
+    "head": "Menubar",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/menubar#accessibility"
+  },
+  {
     "title": "MiniCalendar",
     "component": true,
     "path": "/docs/components/mini-calendar"
@@ -4031,6 +4113,53 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/native-select#accessibility"
+  },
+  {
+    "title": "NavigationMenu",
+    "component": true,
+    "path": "/docs/components/navigation-menu"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "NavigationMenu General",
+    "component": false,
+    "path": "/docs/components/navigation-menu#general"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/navigation-menu#apis"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "NavigationMenu Props",
+    "component": false,
+    "path": "/docs/components/navigation-menu#navigationmenu.props"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "NavigationMenu.Item Props",
+    "component": false,
+    "path": "/docs/components/navigation-menu#navigationmenu.item.props"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "NavigationMenu.Link Props",
+    "component": false,
+    "path": "/docs/components/navigation-menu#navigationmenu.link.props"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/navigation-menu#ref"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/navigation-menu#accessibility"
   },
   {
     "title": "NavLink",

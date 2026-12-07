@@ -342,6 +342,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'CompareSlider',
+            url: '/docs/components/compare-slider',
+            group: 'Components'
+          },
+          {
             name: 'CompositeChart',
             url: '/docs/components/composite-chart',
             group: 'Components'
@@ -417,8 +422,18 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'Menubar',
+            url: '/docs/components/menubar',
+            group: 'Components'
+          },
+          {
             name: 'NativeSelect',
             url: '/docs/components/native-select',
+            group: 'Components'
+          },
+          {
+            name: 'NavigationMenu',
+            url: '/docs/components/navigation-menu',
             group: 'Components'
           },
           {

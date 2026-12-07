@@ -12,11 +12,14 @@ const {
   Badge,
   BarsList,
   BulletChart,
+  CompareSlider,
   DownloadTrigger,
   Field,
   FileButton,
   MatrixChart,
+  Menubar,
   NativeSelect,
+  NavigationMenu,
   RangeSlider,
   ScrollShadow,
   SunburstChart,
@@ -617,6 +620,28 @@ export const cases: Array<[string, () => React.ReactElement]> = [
       <ThemeIcon type="success" light>
         A
       </ThemeIcon>
+    )
+  ],
+  [
+    'CompareSlider',
+    () => <CompareSlider before={<div>Before</div>} after={<div>After</div>} />
+  ],
+  [
+    'Menubar',
+    () => (
+      <Menubar>
+        <Menubar.Menu label="File">
+          <Menu.Item>New</Menu.Item>
+        </Menubar.Menu>
+      </Menubar>
+    )
+  ],
+  [
+    'NavigationMenu',
+    () => (
+      <NavigationMenu aria-label="Main">
+        <NavigationMenu.Item label="Docs" href="#" />
+      </NavigationMenu>
     )
   ],
   ['Alert', () => <Alert title="Heads up">Your trial ends soon.</Alert>],

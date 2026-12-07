@@ -589,6 +589,11 @@ export const components = [
     tag: 'Updated'
   },
   {
+    name: 'CompareSlider',
+    url: '/docs/components/compare-slider',
+    tag: 'New'
+  },
+  {
     name: 'CompositeChart',
     url: '/docs/components/composite-chart',
     tag: 'New'
@@ -865,6 +870,16 @@ export const components = [
     name: 'Command',
     url: '/docs/components/command',
     tag: 'Updated'
+  },
+  {
+    name: 'Menubar',
+    url: '/docs/components/menubar',
+    tag: 'New'
+  },
+  {
+    name: 'NavigationMenu',
+    url: '/docs/components/navigation-menu',
+    tag: 'New'
   },
   {
     name: 'NavLink',

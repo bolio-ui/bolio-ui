@@ -232,6 +232,11 @@
               "path": "/docs/components/chip.mdx"
             },
             {
+              "title": "CompareSlider",
+              "keywords": "compare slider, before after, image comparison, divider, slider, reveal, bolio ui",
+              "path": "/docs/components/compare-slider.mdx"
+            },
+            {
               "title": "DownloadTrigger",
               "keywords": "download, trigger, export, csv, file, blob, save, bolio ui",
               "path": "/docs/components/download-trigger.mdx"
@@ -462,9 +467,19 @@
               "path": "/docs/components/flex.mdx"
             },
             {
+              "title": "Menubar",
+              "keywords": "menubar, menu bar, file edit view, desktop menu, dropdown, keyboard, bolio ui",
+              "path": "/docs/components/menubar.mdx"
+            },
+            {
               "title": "NativeSelect",
               "keywords": "native select, select, dropdown, option, mobile, picker, form, bolio ui",
               "path": "/docs/components/native-select.mdx"
+            },
+            {
+              "title": "NavigationMenu",
+              "keywords": "navigation menu, navbar, header, mega menu, links, dropdown, site navigation, bolio ui",
+              "path": "/docs/components/navigation-menu.mdx"
             },
             {
               "title": "Overlay",

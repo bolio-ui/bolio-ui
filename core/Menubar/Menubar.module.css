@@ -1,0 +1,8 @@
+.menubar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125em;
+  padding: 0.25em;
+  border: 1px solid var(--menubar-border);
+  border-radius: var(--menubar-radius);
+}

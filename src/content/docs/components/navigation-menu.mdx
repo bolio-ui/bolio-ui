@@ -1,0 +1,82 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { NavigationMenu } from 'core'
+
+export const meta = {
+  title: 'NavigationMenu',
+  description: 'The links of a site in a bar, where an item can open a panel with more links.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 140
+}
+
+## NavigationMenu
+
+The links of a site in a bar. An item with `href` is a link, and an item with children opens a panel with more links, on hover, focus or click.
+
+<Playground
+  desc="The panel sits in the page flow, so Tab walks through it right after its item."
+  scope={{ NavigationMenu }}
+  code={`
+<NavigationMenu aria-label="Main">
+  <NavigationMenu.Item label="Products">
+    <NavigationMenu.Link
+      href="#"
+      title="Analytics"
+      description="Charts and reports for your team."
+    />
+    <NavigationMenu.Link
+      href="#"
+      title="Automations"
+      description="Run tasks when something changes."
+    />
+    <NavigationMenu.Link
+      href="#"
+      title="Integrations"
+      description="Connect the tools you already use."
+    />
+  </NavigationMenu.Item>
+  <NavigationMenu.Item label="Docs" href="#" active />
+  <NavigationMenu.Item label="Pricing" href="#" />
+</NavigationMenu>
+`}
+/>
+
+<Attributes edit="/content/docs/components/navigation-menu.mdx">
+<Attributes.Title>NavigationMenu.Props</Attributes.Title>
+
+| Attribute      | Description                       | Type                | Accepted values          | Default |
+| -------------- | --------------------------------- | ------------------- | ------------------------ | ------- |
+| **aria-label** | names the navigation              | `string`            | -                        | -       |
+| ...            | native props of `nav`             | `HTMLAttributes`    | `'id', 'className', ...` | -       |
+
+<Attributes.Title>NavigationMenu.Item.Props</Attributes.Title>
+
+| Attribute    | Description                                              | Type        | Accepted values | Default |
+| ------------ | -------------------------------------------------------- | ----------- | --------------- | ------- |
+| **label**    | the name on the bar                                      | `ReactNode` | -               | -       |
+| **href**     | makes the item a link. Without it the children are its panel | `string`    | -               | -       |
+| **active**   | marks the page the user is on                            | `boolean`   | -               | `false` |
+| **children** | the content of the panel                                 | `ReactNode` | -               | -       |
+
+<Attributes.Title>NavigationMenu.Link.Props</Attributes.Title>
+
+| Attribute       | Description                 | Type                 | Accepted values | Default |
+| --------------- | --------------------------- | -------------------- | --------------- | ------- |
+| **title**       | the name of the link        | `ReactNode`          | -               | -       |
+| **description** | a short line under the name | `ReactNode`          | -               | -       |
+| ...             | native props of `a`         | `AnchorHTMLAttributes` | `'href', ...` | -       |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `nav`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The bar is a `nav`, an item with a panel is a button with `aria-expanded`, and the page the user is on has `aria-current="page"`.
+- • Left and Right move between the items of the bar, and Escape closes the panel and returns to its item.
+- • A panel is positioned inside its item, so a parent with `overflow: hidden` clips it.
+
+</Attributes>
+
+export default Docs.withMeta(meta)
