@@ -222,4 +222,25 @@ describe('<ModalsProvider />', () => {
     )
     spy.mockRestore()
   })
+
+  it('puts the confirm buttons in the actions row and frees the page scroll', async () => {
+    setup()
+    act(() => {
+      api.openConfirm({ title: 'Step 1', labels: { confirm: 'Next' } })
+    })
+    const next = screen.getByRole('button', { name: 'Next' })
+    const cancel = screen.getByRole('button', { name: 'Cancel' })
+    expect(next.parentElement).toBe(cancel.parentElement)
+    expect(next.parentElement).not.toBe(screen.getByRole('alertdialog'))
+    expect(document.body.style.overflow).toBe('hidden')
+
+    act(() => {
+      api.open({ title: 'Step 2' })
+    })
+    act(() => {
+      api.closeAll()
+    })
+    await act(() => new Promise((resolve) => setTimeout(resolve, 350)))
+    expect(document.body.style.overflow).not.toBe('hidden')
+  })
 })

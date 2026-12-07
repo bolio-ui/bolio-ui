@@ -130,28 +130,30 @@ const ModalsProvider: React.FC<ModalsProviderProps> = ({
             {title && <Modal.Title>{title}</Modal.Title>}
             {subtitle && <Modal.Subtitle>{subtitle}</Modal.Subtitle>}
             {content !== undefined && <Modal.Content>{content}</Modal.Content>}
+            {/* Modal finds its actions among its direct children, so they
+                are not wrapped in a fragment */}
             {kind === 'confirm' && (
-              <>
-                <Modal.Action
-                  passive
-                  {...cancelProps}
-                  onClick={() => {
-                    if (onCancel) onCancel()
-                    if (closeOnCancel) api.close(id)
-                  }}
-                >
-                  {text.cancel}
-                </Modal.Action>
-                <Modal.Action
-                  {...confirmProps}
-                  onClick={() => {
-                    if (onConfirm) onConfirm()
-                    if (closeOnConfirm) api.close(id)
-                  }}
-                >
-                  {text.confirm}
-                </Modal.Action>
-              </>
+              <Modal.Action
+                passive
+                {...cancelProps}
+                onClick={() => {
+                  if (onCancel) onCancel()
+                  if (closeOnCancel) api.close(id)
+                }}
+              >
+                {text.cancel}
+              </Modal.Action>
+            )}
+            {kind === 'confirm' && (
+              <Modal.Action
+                {...confirmProps}
+                onClick={() => {
+                  if (onConfirm) onConfirm()
+                  if (closeOnConfirm) api.close(id)
+                }}
+              >
+                {text.confirm}
+              </Modal.Action>
             )}
           </Modal>
         )
