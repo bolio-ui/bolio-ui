@@ -1,0 +1,77 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ActionBar, Button, Checkbox } from 'core'
+
+export const meta = {
+  title: 'ActionBar',
+  description: 'A floating bar with the actions for the selected items.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 169
+}
+
+## ActionBar
+
+A bar with the actions for the items selected in a list or a table. It shows the count, a button to clear the selection and your actions, and hides when nothing is selected. It floats at the bottom of the window unless `fixed` is off.
+
+<Playground
+  desc="Pass the count of selected items and the actions as children. Select some rows: the bar shows at the bottom of the window."
+  scope={{ ActionBar, Button, Checkbox }}
+  code={`
+() => {
+  const files = ['invoice-march.pdf', 'clients.csv', 'logo.png', 'notes.txt']
+  const [selected, setSelected] = React.useState([])
+  return (
+    <>
+      <Checkbox.Group value={selected} onChange={setSelected}>
+        {files.map((file) => (
+          <Checkbox key={file} value={file}>{file}</Checkbox>
+        ))}
+      </Checkbox.Group>
+      <ActionBar count={selected.length} onClear={() => setSelected([])}>
+        <Button auto scale={0.6}>Download</Button>
+        <Button auto scale={0.6} type="error">Delete</Button>
+      </ActionBar>
+    </>
+  )
+}
+`}
+/>
+
+<Playground
+  title="In place"
+  desc="With `fixed` off, the bar sits where you put it, such as above a table."
+  scope={{ ActionBar, Button }}
+  code={`
+<ActionBar count={2} fixed={false} countLabel={(count) => count + ' invoices'}>
+  <Button auto scale={0.6}>Mark as paid</Button>
+</ActionBar>
+`}
+/>
+
+<Attributes edit="/content/docs/components/action-bar.mdx">
+<Attributes.Title>ActionBar.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **count** | how many items are selected | `number` | - | - |
+| **countLabel** | writes the count | `(count: number) => ReactNode` | - | `'3 selected'` |
+| **onClear** | shows a button that clears the selection | `() => void` | - | - |
+| **clearLabel** | the name of the clear button | `string` | - | `'Clear selection'` |
+| **label** | the name of the toolbar, for screen readers | `string` | - | `'Selection actions'` |
+| **fixed** | floats at the bottom of the window | `boolean` | - | `true` |
+| ... | native props of `div` | `HTMLAttributes` | - | - |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the root `div`, while the bar shows.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The bar is a `toolbar` named by `label`.
+- • The count is a `status`, so screen readers announce a new selection.
+- • With reduced motion on, the bar shows without sliding in.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

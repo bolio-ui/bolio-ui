@@ -3,6 +3,7 @@ import React from 'react'
 import * as Bolio from '..'
 
 const {
+  ActionBar,
   Affix,
   Alert,
   AlphaSlider,
@@ -25,6 +26,7 @@ const {
   CompareSlider,
   DataGrid,
   DownloadTrigger,
+  EmojiReactionButton,
   Field,
   FileButton,
   HueSlider,
@@ -49,6 +51,7 @@ const {
   TextShimmer,
   ThemeIcon,
   ToggleGroup,
+  TrendChip,
   WaffleChart,
   GaugeChart,
   Heatmap,
@@ -767,6 +770,19 @@ export const cases: Array<[string, () => React.ReactElement]> = [
     () => <PromptSuggestion suggestions={['Summarize', 'Translate']} />
   ],
   ['TextShimmer', () => <TextShimmer>Thinking</TextShimmer>],
+  [
+    'ActionBar',
+    () => (
+      <ActionBar count={2} fixed={false} onClear={() => {}}>
+        <button type="button">Archive</button>
+      </ActionBar>
+    )
+  ],
+  [
+    'EmojiReactionButton',
+    () => <EmojiReactionButton emoji="👍" count={3} label="Thumbs up" />
+  ],
+  ['TrendChip', () => <TrendChip value={-4.2} />],
   ['Alert', () => <Alert title="Heads up">Your trial ends soon.</Alert>],
   [
     'Chip',

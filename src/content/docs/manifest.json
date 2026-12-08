@@ -232,6 +232,11 @@
               "path": "/docs/components/overview.mdx"
             },
             {
+              "title": "ActionBar",
+              "keywords": "action bar, bulk actions, selection, toolbar, floating, bolio ui",
+              "path": "/docs/components/action-bar.mdx"
+            },
+            {
               "title": "Affix",
               "keywords": "affix, fixed, pin, sticky, floating, back to top, overlay",
               "path": "/docs/components/affix.mdx"
@@ -320,6 +325,11 @@
               "title": "DownloadTrigger",
               "keywords": "download, trigger, export, csv, file, blob, save, bolio ui",
               "path": "/docs/components/download-trigger.mdx"
+            },
+            {
+              "title": "EmojiReactionButton",
+              "keywords": "emoji, reaction, like, toggle, chat, comments, bolio ui",
+              "path": "/docs/components/emoji-reaction-button.mdx"
             },
             {
               "title": "Field",
@@ -1070,6 +1080,11 @@
               "title": "Treemap",
               "keywords": "treemap, tree map, rectangles, hierarchy, proportions, chart, recharts",
               "path": "/docs/components/treemap.mdx"
+            },
+            {
+              "title": "TrendChip",
+              "keywords": "trend, change, percent, delta, kpi, stat, bolio ui",
+              "path": "/docs/components/trend-chip.mdx"
             },
             {
               "title": "WeekPicker",

@@ -1,0 +1,22 @@
+.chip {
+  display: inline-flex;
+  gap: 0.25em;
+  align-items: center;
+  padding: 0.125em 0.5em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  color: var(--trend-color);
+  white-space: nowrap;
+  vertical-align: middle;
+  background-color: var(--trend-bg);
+  border-radius: 999px;
+}
+
+.arrow {
+  flex: none;
+}
+
+.chip[data-direction='down'] .arrow {
+  transform: scaleY(-1);
+}

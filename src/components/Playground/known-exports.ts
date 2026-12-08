@@ -3,6 +3,7 @@
 // in an actual project. Regenerate by hand if a component or icon is added
 // (this only needs to list the names, not stay perfectly in sync).
 export const CORE_EXPORT_NAMES = new Set([
+  'ActionBar',
   'Affix',
   'Alert',
   'AlphaSlider',
@@ -55,6 +56,7 @@ export const CORE_EXPORT_NAMES = new Set([
   'Drawer',
   'Dropzone',
   'EmojiPicker',
+  'EmojiReactionButton',
   'EmptyState',
   'Field',
   'Fieldset',
@@ -101,6 +103,7 @@ export const CORE_EXPORT_NAMES = new Set([
   'TextShimmer',
   'ThemeIcon',
   'ToggleGroup',
+  'TrendChip',
   'WeekPicker',
   'YearPicker',
   'ModalsProvider',

@@ -197,6 +197,11 @@ export const menuMobile = [
         name: 'Components',
         children: [
           {
+            name: 'ActionBar',
+            url: '/docs/components/action-bar',
+            group: 'Components'
+          },
+          {
             name: 'Affix',
             url: '/docs/components/affix',
             group: 'Components'
@@ -484,6 +489,11 @@ export const menuMobile = [
           {
             name: 'DownloadTrigger',
             url: '/docs/components/download-trigger',
+            group: 'Components'
+          },
+          {
+            name: 'EmojiReactionButton',
+            url: '/docs/components/emoji-reaction-button',
             group: 'Components'
           },
           {
@@ -1039,6 +1049,11 @@ export const menuMobile = [
           {
             name: 'Treemap',
             url: '/docs/components/treemap',
+            group: 'Components'
+          },
+          {
+            name: 'TrendChip',
+            url: '/docs/components/trend-chip',
             group: 'Components'
           },
           {

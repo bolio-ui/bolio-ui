@@ -1,0 +1,54 @@
+.reaction {
+  display: inline-flex;
+  gap: 0.375em;
+  align-items: center;
+  height: 2em;
+  padding: 0 0.625em;
+  margin: 0;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--reaction-color);
+  vertical-align: middle;
+  cursor: pointer;
+  background-color: var(--reaction-bg);
+  border: 1px solid var(--reaction-border);
+  border-radius: 999px;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.reaction:hover {
+  background-color: var(--reaction-hover);
+}
+
+.reaction[aria-pressed='true'] {
+  color: var(--reaction-on-color);
+  background-color: var(--reaction-on-bg);
+  border-color: var(--reaction-on-border);
+}
+
+.reaction:focus-visible {
+  outline: 2px solid var(--reaction-focus);
+  outline-offset: 2px;
+}
+
+.reaction:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.emoji {
+  font-size: 1.15em;
+}
+
+.count {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reaction {
+    transition: none;
+  }
+}

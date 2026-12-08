@@ -4,6 +4,7 @@ import * as Bolio from '..'
 import type { AnyElement } from '../utils/types'
 
 const {
+  ActionBar,
   Affix,
   Alert,
   AlphaSlider,
@@ -26,6 +27,7 @@ const {
   ColorSwatchPicker,
   CompareSlider,
   DataGrid,
+  EmojiReactionButton,
   Field,
   FileButton,
   HueSlider,
@@ -49,6 +51,7 @@ const {
   TextShimmer,
   ThemeIcon,
   ToggleGroup,
+  TrendChip,
   WaffleChart,
   GaugeChart,
   Heatmap,
@@ -693,6 +696,13 @@ const cases: Array<[string, (ref: Ref) => React.ReactElement, string?]> = [
     (ref) => <TextShimmer ref={ref}>Thinking</TextShimmer>,
     'SPAN'
   ],
+  ['ActionBar', (ref) => <ActionBar ref={ref} count={1} fixed={false} />],
+  [
+    'EmojiReactionButton',
+    (ref) => <EmojiReactionButton ref={ref} emoji="👍" label="Thumbs up" />,
+    'BUTTON'
+  ],
+  ['TrendChip', (ref) => <TrendChip ref={ref} value={3} />, 'SPAN'],
   ['Alert', (ref) => <Alert ref={ref}>Your trial ends soon.</Alert>],
   ['Chip', (ref) => <Chip ref={ref}>React</Chip>, 'INPUT'],
   [

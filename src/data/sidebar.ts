@@ -386,6 +386,11 @@ export const components = [
     tag: 'New'
   },
   {
+    name: 'EmojiReactionButton',
+    url: '/docs/components/emoji-reaction-button',
+    tag: 'New'
+  },
+  {
     name: 'FileButton',
     url: '/docs/components/file-button',
     tag: 'New'
@@ -875,6 +880,11 @@ export const components = [
     tag: 'New'
   },
   {
+    name: 'TrendChip',
+    url: '/docs/components/trend-chip',
+    tag: 'New'
+  },
+  {
     name: 'WeekPicker',
     url: '/docs/components/week-picker',
     tag: 'New'
@@ -893,6 +903,11 @@ export const components = [
     name: 'Feedback',
     url: '',
     icon: 'Bell'
+  },
+  {
+    name: 'ActionBar',
+    url: '/docs/components/action-bar',
+    tag: 'New'
   },
   {
     name: 'ApprovalCard',

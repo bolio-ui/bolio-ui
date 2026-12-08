@@ -1,0 +1,67 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { TrendChip, Spacer, Stat } from 'core'
+
+export const meta = {
+  title: 'TrendChip',
+  description: 'The change of a number, with an arrow and a color for good or bad.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 168
+}
+
+## TrendChip
+
+The change of a number since the last period, with an arrow and a color: green when it is good, red when it is bad. Use it next to a number, in a table row or in a Stat.
+
+<Playground
+  desc="Pass the change in `value`. A rise is good unless `invert` is on, such as for costs or errors."
+  scope={{ TrendChip, Spacer }}
+  code={`
+<>
+  <TrendChip value={12.5} />
+  <Spacer inline w={0.5} />
+  <TrendChip value={-3.2} />
+  <Spacer inline w={0.5} />
+  <TrendChip value={0} />
+  <Spacer inline w={0.5} />
+  <TrendChip value={-8} invert />
+</>
+`}
+/>
+
+<Playground
+  title="With a Stat"
+  desc="`format` writes the value, here in milliseconds."
+  scope={{ TrendChip, Stat }}
+  code={`
+<Stat
+  label="Response time"
+  value="182 ms"
+  extra={<TrendChip value={-24} invert format={(value) => value + ' ms'} />}
+/>
+`}
+/>
+
+<Attributes edit="/content/docs/components/trend-chip.mdx">
+<Attributes.Title>TrendChip.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **value** | the change, such as `12.5` for 12.5% | `number` | - | - |
+| **invert** | a fall is good | `boolean` | - | `false` |
+| **format** | writes the value | `(value: number) => string` | - | `'+12.5%'` |
+| ... | native props of `span` | `HTMLAttributes` | - | - |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `span`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The sign is part of the text, so the change does not depend on the color or the arrow.
+- • The text on the colored background uses the dark shade of the color, for contrast.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

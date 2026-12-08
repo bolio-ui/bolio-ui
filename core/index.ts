@@ -1,3 +1,6 @@
+export { default as ActionBar } from './ActionBar'
+export type { ActionBarProps } from './ActionBar'
+
 export { default as Affix } from './Affix'
 export type { AffixProps } from './Affix'
 
@@ -158,6 +161,9 @@ export type { DownloadTriggerProps } from './DownloadTrigger'
 
 export { default as EmojiPicker } from './EmojiPicker'
 export type { EmojiPickerProps, EmojiItem, EmojiCategory } from './EmojiPicker'
+
+export { default as EmojiReactionButton } from './EmojiReactionButton'
+export type { EmojiReactionButtonProps } from './EmojiReactionButton'
 
 export { default as EmptyState } from './EmptyState'
 export type { EmptyStateProps } from './EmptyState'
@@ -325,6 +331,9 @@ export type { ThemeIconProps } from './ThemeIcon'
 
 export { default as ToggleGroup } from './ToggleGroup'
 export type { ToggleGroupProps, ToggleGroupItemProps } from './ToggleGroup'
+
+export { default as TrendChip } from './TrendChip'
+export type { TrendChipProps } from './TrendChip'
 
 export { default as WeekPicker } from './WeekPicker'
 export type { WeekPickerProps, Week } from './WeekPicker'

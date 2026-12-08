@@ -1,5 +1,46 @@
 [
   {
+    "title": "ActionBar",
+    "component": true,
+    "path": "/docs/components/action-bar"
+  },
+  {
+    "head": "ActionBar",
+    "title": "ActionBar General",
+    "component": false,
+    "path": "/docs/components/action-bar#general"
+  },
+  {
+    "head": "ActionBar",
+    "title": "ActionBar In place",
+    "component": false,
+    "path": "/docs/components/action-bar#in-place"
+  },
+  {
+    "head": "ActionBar",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/action-bar#apis"
+  },
+  {
+    "head": "ActionBar",
+    "title": "ActionBar Props",
+    "component": false,
+    "path": "/docs/components/action-bar#actionbar.props"
+  },
+  {
+    "head": "ActionBar",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/action-bar#ref"
+  },
+  {
+    "head": "ActionBar",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/action-bar#accessibility"
+  },
+  {
     "title": "AlphaSlider",
     "component": true,
     "path": "/docs/components/alpha-slider"
@@ -2942,6 +2983,47 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/emoji-picker#accessibility"
+  },
+  {
+    "title": "EmojiReactionButton",
+    "component": true,
+    "path": "/docs/components/emoji-reaction-button"
+  },
+  {
+    "head": "EmojiReactionButton",
+    "title": "EmojiReactionButton General",
+    "component": false,
+    "path": "/docs/components/emoji-reaction-button#general"
+  },
+  {
+    "head": "EmojiReactionButton",
+    "title": "EmojiReactionButton Add a reaction",
+    "component": false,
+    "path": "/docs/components/emoji-reaction-button#add-a-reaction"
+  },
+  {
+    "head": "EmojiReactionButton",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/emoji-reaction-button#apis"
+  },
+  {
+    "head": "EmojiReactionButton",
+    "title": "EmojiReactionButton Props",
+    "component": false,
+    "path": "/docs/components/emoji-reaction-button#emojireactionbutton.props"
+  },
+  {
+    "head": "EmojiReactionButton",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/emoji-reaction-button#ref"
+  },
+  {
+    "head": "EmojiReactionButton",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/emoji-reaction-button#accessibility"
   },
   {
     "title": "Empty State",
@@ -8272,6 +8354,47 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/treemap#accessibility"
+  },
+  {
+    "title": "TrendChip",
+    "component": true,
+    "path": "/docs/components/trend-chip"
+  },
+  {
+    "head": "TrendChip",
+    "title": "TrendChip General",
+    "component": false,
+    "path": "/docs/components/trend-chip#general"
+  },
+  {
+    "head": "TrendChip",
+    "title": "TrendChip With a Stat",
+    "component": false,
+    "path": "/docs/components/trend-chip#with-a-stat"
+  },
+  {
+    "head": "TrendChip",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/trend-chip#apis"
+  },
+  {
+    "head": "TrendChip",
+    "title": "TrendChip Props",
+    "component": false,
+    "path": "/docs/components/trend-chip#trendchip.props"
+  },
+  {
+    "head": "TrendChip",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/trend-chip#ref"
+  },
+  {
+    "head": "TrendChip",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/trend-chip#accessibility"
   },
   {
     "title": "WeekPicker",
