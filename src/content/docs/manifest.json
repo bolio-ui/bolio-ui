@@ -105,6 +105,11 @@
               "path": "/docs/guide/scale-and-spacing.mdx"
             },
             {
+              "title": "Design principles",
+              "keywords": "design principles, accessibility, keyboard, motion, themes, bolio ui",
+              "path": "/docs/guide/design-principles.mdx"
+            },
+            {
               "title": "About Bolio UI",
               "keywords": "about, bolio ui",
               "path": "/docs/guide/bolio-ui-plus-nextjs.mdx"
@@ -146,6 +151,11 @@
               "title": "DESIGN.md",
               "keywords": "design.md, design system, tokens, colors, typography, ai, agents, bolio ui",
               "path": "/docs/guide/design-md.mdx"
+            },
+            {
+              "title": "Theming for agents",
+              "keywords": "theming, agents, ai, theme, tokens, design.md, bolio ui",
+              "path": "/docs/guide/theming-for-agents.mdx"
             }
           ]
         },
@@ -217,6 +227,11 @@
               "title": "Customize Themes",
               "updated": true,
               "path": "/docs/guide/customize-themes.mdx"
+            },
+            {
+              "title": "Dark mode",
+              "keywords": "dark mode, theme, color scheme, system, no flash, bolio ui",
+              "path": "/docs/guide/dark-mode.mdx"
             }
           ]
         },

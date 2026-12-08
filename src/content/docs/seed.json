@@ -10644,6 +10644,53 @@
     "path": "/docs/guide/design-md#related-documentation"
   },
   {
+    "title": "Theming for agents",
+    "component": true,
+    "path": "/docs/guide/theming-for-agents"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "What the agent needs",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#what-the-agent-needs"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "Create the theme",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#create-the-theme"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "Tell the agent about it",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#tell-the-agent-about-it"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "Let it read the tokens",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#let-it-read-the-tokens"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "A prompt that works",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#a-prompt-that-works"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "Check the result",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#check-the-result"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "Related documentation",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#related-documentation"
+  },
+  {
     "title": "Example with Gatsby",
     "component": true,
     "path": "/docs/guide/bolio-ui-plus-gatsby"
@@ -10985,6 +11032,53 @@
     "title": "Themes APIs",
     "component": false,
     "path": "/docs/guide/customize-themes#themes-ap-is"
+  },
+  {
+    "title": "Dark mode",
+    "component": true,
+    "path": "/docs/guide/dark-mode"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Dark mode Both themes",
+    "component": false,
+    "path": "/docs/guide/dark-mode#both-themes"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Turn it on",
+    "component": false,
+    "path": "/docs/guide/dark-mode#turn-it-on"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Follow the system",
+    "component": false,
+    "path": "/docs/guide/dark-mode#follow-the-system"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Remember the choice",
+    "component": false,
+    "path": "/docs/guide/dark-mode#remember-the-choice"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Open with no flash",
+    "component": false,
+    "path": "/docs/guide/dark-mode#open-with-no-flash"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Colors that work in both",
+    "component": false,
+    "path": "/docs/guide/dark-mode#colors-that-work-in-both"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Related documentation",
+    "component": false,
+    "path": "/docs/guide/dark-mode#related-documentation"
   },
   {
     "title": "Default Theme",
@@ -11593,6 +11687,71 @@
     "title": "Scale Props",
     "component": false,
     "path": "/docs/guide/scale-and-spacing#scaleprops"
+  },
+  {
+    "title": "Design principles",
+    "component": true,
+    "path": "/docs/guide/design-principles"
+  },
+  {
+    "head": "Design principles",
+    "title": "Calm by default",
+    "component": false,
+    "path": "/docs/guide/design-principles#calm-by-default"
+  },
+  {
+    "head": "Design principles",
+    "title": "One accent per view",
+    "component": false,
+    "path": "/docs/guide/design-principles#one-accent-per-view"
+  },
+  {
+    "head": "Design principles",
+    "title": "Accessible from the start",
+    "component": false,
+    "path": "/docs/guide/design-principles#accessible-from-the-start"
+  },
+  {
+    "head": "Design principles",
+    "title": "Keyboard first",
+    "component": false,
+    "path": "/docs/guide/design-principles#keyboard-first"
+  },
+  {
+    "head": "Design principles",
+    "title": "Motion with a purpose",
+    "component": false,
+    "path": "/docs/guide/design-principles#motion-with-a-purpose"
+  },
+  {
+    "head": "Design principles",
+    "title": "Native first",
+    "component": false,
+    "path": "/docs/guide/design-principles#native-first"
+  },
+  {
+    "head": "Design principles",
+    "title": "One way to size things",
+    "component": false,
+    "path": "/docs/guide/design-principles#one-way-to-size-things"
+  },
+  {
+    "head": "Design principles",
+    "title": "Themes over overrides",
+    "component": false,
+    "path": "/docs/guide/design-principles#themes-over-overrides"
+  },
+  {
+    "head": "Design principles",
+    "title": "Controlled or not",
+    "component": false,
+    "path": "/docs/guide/design-principles#controlled-or-not"
+  },
+  {
+    "head": "Design principles",
+    "title": "Both directions",
+    "component": false,
+    "path": "/docs/guide/design-principles#both-directions"
   },
   {
     "title": "Refs and accessibility",

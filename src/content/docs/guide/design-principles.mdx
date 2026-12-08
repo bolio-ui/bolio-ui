@@ -1,0 +1,77 @@
+import Docs from 'src/templates/Docs'
+import { Spacer } from 'core'
+
+export const meta = {
+  title: 'Design principles',
+  description:
+    'The ideas behind Bolio UI: calm surfaces, one accent, accessible and keyboard friendly by default, native first and themes over overrides.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## Design principles
+
+<Spacer h={2} />
+
+### Calm by default
+
+Surfaces are the background and one border color. Depth comes from borders, and shadows go only on things that float, like popovers, dropdowns and modals. A screen built with the defaults looks quiet, so the content and the main action stand out.
+
+<Spacer h={2} />
+
+### One accent per view
+
+The primary color marks the main action of a view and the current place, such as the selected tab. Everything else uses the default style. Success, warning and error carry meaning only, never decoration.
+
+<Spacer h={2} />
+
+### Accessible from the start
+
+- • Components render the native element when one exists: a `button`, an `input`, a `dialog`, a link.
+- • Roles, names and states come built in: `aria-expanded`, `aria-current`, `aria-pressed`, `aria-busy` and the rest, so you do not wire them by hand.
+- • Every component is tested with axe, the accessibility checker.
+- • Meaning never depends on color alone: a state also has text or an icon.
+
+<Spacer h={2} />
+
+### Keyboard first
+
+Everything that works with a mouse works with a keyboard. Grids of choices, such as a calendar or a list of slots, are one tab stop moved with the arrow keys, and Escape closes what opened. Focus rings stay visible.
+
+<Spacer h={2} />
+
+### Motion with a purpose
+
+Animations are short and explain a change: something opens, closes or moves. With reduced motion on, components stop their loops and keep only what helps to follow the change.
+
+<Spacer h={2} />
+
+### Native first
+
+The browser already does a lot: dates through `Intl`, dialogs, form validation, scroll. Bolio UI uses it before adding code, and the core package has no runtime dependency beyond React. Charts are the exception, and they stay in their own entry, so you only load them when you use them.
+
+<Spacer h={2} />
+
+### One way to size things
+
+Every component takes the same size props: `w`, `h`, the paddings, the margins, `font` and `scale`. A number multiplies the base unit, so spacing stays on one scale across the app. Read [Scale and spacing](/docs/guide/scale-and-spacing).
+
+<Spacer h={2} />
+
+### Themes over overrides
+
+Change the look through the theme, not by overriding each component. Colors, radius, fonts and shadows are tokens, and a new theme changes every screen at once, in light and dark. Read [Customize themes](/docs/guide/customize-themes), or start from the [Theme Generator](/theme-generator).
+
+<Spacer h={2} />
+
+### Controlled or not
+
+Inputs work alone, with an `initialValue`, or controlled by your state with `value` and `onChange`, with the same names everywhere. Read [Controlled and uncontrolled](/docs/guide/controlled-and-uncontrolled).
+
+<Spacer h={2} />
+
+### Both directions
+
+Layouts use logical properties, so a page in Arabic or Hebrew mirrors without extra work. Read [Right to left](/docs/guide/right-to-left).
+
+export default Docs.withMeta(meta)

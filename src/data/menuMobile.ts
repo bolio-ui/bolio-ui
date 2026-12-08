@@ -91,6 +91,11 @@ export const menuMobile = [
             group: 'Guide'
           },
           {
+            name: 'Design principles',
+            url: '/docs/guide/design-principles',
+            group: 'Guide'
+          },
+          {
             name: 'About Bolio UI',
             url: '/docs/guide/about-bolio-ui',
             group: 'Guide'
@@ -134,6 +139,11 @@ export const menuMobile = [
           {
             name: 'DESIGN.md',
             url: '/docs/guide/design-md',
+            group: 'Guide'
+          },
+          {
+            name: 'Theming for agents',
+            url: '/docs/guide/theming-for-agents',
             group: 'Guide'
           }
         ]
@@ -179,6 +189,11 @@ export const menuMobile = [
           {
             name: 'Customize Themes',
             url: '/docs/guide/customize-themes',
+            group: 'Theme'
+          },
+          {
+            name: 'Dark mode',
+            url: '/docs/guide/dark-mode',
             group: 'Theme'
           },
           {

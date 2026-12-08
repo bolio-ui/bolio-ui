@@ -91,6 +91,11 @@ export const guide = [
     tag: 'New'
   },
   {
+    name: 'Design principles',
+    url: '/docs/guide/design-principles',
+    tag: 'New'
+  },
+  {
     name: 'About Bolio UI',
     url: '/docs/guide/about-bolio-ui'
   },
@@ -131,6 +136,11 @@ export const guide = [
   {
     name: 'DESIGN.md',
     url: '/docs/guide/design-md',
+    tag: 'New'
+  },
+  {
+    name: 'Theming for agents',
+    url: '/docs/guide/theming-for-agents',
     tag: 'New'
   },
   {
@@ -190,6 +200,11 @@ export const guide = [
   {
     name: 'Customize Themes',
     url: '/docs/guide/customize-themes'
+  },
+  {
+    name: 'Dark mode',
+    url: '/docs/guide/dark-mode',
+    tag: 'New'
   }
 ]
 
