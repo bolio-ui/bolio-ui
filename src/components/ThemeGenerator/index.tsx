@@ -107,6 +107,79 @@ const TOKEN_LABEL_BY_INDEX: Record<number, string> = {
 
 type PresetPair = { name: string; primary: string; secondary: string }
 
+// Whole looks: each sets the colors and every control at once, using only
+// values the controls offer, so the result can still be tuned by hand.
+type StylePreset = PresetPair & {
+  base: keyof typeof BASES
+  font: keyof typeof FONTS
+  radius: keyof typeof RADII
+  shadow: ShadowLevel
+  links: LinkLevel
+}
+
+const STYLES: Array<StylePreset> = [
+  {
+    name: 'Bolio',
+    primary: '#60A5FA',
+    secondary: '#A78BFA',
+    base: 'default',
+    font: 'inter',
+    radius: 'medium',
+    shadow: 'none',
+    links: 'plain'
+  },
+  {
+    name: 'Brutalist',
+    primary: '#111111',
+    secondary: '#F5A525',
+    base: 'default',
+    font: 'mono',
+    radius: 'none',
+    shadow: 'strong',
+    links: 'underlined'
+  },
+  {
+    name: 'Soft',
+    primary: '#7828C9',
+    secondary: '#F31261',
+    base: 'rose',
+    font: 'system',
+    radius: 'full',
+    shadow: 'soft',
+    links: 'on hover'
+  },
+  {
+    name: 'Editorial',
+    primary: '#E63946',
+    secondary: '#264653',
+    base: 'warm',
+    font: 'serif',
+    radius: 'small',
+    shadow: 'none',
+    links: 'underlined'
+  },
+  {
+    name: 'Corporate',
+    primary: '#0072F6',
+    secondary: '#06B7DC',
+    base: 'slate',
+    font: 'system',
+    radius: 'small',
+    shadow: 'default',
+    links: 'on hover'
+  },
+  {
+    name: 'Calm',
+    primary: '#2EC4B6',
+    secondary: '#0072F6',
+    base: 'ocean',
+    font: 'inter',
+    radius: 'large',
+    shadow: 'soft',
+    links: 'plain'
+  }
+]
+
 // Curated pairs, not a hue wheel: each one is a primary/secondary duo that
 // already works together, so picking a preset never leaves you with a clash.
 const PRESETS: Array<PresetPair> = [
@@ -499,6 +572,15 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
     setSecondary(preset.secondary)
   }
 
+  const applyStyle = (style: StylePreset) => {
+    applyPreset(style)
+    setBase(style.base)
+    setFont(style.font)
+    setRadius(style.radius)
+    setShadow(style.shadow)
+    setLinks(style.links)
+  }
+
   const reset = () => {
     setPrimary(initial.primary)
     setSecondary(initial.secondary)
@@ -675,6 +757,29 @@ const ThemeGenerator: React.FC<ThemeGeneratorProps> = ({ compact = false }) => {
             </Button>
           </div>
         )}
+      </div>
+
+      <div className={styles.section}>
+        <SectionHeading>Styles</SectionHeading>
+        <div className={styles.presets}>
+          {STYLES.map((style) => (
+            <button
+              key={style.name}
+              className={styles.preset}
+              onClick={() => applyStyle(style)}
+              aria-label={`Use the ${style.name} style`}
+            >
+              <span
+                className={styles.presetSwatch}
+                style={{
+                  background: `linear-gradient(135deg, ${style.primary} 50%, ${style.secondary} 50%)`,
+                  borderRadius: RADII[style.radius] === 0 ? 0 : undefined
+                }}
+              />
+              {style.name}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className={styles.section}>
