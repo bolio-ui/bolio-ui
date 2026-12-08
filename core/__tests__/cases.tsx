@@ -37,6 +37,7 @@ const {
   Menubar,
   ModelSelector,
   NativeSelect,
+  Navbar,
   NavigationMenu,
   PromptInput,
   PromptSuggestion,
@@ -45,6 +46,7 @@ const {
   Reasoning,
   RichTextEditor,
   ScrollShadow,
+  Sidebar,
   SunburstChart,
   TableOfContents,
   Terminal,
@@ -783,6 +785,29 @@ export const cases: Array<[string, () => React.ReactElement]> = [
     () => <EmojiReactionButton emoji="👍" count={3} label="Thumbs up" />
   ],
   ['TrendChip', () => <TrendChip value={-4.2} />],
+  [
+    'Navbar',
+    () => (
+      <Navbar brand="Acme">
+        <Navbar.Link href="#" active>
+          Home
+        </Navbar.Link>
+      </Navbar>
+    )
+  ],
+  [
+    'Sidebar',
+    () => (
+      <Sidebar header="Acme" collapsible>
+        <Sidebar.Section title="Main">
+          <Sidebar.Item href="#" active badge={2}>
+            Inbox
+          </Sidebar.Item>
+          <Sidebar.Item>Settings</Sidebar.Item>
+        </Sidebar.Section>
+      </Sidebar>
+    )
+  ],
   ['Alert', () => <Alert title="Heads up">Your trial ends soon.</Alert>],
   [
     'Chip',

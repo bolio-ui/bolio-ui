@@ -1043,6 +1043,11 @@ export const components = [
     tag: 'New'
   },
   {
+    name: 'Navbar',
+    url: '/docs/components/navbar',
+    tag: 'New'
+  },
+  {
     name: 'NavigationMenu',
     url: '/docs/components/navigation-menu',
     tag: 'New'
@@ -1055,6 +1060,11 @@ export const components = [
   {
     name: 'Pagination',
     url: '/docs/components/pagination'
+  },
+  {
+    name: 'Sidebar',
+    url: '/docs/components/sidebar',
+    tag: 'New'
   },
   {
     name: 'Stepper',

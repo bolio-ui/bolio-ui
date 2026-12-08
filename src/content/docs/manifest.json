@@ -597,6 +597,11 @@
               "path": "/docs/components/native-select.mdx"
             },
             {
+              "title": "Navbar",
+              "keywords": "navbar, header, top bar, navigation, menu, burger, app shell, bolio ui",
+              "path": "/docs/components/navbar.mdx"
+            },
+            {
               "title": "NavigationMenu",
               "keywords": "navigation menu, navbar, header, mega menu, links, dropdown, site navigation, bolio ui",
               "path": "/docs/components/navigation-menu.mdx"
@@ -920,6 +925,11 @@
               "title": "Select",
               "keywords": "select, types, disabled, option, without Icon, labels, divider, multiple, clear, compose, over width",
               "path": "/docs/components/select.mdx"
+            },
+            {
+              "title": "Sidebar",
+              "keywords": "sidebar, side navigation, app shell, collapsible, menu, bolio ui",
+              "path": "/docs/components/sidebar.mdx"
             },
             {
               "title": "Skeleton",

@@ -1,0 +1,131 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { Sidebar, AppShell, Navbar, Avatar, Text, useTheme } from 'core'
+
+export const meta = {
+  title: 'Sidebar',
+  description: 'The side navigation of an app, with sections, icons, counts and a collapsed mode.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 172
+}
+
+## Sidebar
+
+The side navigation of an app. Items sit in sections, with an icon, a count and the current page marked. With `collapsible`, a button folds it to the icons, and the names stay for screen readers and show on hover. Put it in `AppShell.Navbar`.
+
+<Playground
+  desc="Group the items in `Sidebar.Section`. An item with `href` is a link, without it a button."
+  scope={{ Sidebar }}
+  code={`
+() => {
+  const icon = (d) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  )
+  const [page, setPage] = React.useState('Dashboard')
+  const items = [
+    ['Dashboard', 'M3 12 12 3l9 9M5 10v10h14V10'],
+    ['Inbox', 'M22 12h-6l-2 3h-4l-2-3H2M5 5h14l3 7v7H2v-7z', 12],
+    ['Customers', 'M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8']
+  ]
+  return (
+    <div style={{ height: 360, display: 'flex' }}>
+      <Sidebar header="Acme" collapsible footer={<Sidebar.Item icon={icon('M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6')}>Settings</Sidebar.Item>}>
+        <Sidebar.Section title="Workspace">
+          {items.map(([name, d, badge]) => (
+            <Sidebar.Item key={name} icon={icon(d)} badge={badge} active={page === name} onClick={() => setPage(name)}>
+              {name}
+            </Sidebar.Item>
+          ))}
+        </Sidebar.Section>
+      </Sidebar>
+    </div>
+  )
+}
+`}
+/>
+
+<Playground
+  title="With an AppShell"
+  desc="A Navbar on top, a Sidebar on the side and the page in the middle."
+  scope={{ Sidebar, AppShell, Navbar, Avatar, Text, useTheme }}
+  code={`
+() => {
+  const theme = useTheme()
+  const [collapsed, setCollapsed] = React.useState(false)
+  return (
+    <AppShell height={420} style={{ border: '1px solid ' + theme.palette.border, borderRadius: theme.layout.radius }}>
+      <AppShell.Header>
+        <Navbar brand="Acme" actions={<Avatar text="JD" scale={0.8} />}>
+          <Navbar.Link href="#" active>Overview</Navbar.Link>
+          <Navbar.Link href="#">Reports</Navbar.Link>
+        </Navbar>
+      </AppShell.Header>
+      <AppShell.Navbar>
+        <Sidebar collapsible collapsed={collapsed} onCollapsedChange={setCollapsed}>
+          <Sidebar.Section title="Projects">
+            <Sidebar.Item active>Website</Sidebar.Item>
+            <Sidebar.Item badge={2}>Mobile app</Sidebar.Item>
+          </Sidebar.Section>
+        </Sidebar>
+      </AppShell.Navbar>
+      <AppShell.Main style={{ padding: 16 }}>
+        <Text h4 my={0}>Website</Text>
+        <Text p my={0} type="secondary">Pick a project on the side.</Text>
+      </AppShell.Main>
+    </AppShell>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/sidebar.mdx">
+<Attributes.Title>Sidebar.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **header** | on top, such as the logo | `ReactNode` | - | - |
+| **footer** | at the bottom, such as the account | `ReactNode` | - | - |
+| **collapsed** | only the icons show, to control it | `boolean` | - | - |
+| **initialCollapsed** | collapsed at the start | `boolean` | - | `false` |
+| **onCollapsedChange** | called with the next state | `(collapsed: boolean) => void` | - | - |
+| **collapsible** | shows the button that folds it | `boolean` | - | `false` |
+| **collapseLabel** | the name of the button when open | `string` | - | `'Collapse sidebar'` |
+| **expandLabel** | the name of the button when collapsed | `string` | - | `'Expand sidebar'` |
+| **label** | the name of the navigation, for screen readers | `string` | - | `'Sidebar'` |
+| ... | native props of `nav` | `HTMLAttributes` | - | - |
+
+<Attributes.Title>Sidebar.Section.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **title** | the heading of the section | `ReactNode` | - | - |
+| ... | native props of `div` | `HTMLAttributes` | - | - |
+
+<Attributes.Title>Sidebar.Item.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **icon** | shows before the name, and alone when collapsed | `ReactNode` | - | - |
+| **href** | makes it a link | `string` | - | - |
+| **active** | the page the user is on | `boolean` | - | `false` |
+| **badge** | a count or a tag at the end | `ReactNode` | - | - |
+| **onClick** | called on click | `(event: MouseEvent) => void` | - | - |
+| ... | native props of the `a` or the `button` | `HTMLAttributes` | - | - |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` of `Sidebar` points at the `nav`, the one of `Sidebar.Section` at its `div`, and the one of `Sidebar.Item` at the `a` or the `button`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The sidebar is a `nav` named by `label`, and each section a list named by its title.
+- • The current item has `aria-current="page"`.
+- • When collapsed, the names stay in the page for screen readers, and show as a tooltip on hover.
+- • The collapse button has `aria-expanded`, and its name says what it does next.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

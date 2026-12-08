@@ -286,6 +286,9 @@ export type { MonthPickerProps } from './MonthPicker'
 export { default as NativeSelect } from './NativeSelect'
 export type { NativeSelectProps } from './NativeSelect'
 
+export { default as Navbar } from './Navbar'
+export type { NavbarProps, NavbarLinkProps } from './Navbar'
+
 export { default as NavigationMenu } from './NavigationMenu'
 export type {
   NavigationMenuProps,
@@ -313,6 +316,13 @@ export type { RichTextEditorProps, RichTextControl } from './RichTextEditor'
 
 export { default as ScrollShadow } from './ScrollShadow'
 export type { ScrollShadowProps } from './ScrollShadow'
+
+export { default as Sidebar } from './Sidebar'
+export type {
+  SidebarProps,
+  SidebarSectionProps,
+  SidebarItemProps
+} from './Sidebar'
 
 export { default as TableOfContents } from './TableOfContents'
 export type {

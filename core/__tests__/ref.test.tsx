@@ -37,6 +37,7 @@ const {
   MatrixChart,
   Menubar,
   NativeSelect,
+  Navbar,
   NavigationMenu,
   PromptInput,
   PromptSuggestion,
@@ -45,6 +46,7 @@ const {
   Reasoning,
   RichTextEditor,
   ScrollShadow,
+  Sidebar,
   SunburstChart,
   TableOfContents,
   Terminal,
@@ -703,6 +705,8 @@ const cases: Array<[string, (ref: Ref) => React.ReactElement, string?]> = [
     'BUTTON'
   ],
   ['TrendChip', (ref) => <TrendChip ref={ref} value={3} />, 'SPAN'],
+  ['Navbar', (ref) => <Navbar ref={ref} brand="Acme" />, 'HEADER'],
+  ['Sidebar', (ref) => <Sidebar ref={ref} />, 'NAV'],
   ['Alert', (ref) => <Alert ref={ref}>Your trial ends soon.</Alert>],
   ['Chip', (ref) => <Chip ref={ref}>React</Chip>, 'INPUT'],
   [

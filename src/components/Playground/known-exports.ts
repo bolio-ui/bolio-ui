@@ -91,6 +91,7 @@ export const CORE_EXPORT_NAMES = new Set([
   'ModelSelector',
   'MonthPicker',
   'NativeSelect',
+  'Navbar',
   'NavigationMenu',
   'PromptInput',
   'PromptSuggestion',

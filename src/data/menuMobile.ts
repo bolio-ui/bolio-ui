@@ -552,6 +552,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'Navbar',
+            url: '/docs/components/navbar',
+            group: 'Components'
+          },
+          {
             name: 'NavigationMenu',
             url: '/docs/components/navigation-menu',
             group: 'Components'
@@ -859,6 +864,11 @@ export const menuMobile = [
           {
             name: 'Select',
             url: '/docs/components/select',
+            group: 'Components'
+          },
+          {
+            name: 'Sidebar',
+            url: '/docs/components/sidebar',
             group: 'Components'
           },
           {

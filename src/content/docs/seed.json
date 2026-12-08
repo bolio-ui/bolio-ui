@@ -4882,6 +4882,53 @@
     "path": "/docs/components/native-select#accessibility"
   },
   {
+    "title": "Navbar",
+    "component": true,
+    "path": "/docs/components/navbar"
+  },
+  {
+    "head": "Navbar",
+    "title": "Navbar General",
+    "component": false,
+    "path": "/docs/components/navbar#general"
+  },
+  {
+    "head": "Navbar",
+    "title": "Navbar Menu on small screens",
+    "component": false,
+    "path": "/docs/components/navbar#menu-on-small-screens"
+  },
+  {
+    "head": "Navbar",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/navbar#apis"
+  },
+  {
+    "head": "Navbar",
+    "title": "Navbar Props",
+    "component": false,
+    "path": "/docs/components/navbar#navbar.props"
+  },
+  {
+    "head": "Navbar",
+    "title": "Navbar.Link Props",
+    "component": false,
+    "path": "/docs/components/navbar#navbar.link.props"
+  },
+  {
+    "head": "Navbar",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/navbar#ref"
+  },
+  {
+    "head": "Navbar",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/navbar#accessibility"
+  },
+  {
     "title": "NavigationMenu",
     "component": true,
     "path": "/docs/components/navigation-menu"
@@ -6589,6 +6636,59 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/select#accessibility"
+  },
+  {
+    "title": "Sidebar",
+    "component": true,
+    "path": "/docs/components/sidebar"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Sidebar General",
+    "component": false,
+    "path": "/docs/components/sidebar#general"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Sidebar With an AppShell",
+    "component": false,
+    "path": "/docs/components/sidebar#with-an-appshell"
+  },
+  {
+    "head": "Sidebar",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/sidebar#apis"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Sidebar Props",
+    "component": false,
+    "path": "/docs/components/sidebar#sidebar.props"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Sidebar.Section Props",
+    "component": false,
+    "path": "/docs/components/sidebar#sidebar.section.props"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Sidebar.Item Props",
+    "component": false,
+    "path": "/docs/components/sidebar#sidebar.item.props"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/sidebar#ref"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/sidebar#accessibility"
   },
   {
     "title": "Slider",
