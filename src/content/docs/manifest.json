@@ -60,6 +60,26 @@
               "path": "/docs/guide/pricing-page-example.mdx"
             },
             {
+              "title": "Mail example",
+              "keywords": "mail, inbox, email, navbar, sidebar, app shell, action bar, bulk actions, vite, example, bolio ui",
+              "path": "/docs/guide/mail-example.mdx"
+            },
+            {
+              "title": "Chat example",
+              "keywords": "chat, ai, assistant, conversation, prompt input, model selector, streaming, tool call, approval, vite, example, bolio ui",
+              "path": "/docs/guide/chat-example.mdx"
+            },
+            {
+              "title": "CRM example",
+              "keywords": "crm, sales, pipeline, kanban, deals, contacts, data grid, trend chip, action bar, vite, example, bolio ui",
+              "path": "/docs/guide/crm-example.mdx"
+            },
+            {
+              "title": "Finances example",
+              "keywords": "finances, budget, transactions, charts, recharts, area chart, donut chart, bars list, segmented control, vite, example, bolio ui",
+              "path": "/docs/guide/finances-example.mdx"
+            },
+            {
               "title": "Blocks",
               "keywords": "blocks, templates, sign in, login, sign up, sidebar, mail, chat, layout, copy, bolio ui",
               "path": "/docs/guide/blocks.mdx"

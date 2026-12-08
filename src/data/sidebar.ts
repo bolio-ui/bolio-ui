@@ -47,6 +47,26 @@ export const guide = [
     tag: 'New'
   },
   {
+    name: 'Mail example',
+    url: '/docs/guide/mail-example',
+    tag: 'New'
+  },
+  {
+    name: 'Chat example',
+    url: '/docs/guide/chat-example',
+    tag: 'New'
+  },
+  {
+    name: 'CRM example',
+    url: '/docs/guide/crm-example',
+    tag: 'New'
+  },
+  {
+    name: 'Finances example',
+    url: '/docs/guide/finances-example',
+    tag: 'New'
+  },
+  {
     name: 'Blocks',
     url: '/docs/guide/blocks',
     tag: 'New'

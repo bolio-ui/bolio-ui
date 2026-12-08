@@ -51,6 +51,26 @@ export const menuMobile = [
             group: 'Guide'
           },
           {
+            name: 'Mail example',
+            url: '/docs/guide/mail-example',
+            group: 'Guide'
+          },
+          {
+            name: 'Chat example',
+            url: '/docs/guide/chat-example',
+            group: 'Guide'
+          },
+          {
+            name: 'CRM example',
+            url: '/docs/guide/crm-example',
+            group: 'Guide'
+          },
+          {
+            name: 'Finances example',
+            url: '/docs/guide/finances-example',
+            group: 'Guide'
+          },
+          {
             name: 'Blocks',
             url: '/docs/guide/blocks',
             group: 'Guide'

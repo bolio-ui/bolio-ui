@@ -11390,6 +11390,104 @@
     "path": "/docs/guide/pricing-page-example#answer-the-questions-in-a-list"
   },
   {
+    "title": "Mail example",
+    "component": true,
+    "path": "/docs/guide/mail-example"
+  },
+  {
+    "head": "Mail example",
+    "title": "Get the example",
+    "component": false,
+    "path": "/docs/guide/mail-example#get-the-example"
+  },
+  {
+    "head": "Mail example",
+    "title": "Lay out the app shell",
+    "component": false,
+    "path": "/docs/guide/mail-example#lay-out-the-app-shell"
+  },
+  {
+    "head": "Mail example",
+    "title": "Act on the selected messages",
+    "component": false,
+    "path": "/docs/guide/mail-example#act-on-the-selected-messages"
+  },
+  {
+    "title": "Chat example",
+    "component": true,
+    "path": "/docs/guide/chat-example"
+  },
+  {
+    "head": "Chat example",
+    "title": "Get the example",
+    "component": false,
+    "path": "/docs/guide/chat-example#get-the-example"
+  },
+  {
+    "head": "Chat example",
+    "title": "Follow new messages",
+    "component": false,
+    "path": "/docs/guide/chat-example#follow-new-messages"
+  },
+  {
+    "head": "Chat example",
+    "title": "Stop a reply",
+    "component": false,
+    "path": "/docs/guide/chat-example#stop-a-reply"
+  },
+  {
+    "title": "CRM example",
+    "component": true,
+    "path": "/docs/guide/crm-example"
+  },
+  {
+    "head": "CRM example",
+    "title": "Get the example",
+    "component": false,
+    "path": "/docs/guide/crm-example#get-the-example"
+  },
+  {
+    "head": "CRM example",
+    "title": "Show the trend on a stat",
+    "component": false,
+    "path": "/docs/guide/crm-example#show-the-trend-on-a-stat"
+  },
+  {
+    "head": "CRM example",
+    "title": "Move deals between stages",
+    "component": false,
+    "path": "/docs/guide/crm-example#move-deals-between-stages"
+  },
+  {
+    "head": "CRM example",
+    "title": "Select contacts in the grid",
+    "component": false,
+    "path": "/docs/guide/crm-example#select-contacts-in-the-grid"
+  },
+  {
+    "title": "Finances example",
+    "component": true,
+    "path": "/docs/guide/finances-example"
+  },
+  {
+    "head": "Finances example",
+    "title": "Get the example",
+    "component": false,
+    "path": "/docs/guide/finances-example#get-the-example"
+  },
+  {
+    "head": "Finances example",
+    "title": "Add recharts for the charts",
+    "component": false,
+    "path": "/docs/guide/finances-example#add-recharts-for-the-charts"
+  },
+  {
+    "head": "Finances example",
+    "title": "Filter the transactions",
+    "component": false,
+    "path": "/docs/guide/finances-example#filter-the-transactions"
+  },
+  {
     "title": "Blocks",
     "component": true,
     "path": "/docs/guide/blocks"

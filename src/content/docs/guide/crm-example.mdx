@@ -1,0 +1,74 @@
+import Docs from 'src/templates/Docs'
+import { Spacer } from 'core'
+
+export const meta = {
+  title: 'CRM example',
+  description:
+    'A Vite sales CRM with a pipeline board, a contacts grid and bulk actions, built with Bolio UI.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## CRM example
+
+<Spacer h={2} />
+
+### Get the example
+
+The [Vite CRM example](https://github.com/bolio-ui/bolio-ui/tree/master/examples/create-vite-crm) has stat tiles with a trend, a pipeline board where deals move between stages, and a contacts grid with sorting, CSV export and bulk actions. Copy the folder and run it:
+
+```bash
+yarn
+yarn dev
+```
+
+<Spacer h={2} />
+
+### Show the trend on a stat
+
+Put a `TrendChip` in the `extra` slot of `Stat`. Set `invert` when a drop is good news, such as fewer days to close a deal:
+
+```tsx
+<Stat
+  label="Days to close"
+  value="24"
+  extra={<TrendChip value={-3} invert />}
+/>
+```
+
+<Spacer h={2} />
+
+### Move deals between stages
+
+Each pipeline stage is a `Kanban` column. Keep the columns in state and compare them in `onChange` to react to a move, such as a deal that reaches Won:
+
+```tsx
+<Kanban
+  value={columns}
+  onChange={(next) => {
+    setColumns(next)
+  }}
+/>
+```
+
+<Spacer h={2} />
+
+### Select contacts in the grid
+
+`DataGrid` with `selectable` adds a checkbox to each row. Give the selected keys to an `ActionBar` to act on them:
+
+```tsx
+<DataGrid
+  data={contacts}
+  columns={columns}
+  rowKey="id"
+  selectable
+  selectedKeys={selected}
+  onSelectionChange={setSelected}
+/>
+<ActionBar count={selected.length} onClear={() => setSelected([])}>
+  <Button auto scale={0.6}>Send email</Button>
+</ActionBar>
+```
+
+export default Docs.withMeta(meta)
