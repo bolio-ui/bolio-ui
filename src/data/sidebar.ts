@@ -650,8 +650,28 @@ export const components = [
     url: '/docs/components/card'
   },
   {
+    name: 'ChatAttachment',
+    url: '/docs/components/chat-attachment',
+    tag: 'New'
+  },
+  {
+    name: 'ChatConversation',
+    url: '/docs/components/chat-conversation',
+    tag: 'New'
+  },
+  {
     name: 'ChatMessage',
     url: '/docs/components/chat-message',
+    tag: 'New'
+  },
+  {
+    name: 'ChatSource',
+    url: '/docs/components/chat-source',
+    tag: 'New'
+  },
+  {
+    name: 'ChatTool',
+    url: '/docs/components/chat-tool',
     tag: 'New'
   },
   {
@@ -758,6 +778,11 @@ export const components = [
   {
     name: 'PieChart',
     url: '/docs/components/pie-chart',
+    tag: 'New'
+  },
+  {
+    name: 'PromptSuggestion',
+    url: '/docs/components/prompt-suggestion',
     tag: 'New'
   },
   {
@@ -870,6 +895,11 @@ export const components = [
     icon: 'Bell'
   },
   {
+    name: 'ApprovalCard',
+    url: '/docs/components/approval-card',
+    tag: 'New'
+  },
+  {
     name: 'Capacity',
     url: '/docs/components/capacity'
   },
@@ -917,6 +947,11 @@ export const components = [
   {
     name: 'Spinner',
     url: '/docs/components/spinner'
+  },
+  {
+    name: 'TextShimmer',
+    url: '/docs/components/text-shimmer',
+    tag: 'New'
   },
   {
     name: 'Overlays',
@@ -971,6 +1006,11 @@ export const components = [
   {
     name: 'Breadcrumbs',
     url: '/docs/components/breadcrumbs'
+  },
+  {
+    name: 'ChatListView',
+    url: '/docs/components/chat-list-view',
+    tag: 'New'
   },
   {
     name: 'Command',

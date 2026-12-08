@@ -8,6 +8,7 @@ const {
   Alert,
   AlphaSlider,
   AngleSlider,
+  ApprovalCard,
   AspectRatio,
   BolioUIProvider,
   Autocomplete,
@@ -15,7 +16,12 @@ const {
   Badge,
   BarsList,
   BulletChart,
+  ChatAttachment,
+  ChatConversation,
+  ChatListView,
   ChatMessage,
+  ChatSource,
+  ChatTool,
   ColorArea,
   ColorSwatchPicker,
   CompareSlider,
@@ -31,6 +37,7 @@ const {
   NativeSelect,
   NavigationMenu,
   PromptInput,
+  PromptSuggestion,
   QRCode,
   RangeSlider,
   Reasoning,
@@ -39,6 +46,7 @@ const {
   SunburstChart,
   TableOfContents,
   Terminal,
+  TextShimmer,
   ThemeIcon,
   ToggleGroup,
   WaffleChart,
@@ -659,6 +667,32 @@ const cases: Array<[string, (ref: Ref) => React.ReactElement, string?]> = [
   ],
   ['Reasoning', (ref) => <Reasoning ref={ref}>Text</Reasoning>],
   ['Terminal', (ref) => <Terminal ref={ref} lines={[{ text: 'Done' }]} />],
+  ['ApprovalCard', (ref) => <ApprovalCard ref={ref} title="Send" />],
+  ['ChatAttachment', (ref) => <ChatAttachment ref={ref} name="report.pdf" />],
+  [
+    'ChatConversation',
+    (ref) => (
+      <ChatConversation ref={ref}>
+        <p>Hello</p>
+      </ChatConversation>
+    )
+  ],
+  ['ChatListView', (ref) => <ChatListView ref={ref} items={[]} />, 'NAV'],
+  [
+    'ChatSource',
+    (ref) => <ChatSource ref={ref} href="https://example.com" />,
+    'A'
+  ],
+  ['ChatTool', (ref) => <ChatTool ref={ref} name="search" />],
+  [
+    'PromptSuggestion',
+    (ref) => <PromptSuggestion ref={ref} suggestions={['Summarize']} />
+  ],
+  [
+    'TextShimmer',
+    (ref) => <TextShimmer ref={ref}>Thinking</TextShimmer>,
+    'SPAN'
+  ],
   ['Alert', (ref) => <Alert ref={ref}>Your trial ends soon.</Alert>],
   ['Chip', (ref) => <Chip ref={ref}>React</Chip>, 'INPUT'],
   [

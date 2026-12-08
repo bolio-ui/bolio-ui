@@ -1,0 +1,102 @@
+.attachment {
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: 0.625em;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.375em;
+  padding-inline-end: 0.5em;
+  color: var(--attachment-color);
+  vertical-align: middle;
+  background-color: var(--attachment-bg);
+  border: 1px solid var(--attachment-border);
+  border-radius: var(--attachment-radius);
+}
+
+.thumb {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5em;
+  height: 2.5em;
+  overflow: hidden;
+  background-color: var(--attachment-thumb);
+  border-radius: calc(var(--attachment-radius) * 0.6);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.type {
+  font-size: 0.625em;
+  font-weight: 700;
+  color: var(--attachment-muted);
+}
+
+.spinner {
+  position: absolute;
+  inset: 0.5em;
+  border: 2px solid var(--attachment-border);
+  border-top-color: var(--attachment-color);
+  border-radius: 50%;
+  animation: attachment-spin 0.8s linear infinite;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.name {
+  max-width: 14em;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.details {
+  font-size: 0.85em;
+  color: var(--attachment-muted);
+}
+
+.remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75em;
+  height: 1.75em;
+  padding: 0;
+  color: var(--attachment-muted);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+}
+
+.remove:hover {
+  color: var(--attachment-color);
+  background-color: var(--attachment-thumb);
+}
+
+.remove:focus-visible {
+  outline: 2px solid var(--attachment-focus);
+}
+
+@keyframes attachment-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}

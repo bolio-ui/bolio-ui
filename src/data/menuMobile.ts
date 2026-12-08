@@ -207,6 +207,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'ApprovalCard',
+            url: '/docs/components/approval-card',
+            group: 'Components'
+          },
+          {
             name: 'AppShell',
             url: '/docs/components/app-shell',
             group: 'Components'
@@ -312,8 +317,33 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'ChatAttachment',
+            url: '/docs/components/chat-attachment',
+            group: 'Components'
+          },
+          {
+            name: 'ChatConversation',
+            url: '/docs/components/chat-conversation',
+            group: 'Components'
+          },
+          {
+            name: 'ChatListView',
+            url: '/docs/components/chat-list-view',
+            group: 'Components'
+          },
+          {
             name: 'ChatMessage',
             url: '/docs/components/chat-message',
+            group: 'Components'
+          },
+          {
+            name: 'ChatSource',
+            url: '/docs/components/chat-source',
+            group: 'Components'
+          },
+          {
+            name: 'ChatTool',
+            url: '/docs/components/chat-tool',
             group: 'Components'
           },
           {
@@ -747,6 +777,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'PromptSuggestion',
+            url: '/docs/components/prompt-suggestion',
+            group: 'Components'
+          },
+          {
             name: 'QRCode',
             url: '/docs/components/qr-code',
             group: 'Components'
@@ -919,6 +954,11 @@ export const menuMobile = [
           {
             name: 'Terminal',
             url: '/docs/components/terminal',
+            group: 'Components'
+          },
+          {
+            name: 'TextShimmer',
+            url: '/docs/components/text-shimmer',
             group: 'Components'
           },
           {

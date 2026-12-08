@@ -10,6 +10,9 @@ export type { AlphaSliderProps } from './AlphaSlider'
 export { default as AngleSlider } from './AngleSlider'
 export type { AngleSliderProps } from './AngleSlider'
 
+export { default as ApprovalCard } from './ApprovalCard'
+export type { ApprovalCardProps, ApprovalStatus } from './ApprovalCard'
+
 export { default as AspectRatio } from './AspectRatio'
 export type { AspectRatioProps } from './AspectRatio'
 
@@ -65,8 +68,23 @@ export type { CardProps, CardContentProps, CardFooterProps } from './Card'
 export { default as Carousel } from './Carousel'
 export type { CarouselProps } from './Carousel'
 
+export { default as ChatAttachment } from './ChatAttachment'
+export type { ChatAttachmentProps } from './ChatAttachment'
+
+export { default as ChatConversation } from './ChatConversation'
+export type { ChatConversationProps } from './ChatConversation'
+
+export { default as ChatListView } from './ChatListView'
+export type { ChatListViewProps, ChatListItem } from './ChatListView'
+
 export { default as ChatMessage } from './ChatMessage'
 export type { ChatMessageProps, ChatMessageRole } from './ChatMessage'
+
+export { default as ChatSource } from './ChatSource'
+export type { ChatSourceProps } from './ChatSource'
+
+export { default as ChatTool } from './ChatTool'
+export type { ChatToolProps, ChatToolState, ChatToolLabels } from './ChatTool'
 
 export { default as Checkbox } from './Checkbox'
 export type {
@@ -272,6 +290,9 @@ export type {
 export { default as PromptInput } from './PromptInput'
 export type { PromptInputProps } from './PromptInput'
 
+export { default as PromptSuggestion } from './PromptSuggestion'
+export type { PromptSuggestionProps } from './PromptSuggestion'
+
 export { default as QRCode } from './QRCode'
 export type { QRCodeProps, QRLevel } from './QRCode'
 
@@ -295,6 +316,9 @@ export type {
 
 export { default as Terminal } from './Terminal'
 export type { TerminalProps, TerminalLine } from './Terminal'
+
+export { default as TextShimmer } from './TextShimmer'
+export type { TextShimmerProps } from './TextShimmer'
 
 export { default as ThemeIcon } from './ThemeIcon'
 export type { ThemeIconProps } from './ThemeIcon'

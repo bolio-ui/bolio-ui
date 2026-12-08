@@ -242,6 +242,11 @@
               "path": "/docs/components/alpha-slider.mdx"
             },
             {
+              "title": "ApprovalCard",
+              "keywords": "approval, confirm, human in the loop, agent, tool, ai, bolio ui",
+              "path": "/docs/components/approval-card.mdx"
+            },
+            {
               "title": "AppShell",
               "keywords": "app shell, layout, header, navbar, sidebar, aside, footer, main, dashboard",
               "path": "/docs/components/app-shell.mdx"
@@ -257,9 +262,34 @@
               "path": "/docs/components/aspect-ratio.mdx"
             },
             {
+              "title": "ChatAttachment",
+              "keywords": "attachment, file, upload, chat, prompt, ai, bolio ui",
+              "path": "/docs/components/chat-attachment.mdx"
+            },
+            {
+              "title": "ChatConversation",
+              "keywords": "conversation, chat, messages, scroll, log, ai, bolio ui",
+              "path": "/docs/components/chat-conversation.mdx"
+            },
+            {
+              "title": "ChatListView",
+              "keywords": "chat list, conversations, history, sidebar, ai, bolio ui",
+              "path": "/docs/components/chat-list-view.mdx"
+            },
+            {
               "title": "ChatMessage",
               "keywords": "chat message, message, ai, assistant, bubble, typing, copy, regenerate, conversation, bolio ui",
               "path": "/docs/components/chat-message.mdx"
+            },
+            {
+              "title": "ChatSource",
+              "keywords": "source, citation, reference, link, chat, ai, bolio ui",
+              "path": "/docs/components/chat-source.mdx"
+            },
+            {
+              "title": "ChatTool",
+              "keywords": "tool call, function call, agent, chat, ai, bolio ui",
+              "path": "/docs/components/chat-tool.mdx"
             },
             {
               "title": "Chip",
@@ -782,6 +812,11 @@
               "path": "/docs/components/prompt-input.mdx"
             },
             {
+              "title": "PromptSuggestion",
+              "keywords": "prompt, suggestion, starter, chips, chat, ai, bolio ui",
+              "path": "/docs/components/prompt-suggestion.mdx"
+            },
+            {
               "title": "QRCode",
               "keywords": "qr code, qrcode, barcode, scan, link, share, bolio ui",
               "path": "/docs/components/qr-code.mdx"
@@ -970,6 +1005,11 @@
               "title": "Textarea",
               "keywords": "textarea, disabled, types, get change, imperative",
               "path": "/docs/components/textarea.mdx"
+            },
+            {
+              "title": "TextShimmer",
+              "keywords": "shimmer, loading text, thinking, progress, ai, bolio ui",
+              "path": "/docs/components/text-shimmer.mdx"
             },
             {
               "title": "ThemeIcon",

@@ -1,0 +1,120 @@
+.tool {
+  overflow: hidden;
+  color: var(--tool-color);
+  border: 1px solid var(--tool-border);
+  border-radius: var(--tool-radius);
+}
+
+.header {
+  box-sizing: border-box;
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  width: 100%;
+  padding: 0.625em 0.75em;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.header:hover {
+  background-color: var(--tool-bg);
+}
+
+.header:focus-visible {
+  outline: 2px solid var(--tool-focus);
+  outline-offset: -2px;
+}
+
+.dot {
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  background-color: var(--tool-state);
+  border-radius: 50%;
+}
+
+.dot[data-state='running'] {
+  animation: tool-pulse 1.2s ease-in-out infinite;
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--tool-mono);
+  font-size: 0.95em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.state {
+  margin-inline-start: auto;
+  font-size: 0.85em;
+  color: var(--tool-muted);
+}
+
+.chevron {
+  flex: none;
+  color: var(--tool-muted);
+  transition: transform 0.2s ease;
+}
+
+.header[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  padding: 0.75em;
+  border-top: 1px solid var(--tool-border);
+}
+
+.details[hidden] {
+  display: none;
+}
+
+.title {
+  margin-bottom: 0.375em;
+  font-size: 0.75em;
+  font-weight: 600;
+  color: var(--tool-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.code {
+  max-height: 16em;
+  padding: 0.625em 0.75em;
+  margin: 0;
+  overflow: auto;
+  font-family: var(--tool-mono);
+  font-size: 0.9em;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background-color: var(--tool-bg);
+  border: 0;
+  border-radius: calc(var(--tool-radius) * 0.6);
+}
+
+@keyframes tool-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot[data-state='running'] {
+    animation: none;
+  }
+
+  .chevron {
+    transition: none;
+  }
+}

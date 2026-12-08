@@ -76,6 +76,41 @@
     "path": "/docs/components/angle-slider#accessibility"
   },
   {
+    "title": "ApprovalCard",
+    "component": true,
+    "path": "/docs/components/approval-card"
+  },
+  {
+    "head": "ApprovalCard",
+    "title": "ApprovalCard General",
+    "component": false,
+    "path": "/docs/components/approval-card#general"
+  },
+  {
+    "head": "ApprovalCard",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/approval-card#apis"
+  },
+  {
+    "head": "ApprovalCard",
+    "title": "ApprovalCard Props",
+    "component": false,
+    "path": "/docs/components/approval-card#approvalcard.props"
+  },
+  {
+    "head": "ApprovalCard",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/approval-card#ref"
+  },
+  {
+    "head": "ApprovalCard",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/approval-card#accessibility"
+  },
+  {
     "title": "AreaChart",
     "component": true,
     "path": "/docs/components/area-chart"
@@ -1227,6 +1262,123 @@
     "path": "/docs/components/cascader#accessibility"
   },
   {
+    "title": "ChatAttachment",
+    "component": true,
+    "path": "/docs/components/chat-attachment"
+  },
+  {
+    "head": "ChatAttachment",
+    "title": "ChatAttachment General",
+    "component": false,
+    "path": "/docs/components/chat-attachment#general"
+  },
+  {
+    "head": "ChatAttachment",
+    "title": "ChatAttachment Image preview",
+    "component": false,
+    "path": "/docs/components/chat-attachment#image-preview"
+  },
+  {
+    "head": "ChatAttachment",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/chat-attachment#apis"
+  },
+  {
+    "head": "ChatAttachment",
+    "title": "ChatAttachment Props",
+    "component": false,
+    "path": "/docs/components/chat-attachment#chatattachment.props"
+  },
+  {
+    "head": "ChatAttachment",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/chat-attachment#ref"
+  },
+  {
+    "head": "ChatAttachment",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/chat-attachment#accessibility"
+  },
+  {
+    "title": "ChatConversation",
+    "component": true,
+    "path": "/docs/components/chat-conversation"
+  },
+  {
+    "head": "ChatConversation",
+    "title": "ChatConversation General",
+    "component": false,
+    "path": "/docs/components/chat-conversation#general"
+  },
+  {
+    "head": "ChatConversation",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/chat-conversation#apis"
+  },
+  {
+    "head": "ChatConversation",
+    "title": "ChatConversation Props",
+    "component": false,
+    "path": "/docs/components/chat-conversation#chatconversation.props"
+  },
+  {
+    "head": "ChatConversation",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/chat-conversation#ref"
+  },
+  {
+    "head": "ChatConversation",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/chat-conversation#accessibility"
+  },
+  {
+    "title": "ChatListView",
+    "component": true,
+    "path": "/docs/components/chat-list-view"
+  },
+  {
+    "head": "ChatListView",
+    "title": "ChatListView General",
+    "component": false,
+    "path": "/docs/components/chat-list-view#general"
+  },
+  {
+    "head": "ChatListView",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/chat-list-view#apis"
+  },
+  {
+    "head": "ChatListView",
+    "title": "ChatListView Props",
+    "component": false,
+    "path": "/docs/components/chat-list-view#chatlistview.props"
+  },
+  {
+    "head": "ChatListView",
+    "title": "ChatListItem",
+    "component": false,
+    "path": "/docs/components/chat-list-view#chatlistitem"
+  },
+  {
+    "head": "ChatListView",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/chat-list-view#ref"
+  },
+  {
+    "head": "ChatListView",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/chat-list-view#accessibility"
+  },
+  {
     "title": "ChatMessage",
     "component": true,
     "path": "/docs/components/chat-message"
@@ -1266,6 +1418,76 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/chat-message#accessibility"
+  },
+  {
+    "title": "ChatSource",
+    "component": true,
+    "path": "/docs/components/chat-source"
+  },
+  {
+    "head": "ChatSource",
+    "title": "ChatSource General",
+    "component": false,
+    "path": "/docs/components/chat-source#general"
+  },
+  {
+    "head": "ChatSource",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/chat-source#apis"
+  },
+  {
+    "head": "ChatSource",
+    "title": "ChatSource Props",
+    "component": false,
+    "path": "/docs/components/chat-source#chatsource.props"
+  },
+  {
+    "head": "ChatSource",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/chat-source#ref"
+  },
+  {
+    "head": "ChatSource",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/chat-source#accessibility"
+  },
+  {
+    "title": "ChatTool",
+    "component": true,
+    "path": "/docs/components/chat-tool"
+  },
+  {
+    "head": "ChatTool",
+    "title": "ChatTool General",
+    "component": false,
+    "path": "/docs/components/chat-tool#general"
+  },
+  {
+    "head": "ChatTool",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/chat-tool#apis"
+  },
+  {
+    "head": "ChatTool",
+    "title": "ChatTool Props",
+    "component": false,
+    "path": "/docs/components/chat-tool#chattool.props"
+  },
+  {
+    "head": "ChatTool",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/chat-tool#ref"
+  },
+  {
+    "head": "ChatTool",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/chat-tool#accessibility"
   },
   {
     "title": "Checkbox",
@@ -5397,6 +5619,41 @@
     "path": "/docs/components/prompt-input#accessibility"
   },
   {
+    "title": "PromptSuggestion",
+    "component": true,
+    "path": "/docs/components/prompt-suggestion"
+  },
+  {
+    "head": "PromptSuggestion",
+    "title": "PromptSuggestion General",
+    "component": false,
+    "path": "/docs/components/prompt-suggestion#general"
+  },
+  {
+    "head": "PromptSuggestion",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/prompt-suggestion#apis"
+  },
+  {
+    "head": "PromptSuggestion",
+    "title": "PromptSuggestion Props",
+    "component": false,
+    "path": "/docs/components/prompt-suggestion#promptsuggestion.props"
+  },
+  {
+    "head": "PromptSuggestion",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/prompt-suggestion#ref"
+  },
+  {
+    "head": "PromptSuggestion",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/prompt-suggestion#accessibility"
+  },
+  {
     "title": "QRCode",
     "component": true,
     "path": "/docs/components/qr-code"
@@ -7367,6 +7624,41 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/textarea#accessibility"
+  },
+  {
+    "title": "TextShimmer",
+    "component": true,
+    "path": "/docs/components/text-shimmer"
+  },
+  {
+    "head": "TextShimmer",
+    "title": "TextShimmer General",
+    "component": false,
+    "path": "/docs/components/text-shimmer#general"
+  },
+  {
+    "head": "TextShimmer",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/text-shimmer#apis"
+  },
+  {
+    "head": "TextShimmer",
+    "title": "TextShimmer Props",
+    "component": false,
+    "path": "/docs/components/text-shimmer#textshimmer.props"
+  },
+  {
+    "head": "TextShimmer",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/text-shimmer#ref"
+  },
+  {
+    "head": "TextShimmer",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/text-shimmer#accessibility"
   },
   {
     "title": "ThemeIcon",

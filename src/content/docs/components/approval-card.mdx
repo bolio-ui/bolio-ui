@@ -1,0 +1,65 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ApprovalCard, ChatTool } from 'core'
+
+export const meta = {
+  title: 'ApprovalCard',
+  description: 'Asks the user to approve or deny an action before an agent runs it.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 165
+}
+
+## ApprovalCard
+
+Asks the user to approve an action before an agent runs it, such as sending an email or deleting files. After the choice, the buttons give way to the result.
+
+<Playground
+  desc="Keep the `status` in your state and change it in `onApprove` and `onReject`."
+  scope={{ ApprovalCard, ChatTool }}
+  code={`
+() => {
+  const [status, setStatus] = React.useState('pending')
+  return (
+    <ApprovalCard
+      title="Send invoice #1042 to Acme"
+      description="The agent wants to email the invoice to billing@acme.com."
+      status={status}
+      onApprove={() => setStatus('approved')}
+      onReject={() => setStatus('rejected')}
+    >
+      <ChatTool name="send_email" state="pending" input={{ to: 'billing@acme.com', invoice: 1042 }} />
+    </ApprovalCard>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/approval-card.mdx">
+<Attributes.Title>ApprovalCard.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **title** | what the agent wants to do | `ReactNode` | - | - |
+| **description** | more about the action | `ReactNode` | - | - |
+| **status** | the choice | `ApprovalStatus` | `'pending', 'approved', 'rejected'` | `'pending'` |
+| **onApprove** | called by the approve button | `() => void` | - | - |
+| **onReject** | called by the deny button | `() => void` | - | - |
+| **approveLabel** | the text of the approve button | `string` | - | `'Approve'` |
+| **rejectLabel** | the text of the deny button | `string` | - | `'Deny'` |
+| **approvedLabel** | the result after approving | `string` | - | `'Approved'` |
+| **rejectedLabel** | the result after denying | `string` | - | `'Denied'` |
+| ... | native props of `div` | `HTMLAttributes` | - | - |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the root `div`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The card is a `group` named by its title.
+- • The result is a `status`, so screen readers announce it.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

@@ -7,13 +7,19 @@ const {
   Alert,
   AlphaSlider,
   AngleSlider,
+  ApprovalCard,
   AspectRatio,
   Autocomplete,
   Avatar,
   Badge,
   BarsList,
   BulletChart,
+  ChatAttachment,
+  ChatConversation,
+  ChatListView,
   ChatMessage,
+  ChatSource,
+  ChatTool,
   ColorArea,
   ColorSwatchPicker,
   CompareSlider,
@@ -31,6 +37,7 @@ const {
   NativeSelect,
   NavigationMenu,
   PromptInput,
+  PromptSuggestion,
   QRCode,
   RangeSlider,
   Reasoning,
@@ -39,6 +46,7 @@ const {
   SunburstChart,
   TableOfContents,
   Terminal,
+  TextShimmer,
   ThemeIcon,
   ToggleGroup,
   WaffleChart,
@@ -724,6 +732,41 @@ export const cases: Array<[string, () => React.ReactElement]> = [
       />
     )
   ],
+  [
+    'ApprovalCard',
+    () => <ApprovalCard title="Send the invoice" description="To Acme" />
+  ],
+  [
+    'ChatAttachment',
+    () => <ChatAttachment name="report.pdf" size={2048} onRemove={() => {}} />
+  ],
+  [
+    'ChatConversation',
+    () => (
+      <ChatConversation>
+        <p>Hello</p>
+      </ChatConversation>
+    )
+  ],
+  [
+    'ChatListView',
+    () => (
+      <ChatListView
+        items={[{ id: '1', title: 'Pricing', group: 'Today' }]}
+        onDelete={() => {}}
+      />
+    )
+  ],
+  ['ChatSource', () => <ChatSource index={1} href="https://example.com" />],
+  [
+    'ChatTool',
+    () => <ChatTool name="search" input={{ q: 'a' }} output="ok" initialOpen />
+  ],
+  [
+    'PromptSuggestion',
+    () => <PromptSuggestion suggestions={['Summarize', 'Translate']} />
+  ],
+  ['TextShimmer', () => <TextShimmer>Thinking</TextShimmer>],
   ['Alert', () => <Alert title="Heads up">Your trial ends soon.</Alert>],
   [
     'Chip',

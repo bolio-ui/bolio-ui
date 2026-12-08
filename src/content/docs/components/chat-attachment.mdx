@@ -1,0 +1,80 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ChatAttachment } from 'core'
+
+export const meta = {
+  title: 'ChatAttachment',
+  description: 'A file attached to a prompt or a message, with its type, size and upload state.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 162
+}
+
+## ChatAttachment
+
+A file attached to a prompt or a message. It shows the type and the size, an image preview when there is one, and a spinner while it uploads.
+
+<Playground
+  desc="Pass the `name` and the `size` in bytes. With `onRemove`, a button takes the file out."
+  scope={{ ChatAttachment }}
+  code={`
+() => {
+  const [files, setFiles] = React.useState([
+    { name: 'invoice-march.pdf', size: 482000 },
+    { name: 'clients.csv', size: 12800 },
+    { name: 'logo.png', size: 1572864, loading: true }
+  ])
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+      {files.map((file) => (
+        <ChatAttachment
+          key={file.name}
+          {...file}
+          onRemove={() => setFiles(files.filter((item) => item !== file))}
+        />
+      ))}
+    </div>
+  )
+}
+`}
+/>
+
+<Playground
+  title="Image preview"
+  desc="`preview` takes the address of an image, such as one from `URL.createObjectURL`."
+  scope={{ ChatAttachment }}
+  code={`
+<ChatAttachment
+  name="cover.jpg"
+  size={240000}
+  preview="/cover.jpg"
+/>
+`}
+/>
+
+<Attributes edit="/content/docs/components/chat-attachment.mdx">
+<Attributes.Title>ChatAttachment.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **name** | the file name, its extension gives the type | `string` | - | - |
+| **size** | the size in bytes | `number` | - | - |
+| **preview** | an image to show in place of the type | `string` | - | - |
+| **loading** | the file is still uploading | `boolean` | - | `false` |
+| **onRemove** | shows a button that takes the file out | `() => void` | - | - |
+| **removeLabel** | the start of the name of the remove button | `string` | - | `'Remove'` |
+| **loadingLabel** | the text while uploading | `string` | - | `'Uploading'` |
+| ... | native props of `div` | `HTMLAttributes` | - | - |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the root `div`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The remove button is named with the file, such as "Remove clients.csv".
+- • While `loading`, the root has `aria-busy`.
+
+</Attributes>
+
+export default Docs.withMeta(meta)
