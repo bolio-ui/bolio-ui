@@ -612,7 +612,11 @@ describe('<Schedule /> accessibility', () => {
   it.each(['day', 'week', 'month', 'agenda', 'year'] as const)(
     'has no violations in the %s view',
     async (initialView) => {
-      const { container } = draw({ initialView, onSlotClick: jest.fn() })
+      const { container } = draw({
+        initialView,
+        onSlotClick: jest.fn(),
+        onEventCreate: jest.fn()
+      })
       const result = await axe.run(container, {
         rules: {
           region: { enabled: false },
@@ -793,5 +797,118 @@ describe('<Schedule /> resources', () => {
       }
     })
     expect(result.violations.map((v) => v.id)).toEqual([])
+  })
+})
+
+describe('<Schedule /> creating events', () => {
+  beforeAll(() => {
+    if (!window.PointerEvent)
+      window.PointerEvent = class extends MouseEvent {} as typeof PointerEvent
+  })
+  const create = (
+    props: Partial<React.ComponentProps<typeof Schedule>> = {}
+  ) => {
+    const onEventCreate = jest.fn()
+    draw({ onEventCreate, ...props })
+    return onEventCreate
+  }
+  const type = (label: string, value: string) =>
+    fireEvent.change(screen.getByLabelText(label, { exact: false }), {
+      target: { value }
+    })
+
+  it('has no New event button without onEventCreate', () => {
+    draw()
+    expect(screen.queryByRole('button', { name: 'New event' })).toBeNull()
+  })
+
+  it('creates an event from the header', () => {
+    const onEventCreate = create()
+    fireEvent.click(screen.getByRole('button', { name: 'New event' }))
+    const dialog = screen.getByRole('dialog', { name: 'New event' })
+    // today at 10:30 starts the next hour
+    expect(within(dialog).getByLabelText('Starts')).toHaveValue('11:00')
+    expect(within(dialog).getByLabelText('Ends')).toHaveValue('12:00')
+    const save = within(dialog).getByRole('button', { name: 'Create event' })
+    expect(save).toBeDisabled()
+    type('Title', '  Retro  ')
+    fireEvent.click(save)
+    expect(onEventCreate).toHaveBeenCalledWith({
+      title: 'Retro',
+      start: at(9, 11),
+      end: at(9, 12)
+    })
+  })
+
+  it('refuses an end before the start', () => {
+    create()
+    fireEvent.click(screen.getByRole('button', { name: 'New event' }))
+    type('Title', 'Retro')
+    type('Ends', '10:00')
+    expect(screen.getByText('Pick an end after the start.')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Create event' })).toBeDisabled()
+  })
+
+  it('creates an all-day event', () => {
+    const onEventCreate = create()
+    fireEvent.click(screen.getByRole('button', { name: 'New event' }))
+    type('Title', 'Holiday')
+    type('Date', '2026-11-12')
+    fireEvent.click(screen.getByRole('checkbox', { name: 'All day' }))
+    expect(screen.queryByLabelText('Starts')).toBeNull()
+    fireEvent.submit(
+      screen.getByLabelText('Title', { exact: false }).closest('form')!
+    )
+    expect(onEventCreate).toHaveBeenCalledWith({
+      title: 'Holiday',
+      start: new Date(2026, 10, 12),
+      end: new Date(2026, 10, 13),
+      allDay: true
+    })
+  })
+
+  it('opens the form from a slot with the keyboard, with its resource', () => {
+    const onEventCreate = create({
+      initialView: 'day',
+      resources: [
+        { id: 'a', title: 'Room A' },
+        { id: 'b', title: 'Room B' }
+      ]
+    })
+    fireEvent.click(
+      within(day('Room B')).getByRole('button', { name: /, 2:00 PM$/ })
+    )
+    expect(screen.getByLabelText('Starts')).toHaveValue('14:00')
+    expect(screen.getByLabelText('Resource')).toHaveValue('b')
+    type('Title', 'Demo')
+    fireEvent.click(screen.getByRole('button', { name: 'Create event' }))
+    expect(onEventCreate).toHaveBeenCalledWith({
+      title: 'Demo',
+      start: at(9, 14),
+      end: at(9, 15),
+      resourceId: 'b'
+    })
+  })
+
+  it('creates the range dragged over the hours', () => {
+    create({ startHour: 8, slotHeight: 40 })
+    const monday = day('Monday')
+    monday.getBoundingClientRect = () =>
+      ({ top: 0, left: 0, width: 100, height: 640 }) as DOMRect
+    fireEvent.pointerDown(monday, { button: 0, clientY: 45, pointerId: 1 })
+    fireEvent.pointerMove(monday, { clientY: 125, pointerId: 1 })
+    fireEvent.pointerUp(monday, { pointerId: 1 })
+    expect(screen.getByLabelText('Starts')).toHaveValue('09:00')
+    expect(screen.getByLabelText('Ends')).toHaveValue('12:00')
+  })
+
+  it('creates an all-day event from a month day', () => {
+    create({ initialView: 'month' })
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Friday, November 13, 2026' })
+        .parentElement!
+    )
+    expect(screen.getByRole('checkbox', { name: 'All day' })).toBeChecked()
+    expect(screen.getByLabelText('Date')).toHaveValue('2026-11-13')
   })
 })

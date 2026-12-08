@@ -20,11 +20,17 @@ import {
 } from './schedule-utils'
 import type { ScheduleEvent, ScheduleResource } from './schedule-utils'
 import useGridFocus from './use-grid-focus'
+import ScheduleForm from './ScheduleForm'
+import type {
+  ScheduleDraft,
+  ScheduleFormLabels,
+  ScheduleNewEvent
+} from './ScheduleForm'
 import styles from './Schedule.module.css'
 
 export type ScheduleView = 'day' | 'week' | 'month' | 'agenda' | 'year'
 
-export interface ScheduleLabels {
+export interface ScheduleLabels extends ScheduleFormLabels {
   today: string
   previous: string
   next: string
@@ -56,7 +62,17 @@ const defaultLabels: ScheduleLabels = {
   allDay: 'All day',
   noEvents: 'No events this month',
   events: (count) => (count === 1 ? '1 event' : `${count} events`),
-  more: (count) => `+${count} more`
+  more: (count) => `+${count} more`,
+  newEvent: 'New event',
+  eventTitle: 'Title',
+  eventTitlePlaceholder: 'What is it about?',
+  date: 'Date',
+  starts: 'Starts',
+  ends: 'Ends',
+  resource: 'Resource',
+  create: 'Create event',
+  cancel: 'Cancel',
+  endBeforeStart: 'Pick an end after the start.'
 }
 
 interface Props {
@@ -85,6 +101,9 @@ interface Props {
   onEventClick?: (event: ScheduleEvent) => void
   onSlotClick?: (start: Date, end: Date, resourceId?: string | number) => void
   onDayClick?: (date: Date) => void
+  // turns on creating events: the New event button, a click or a drag on the
+  // hours and a click on a month day open a form, and this gets its result
+  onEventCreate?: (event: ScheduleNewEvent) => void
   className?: string
 }
 
@@ -120,6 +139,7 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
       onEventClick,
       onSlotClick,
       onDayClick,
+      onEventCreate,
       className = '',
       style,
       ...props
@@ -129,6 +149,13 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
     const theme = useTheme()
     const { SCALES } = useScale()
     const labels = { ...defaultLabels, ...customLabels }
+    const [draft, setDraft] = useState<ScheduleDraft | null>(null)
+    // the range being dragged on the hours, in minutes from midnight
+    const [selection, setSelection] = useState<{
+      column: number
+      anchor: number
+      edge: number
+    } | null>(null)
 
     const [selfView, setSelfView] = useState<ScheduleView>(initialView)
     const [selfDate, setSelfDate] = useState(() =>
@@ -290,6 +317,7 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
       '--schedule-border-color': palette.border,
       '--schedule-hover-bg': palette.accents_2,
       '--schedule-today-bg': palette.primary,
+      '--schedule-on-primary': palette.background,
       '--schedule-focus-color': palette.primary,
       '--schedule-now-color': palette.error,
       '--schedule-event-color': palette.primary,
@@ -365,6 +393,39 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
       sorted.filter((event) => isAllDay(event) && inColumn(event, column))
     )
     const hasAllDay = allDayByDay.some((list) => list.length > 0)
+
+    // the start of the slot under the pointer, in minutes from midnight
+    const minuteAt = (event: React.PointerEvent<HTMLDivElement>) => {
+      const rect = event.currentTarget.getBoundingClientRect()
+      const slot = Math.floor(
+        ((event.clientY - rect.top) / slotHeight) * (60 / intervalMinutes)
+      )
+      return (
+        startHour * 60 +
+        Math.min(Math.max(slot, 0), slotsPerDay - 1) * intervalMinutes
+      )
+    }
+
+    // a new event from the header starts at the next hour of the day shown
+    const newEvent = () => {
+      const current = getNow ? getNow() : new Date()
+      const hour = isSameDay(date, current)
+        ? Math.min(current.getHours() + 1, 23)
+        : Math.max(startHour, Math.min(9, endHour - 1))
+      const start = new Date(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate(),
+        hour
+      )
+      setDraft({
+        start,
+        end: new Date(start.getTime() + 60 * 60000),
+        allDay: false,
+        resourceId:
+          view === 'day' && resources.length > 0 ? resources[0].id : undefined
+      })
+    }
 
     const renderTimeGrid = () => (
       <>
@@ -442,11 +503,86 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
               return (
                 <div
                   key={resource ? resource.id : day.getTime()}
-                  className={styles.column}
+                  className={joinClasses(styles.column, {
+                    [styles.todayColumn]: !resource && isSameDay(day, now)
+                  })}
                   role="group"
                   aria-label={columnLabel(column)}
+                  {...(onEventCreate && {
+                    onPointerDown: (
+                      event: React.PointerEvent<HTMLDivElement>
+                    ) => {
+                      if (event.button !== 0) return
+                      if (
+                        (event.target as HTMLElement).closest(
+                          `.${styles.block}`
+                        )
+                      )
+                        return
+                      const minute = minuteAt(event)
+                      event.currentTarget.setPointerCapture?.(event.pointerId)
+                      setSelection({
+                        column: columnIndex,
+                        anchor: minute,
+                        edge: minute
+                      })
+                    },
+                    onPointerMove: (
+                      event: React.PointerEvent<HTMLDivElement>
+                    ) => {
+                      if (!selection || selection.column !== columnIndex) return
+                      const minute = minuteAt(event)
+                      if (minute !== selection.edge)
+                        setSelection({ ...selection, edge: minute })
+                    },
+                    onPointerUp: () => {
+                      if (!selection || selection.column !== columnIndex) return
+                      const from = Math.min(selection.anchor, selection.edge)
+                      const to =
+                        Math.max(selection.anchor, selection.edge) +
+                        intervalMinutes
+                      setSelection(null)
+                      setDraft({
+                        start: new Date(
+                          day.getFullYear(),
+                          day.getMonth(),
+                          day.getDate(),
+                          0,
+                          from
+                        ),
+                        end: new Date(
+                          day.getFullYear(),
+                          day.getMonth(),
+                          day.getDate(),
+                          0,
+                          Math.min(to, endHour * 60)
+                        ),
+                        allDay: false,
+                        resourceId: resource && resource.id
+                      })
+                    },
+                    onPointerCancel: () => setSelection(null)
+                  })}
                 >
-                  {onSlotClick &&
+                  {selection && selection.column === columnIndex && (
+                    <div
+                      className={styles.selection}
+                      aria-hidden="true"
+                      style={{
+                        top:
+                          ((Math.min(selection.anchor, selection.edge) -
+                            startHour * 60) /
+                            60) *
+                          slotHeight,
+                        height:
+                          ((Math.abs(selection.edge - selection.anchor) +
+                            intervalMinutes) /
+                            60) *
+                          slotHeight
+                      }}
+                    />
+                  )}
+                  {(onSlotClick || onEventCreate) &&
                     Array.from({ length: slotsPerDay }, (_, slot) => {
                       const from = startHour * 60 + slot * intervalMinutes
                       const start = new Date(
@@ -473,11 +609,21 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
                           aria-label={`${columnLabel(column)}, ${formats.time.format(start)}`}
                           onFocus={slotGrid.onFocus(slot, columnIndex)}
                           onKeyDown={slotGrid.onKeyDown(slot, columnIndex)}
-                          onClick={() =>
-                            resource
-                              ? onSlotClick(start, end, resource.id)
-                              : onSlotClick(start, end)
-                          }
+                          onClick={(event) => {
+                            if (onSlotClick) {
+                              if (resource) onSlotClick(start, end, resource.id)
+                              else onSlotClick(start, end)
+                            }
+                            // the mouse creates with the drag below; the
+                            // keyboard, which clicks with no detail, here
+                            if (onEventCreate && event.detail === 0)
+                              setDraft({
+                                start,
+                                end,
+                                allDay: false,
+                                resourceId: resource && resource.id
+                              })
+                          }}
                         />
                       )
                     })}
@@ -511,7 +657,8 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
                       >
                         <span className={styles.name}>{item.event.title}</span>
                         <span className={styles.range}>
-                          {formats.time.format(item.event.start)}
+                          {formats.time.format(item.event.start)} –{' '}
+                          {formats.time.format(item.event.end)}
                         </span>
                       </button>
                     )
@@ -571,8 +718,24 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
                   <td
                     key={day.getTime()}
                     className={joinClasses(styles.cell, {
-                      [styles.outside]: day.getMonth() !== date.getMonth()
+                      [styles.outside]: day.getMonth() !== date.getMonth(),
+                      [styles.creatable]: Boolean(onEventCreate)
                     })}
+                    // a click on the free space of a day creates an all-day
+                    // event; the keyboard uses the New event button
+                    onClick={
+                      onEventCreate
+                        ? (event) => {
+                            if ((event.target as HTMLElement).closest('button'))
+                              return
+                            setDraft({
+                              start: day,
+                              end: addDays(day, 1),
+                              allDay: true
+                            })
+                          }
+                        : undefined
+                    }
                   >
                     <button
                       ref={dayGrid.register(row, col)}
@@ -731,47 +894,100 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
             <button
               type="button"
               className={styles.control}
-              aria-label={labels.previous}
-              onClick={() => step(-1)}
-            >
-              ‹
-            </button>
-            <button
-              type="button"
-              className={styles.control}
               onClick={() => changeDate(getNow ? getNow() : new Date())}
             >
               {labels.today}
             </button>
             <button
               type="button"
-              className={styles.control}
+              className={joinClasses(styles.control, styles.icon)}
+              aria-label={labels.previous}
+              onClick={() => step(-1)}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className={styles.flip}
+              >
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className={joinClasses(styles.control, styles.icon)}
               aria-label={labels.next}
               onClick={() => step(1)}
             >
-              ›
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className={styles.flip}
+              >
+                <path d="m9 18 6-6-6-6" />
+              </svg>
             </button>
           </div>
           <h2 className={styles.title} aria-live="polite">
             {title}
           </h2>
-          {views.length > 1 && (
-            <div role="group" aria-label={labels.view} className={styles.views}>
-              {views.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  className={joinClasses(styles.control, {
-                    [styles.active]: item === view
-                  })}
-                  aria-pressed={item === view}
-                  onClick={() => changeView(item)}
+          <div className={styles.tools}>
+            {views.length > 1 && (
+              <div
+                role="group"
+                aria-label={labels.view}
+                className={styles.views}
+              >
+                {views.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    className={joinClasses(styles.viewButton, {
+                      [styles.active]: item === view
+                    })}
+                    aria-pressed={item === view}
+                    onClick={() => changeView(item)}
+                  >
+                    {labels[item]}
+                  </button>
+                ))}
+              </div>
+            )}
+            {onEventCreate && (
+              <button
+                type="button"
+                className={styles.create}
+                onClick={newEvent}
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  aria-hidden="true"
                 >
-                  {labels[item]}
-                </button>
-              ))}
-            </div>
-          )}
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                {labels.newEvent}
+              </button>
+            )}
+          </div>
         </div>
         {view === 'month'
           ? renderMonth()
@@ -780,6 +996,18 @@ const ScheduleComponent = React.forwardRef<HTMLDivElement, ScheduleProps>(
             : view === 'year'
               ? renderYear()
               : renderTimeGrid()}
+        {onEventCreate && (
+          <ScheduleForm
+            draft={draft}
+            resources={resources}
+            labels={labels}
+            onCancel={() => setDraft(null)}
+            onCreate={(event) => {
+              setDraft(null)
+              onEventCreate(event)
+            }}
+          />
+        )}
       </div>
     )
   }

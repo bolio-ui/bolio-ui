@@ -11970,9 +11970,15 @@
   },
   {
     "head": "Schedule",
-    "title": "Schedule Create and open events",
+    "title": "Schedule Create events",
     "component": false,
-    "path": "/docs/components/schedule#create-and-open-events"
+    "path": "/docs/components/schedule#create-events"
+  },
+  {
+    "head": "Schedule",
+    "title": "Schedule Open events and slots",
+    "component": false,
+    "path": "/docs/components/schedule#open-events-and-slots"
   },
   {
     "head": "Schedule",
@@ -12009,6 +12015,12 @@
     "title": "ScheduleLabels",
     "component": false,
     "path": "/docs/components/schedule#schedulelabels"
+  },
+  {
+    "head": "Schedule",
+    "title": "ScheduleNewEvent",
+    "component": false,
+    "path": "/docs/components/schedule#schedulenewevent"
   },
   {
     "head": "Schedule",

@@ -419,7 +419,8 @@ export type {
   ScheduleLabels,
   ScheduleEvent,
   ScheduleRecurrence,
-  ScheduleResource
+  ScheduleResource,
+  ScheduleNewEvent
 } from './Schedule'
 
 export { default as Section } from './Section'
