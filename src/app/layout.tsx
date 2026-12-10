@@ -25,6 +25,9 @@ export const metadata: Metadata = {
     'UI Framework',
     'UI Design System'
   ],
+  // v2 is the previous version: search engines should rank the main site.
+  // './' is the path of each page, resolved against metadataBase
+  alternates: { canonical: './' },
   manifest: '/manifest.json',
   openGraph: {
     type: 'website',

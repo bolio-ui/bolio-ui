@@ -10,6 +10,9 @@ type Params = { section: string; slug: string }
 const DOCS_DIR = path.join(process.cwd(), 'src/content/docs')
 const SECTIONS = ['guide', 'components', 'hooks']
 
+// pages with no equivalent on the main site
+const ONLY_HERE = ['migration-v1-to-v2']
+
 export const dynamicParams = false
 
 export function generateStaticParams(): Params[] {
@@ -46,6 +49,9 @@ export async function generateMetadata({
   return {
     title: toCapitalize(title),
     description,
+    ...(ONLY_HERE.includes(slug)
+      ? { alternates: { canonical: null }, robots: { index: false } }
+      : { alternates: { canonical: `/docs/${section}/${slug}` } }),
     openGraph: {
       url: `/docs/${section}/${slug}`,
       title: pageTitle,
