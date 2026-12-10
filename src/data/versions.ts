@@ -16,6 +16,7 @@ const previousVersions: DocsVersion[] = [
 ]
 
 export const versions: DocsVersion[] = [
+  { label: '3.x', version: '3.3.0', url: 'https://bolio-ui.com' },
   {
     label: `${currentVersion.split('.')[0]}.x`,
     version: currentVersion,
