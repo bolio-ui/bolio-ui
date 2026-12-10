@@ -1,6 +1,6 @@
 {
   "name": "@bolio-ui/core",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "description": "React component library with hooks, charts and themes. 🥷🏼",
   "keywords": [
     "bolio",
@@ -148,6 +148,8 @@
   "resolutions": {
     "**/findup-sync/micromatch/braces": "^3.0.3",
     "esbuild": "^0.28.1",
+    "glob": "^14.0.6",
+    "**/test-exclude/minimatch": "^11.0.8",
     "**/refractor/prismjs": "^1.30.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
