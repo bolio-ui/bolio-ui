@@ -26,6 +26,13 @@
 
 <br />
 
+Bolio UI is a React component library with hooks, charts and themes.
+
+- [React components](https://bolio-ui.com/docs/components/overview)
+- [React hooks](https://bolio-ui.com/docs/hooks/use-body-scroll)
+- [Theme Generator](https://bolio-ui.com/theme-generator)
+- [React icons](https://icons.bolio-ui.com/)
+
 ## Getting Started
 
 Visit <a aria-label="bolio-ui learn" href="https://bolio-ui.com/docs/guide">https://bolio-ui.com/docs/guide</a> to get started with Bolio UI.
