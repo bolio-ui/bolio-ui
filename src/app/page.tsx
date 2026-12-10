@@ -7,7 +7,7 @@ const site = {
   name: 'Bolio UI',
   url: 'https://bolio-ui.com',
   description:
-    'Amazing, modern and creative tools for React UI. Components, hooks and themes with clear documentation.',
+    'Bolio UI is a React component library with hooks, charts and themes. Customizable, documented and ready for Next.js, Vite and Remix.',
   inLanguage: 'en'
 }
 

@@ -8,9 +8,9 @@ import Providers from './providers'
 
 const sans = Onest({ subsets: ['latin'], variable: '--font-sans' })
 
-const title = 'Bolio UI - Amazing, modern and creative tools for React UI'
+const title = 'Bolio UI - React Component Library with Hooks and Charts'
 const description =
-  'Make your development more amazing with tools Bolio UI. Easy customization and clear documentation. Compatible with Next.js, Gatsby.js, RedwoodJS, Vite, and Remix. Transform your development experience now!'
+  'Bolio UI is a React component library with hooks, charts and themes. Customizable, documented and ready for Next.js, Vite and Remix.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://bolio-ui.com'),

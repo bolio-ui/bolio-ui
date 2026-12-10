@@ -1,13 +1,15 @@
 {
   "name": "@bolio-ui/core",
   "version": "3.3.0",
-  "description": "Amazing, modern and creative tools for React UI. 🥷🏼",
+  "description": "React component library with hooks, charts and themes. 🥷🏼",
   "keywords": [
     "bolio",
     "bolio ui",
     "components",
     "modern components",
+    "react component library",
     "react components",
+    "react hooks",
     "react ui"
   ],
   "homepage": "https://bolio-ui.com/",
