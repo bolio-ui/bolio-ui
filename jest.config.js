@@ -13,7 +13,10 @@ module.exports = {
       {
         babelrc: false,
         configFile: false,
-        presets: ['next/babel', '@babel/preset-typescript']
+        presets: [
+          ['next/babel', { 'preset-react': { runtime: 'automatic' } }],
+          '@babel/preset-typescript'
+        ]
       }
     ]
   },
