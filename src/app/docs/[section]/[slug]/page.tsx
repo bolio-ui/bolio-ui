@@ -33,6 +33,18 @@ const readMeta = ({ section, slug }: Params): Partial<Meta> => {
   return match ? new Function(`return ${match[1]}`)() : {}
 }
 
+// The <title> carries the words people search for; the sidebar stays short
+const searchTitle = (section: string, slug: string, title: string) => {
+  if (section === 'hooks') return `${title} React Hook`
+  if (section === 'components') {
+    return slug === 'overview'
+      ? 'React UI Components'
+      : `React ${title} Component`
+  }
+  const framework = title.match(/^Example with (.+)$/)?.[1]
+  return framework ? `React UI Components for ${framework}` : title
+}
+
 export async function generateMetadata({
   params
 }: {
@@ -40,10 +52,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { section, slug } = await params
   const { title = '', description } = readMeta({ section, slug })
-  const pageTitle = `${toCapitalize(title)} | Bolio UI`
+  // hook names keep their lower case "use"
+  const name = section === 'hooks' ? title : toCapitalize(title)
+  const heading = searchTitle(section, slug, name)
+  const pageTitle = `${heading} | Bolio UI`
 
   return {
-    title: toCapitalize(title),
+    title: heading,
     description,
     alternates: { canonical: `/docs/${section}/${slug}` },
     openGraph: {
