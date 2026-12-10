@@ -22,7 +22,12 @@ module.exports = {
   },
   // Real CSS Modules scoping isn't needed in jsdom tests, just a stable
   // classname per key so `styles.root` etc. resolve to something.
-  moduleNameMapper: { '\\.module\\.css$': 'identity-obj-proxy' },
+  moduleNameMapper: {
+    '\\.module\\.css$': 'identity-obj-proxy',
+    // docs code samples import the package by name: test them against the
+    // source, which is there without a build
+    '^@bolio-ui/core$': '<rootDir>/core'
+  },
   collectCoverageFrom: [
     'core/**/*.{ts,tsx}',
     '!core/**/stories.tsx',
