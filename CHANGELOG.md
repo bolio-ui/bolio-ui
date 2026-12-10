@@ -1,5 +1,33 @@
 # Changelog
 
+## 3.4.0
+
+New components for data, AI chat and forms, and support for right to left pages. No prop was removed.
+
+### Added
+
+- **DataGrid**, **Kanban** and **RichTextEditor**.
+- AI chat: **ChatConversation**, **ChatMessage**, **ChatListView**, **PromptInput**, **PromptSuggestion**, **ChatAttachment**, **ChatSource**, **ChatTool**, **ApprovalCard**, **Reasoning**, **ModelSelector**, **TextShimmer** and **EmojiReactionButton**.
+- Navigation: **Navbar**, **Sidebar**, **Menubar**, **NavigationMenu**, **TableOfContents** and **ActionBar**.
+- Inputs: **RangeSlider**, **NativeSelect**, **MaskInput**, **JsonInput**, **ToggleGroup**, **Field**, **FileButton** and **DownloadTrigger**.
+- Color: **ColorArea**, **HueSlider**, **AlphaSlider** and **ColorSwatchPicker**. **ColorPicker** takes opacity with the `alpha` prop.
+- Display: **CompareSlider**, **AspectRatio**, **ThemeIcon**, **ScrollShadow**, **FloatingIndicator**, **QRCode**, **Terminal** and **TrendChip**.
+- **Schedule** has recurring events, resources and a form to create events with `onEventCreate`.
+- `copyable` adds a copy button to **Code** blocks, and **Table.Column** takes `hidden`.
+
+### Changed
+
+- Components follow `dir="rtl"`. They use logical CSS properties, which look the same in left to right pages.
+- **Schedule** has a new layout.
+- A controlled **Input** shows the value it gets back, so the parent can now refuse or rewrite what was typed.
+
+### Fixed
+
+- **ModalsProvider** shows only the top modal, closes without a backdrop flash and frees the page scroll.
+- **Calendar** months fill the available width.
+- **TimeGrid** keeps the 12 hour labels on one line.
+- The types build passes for **ButtonGroup**, **List** and the option cards.
+
 ## 3.3.0
 
 A visual refresh of the core components, so controls, surfaces and the dark theme read as one system. No prop was removed, but several defaults and a few visuals change, so check the notes below before upgrading.
