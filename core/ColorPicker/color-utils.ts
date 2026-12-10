@@ -25,6 +25,42 @@ export const normalizeHex = (text: string): string | null => {
   return `#${full}`
 }
 
+// A color with its opacity. "#abc", "#abcd", "#aabbcc" and "#aabbccdd" are
+// read, the last two digits being the opacity; the ones with opacity only when
+// `alpha` is on. Anything else is null.
+export const parseColor = (
+  text: string,
+  alpha = false
+): { hex: string; a: number } | null => {
+  const match = (
+    alpha
+      ? /^#?([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i
+      : /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i
+  ).exec(text.trim())
+  if (!match) return null
+  const digits = match[1].toLowerCase()
+  const full =
+    digits.length <= 4
+      ? digits
+          .split('')
+          .map((digit) => digit + digit)
+          .join('')
+      : digits
+  return {
+    hex: `#${full.slice(0, 6)}`,
+    a: full.length === 8 ? parseInt(full.slice(6), 16) / 255 : 1
+  }
+}
+
+// "#rrggbb", or "#rrggbbaa" with `alpha`
+export const formatColor = (hex: string, a: number, alpha: boolean) =>
+  alpha
+    ? hex +
+      Math.round(clamp(a) * 255)
+        .toString(16)
+        .padStart(2, '0')
+    : hex
+
 export const hexToHsv = (hex: string): Hsv => {
   const value = normalizeHex(hex) || '#000000'
   const [r, g, b] = [1, 3, 5].map(

@@ -40,4 +40,21 @@ describe('useBodyScroll', () => {
     expect(result.current[0]).toBe(true)
     expect(document.body.style.overflow).not.toBe('hidden')
   })
+
+  it('keeps the lock until every holder lets go, also on unmount', async () => {
+    const first = renderHook(() => useBodyScroll())
+    const second = renderHook(() => useBodyScroll())
+    act(() => first.result.current[1](true))
+    act(() => second.result.current[1](true))
+    expect(document.body.style.overflow).toBe('hidden')
+
+    // a modal removed while still open, as a stack of modals closes
+    second.unmount()
+    await flush()
+    expect(document.body.style.overflow).toBe('hidden')
+
+    first.unmount()
+    await flush()
+    expect(document.body.style.overflow).not.toBe('hidden')
+  })
 })

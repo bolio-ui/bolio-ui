@@ -1,0 +1,103 @@
+import Docs from 'src/templates/Docs'
+import { Spacer } from 'core'
+
+export const meta = {
+  title: 'Theming for agents',
+  description:
+    'Give an AI coding agent your Bolio UI theme, so the screens it builds use your colors, radius and fonts instead of guessing them.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## Theming for agents
+
+<Spacer h={2} />
+
+### What the agent needs
+
+An agent that does not know your theme guesses: it writes hex values, picks its own grays and rounds corners its own way. To build screens that match, it needs three things:
+
+- • Where your theme lives, such as `src/theme.ts`, and that it is applied with `BolioUIProvider`
+- • The tokens of the theme and what each one is for
+- • The rule to read colors from `useTheme()`, never to write them
+
+<Spacer h={2} />
+
+### Create the theme
+
+Pick your colors, radius, font and shadows in the [Theme Generator](/theme-generator), or start from one of its styles. Copy the code it gives and save it in your project:
+
+```ts
+// NAME:src/theme.ts
+import { Themes } from '@bolio-ui/core'
+
+export const light = Themes.createFromLight({
+  type: 'acme-light',
+  palette: { primary: '#0072F6', primaryDark: '#002E62' },
+  layout: { radius: '6px' }
+})
+
+export const dark = Themes.createFromDark({
+  type: 'acme-dark',
+  palette: { primary: '#0072F6', primaryDark: '#002E62' },
+  layout: { radius: '6px' }
+})
+```
+
+Then pass both to the provider and pick one with `themeType`:
+
+```tsx
+// NAME:src/app.tsx
+<BolioUIProvider themes={[light, dark]} themeType={dark ? 'acme-dark' : 'acme-light'}>
+```
+
+<Spacer h={2} />
+
+### Tell the agent about it
+
+Write the facts down where the agent reads them on every task. In [DESIGN.md](/docs/guide/design-md), replace the colors table with the values of your theme, and add a line in `AGENTS.md` or `CLAUDE.md`:
+
+```md
+## Theme
+
+- The theme is in src/theme.ts, applied by BolioUIProvider in src/app.tsx.
+- Read colors, radius and shadows from useTheme(). Never write a hex value.
+- Change the look in src/theme.ts, not in a component.
+- Check every new screen in acme-light and acme-dark.
+```
+
+<Spacer h={2} />
+
+### Let it read the tokens
+
+With the [MCP Server](/docs/guide/mcp-server) installed, the agent reads the tokens of the default themes itself with `get_theme_variables`, and the props of each component with `get_component_docs`. Your own theme only changes some of those values, so it reads the rest from `src/theme.ts`.
+
+<Spacer h={2} />
+
+### A prompt that works
+
+Name the theme and the check you expect, so the agent does not stop at the first version:
+
+```md
+Build the billing page with Bolio UI. Use the theme in src/theme.ts and read
+every color from useTheme(). Follow DESIGN.md for spacing and buttons.
+When done, list any color, radius or shadow you wrote by hand.
+```
+
+<Spacer h={2} />
+
+### Check the result
+
+- • Search the new code for `#` followed by hex digits and for `rgb(`: any match is a color that skips the theme.
+- • Open the screen in both themes. A color that only works in one was probably written by hand.
+- • Look at the borders and the radius next to the existing screens: they should be the same.
+
+<Spacer h={2} />
+
+### Related documentation
+
+- • [DESIGN.md](/docs/guide/design-md): the design rules for agents
+- • [Customize themes](/docs/guide/customize-themes): the theme APIs
+- • [Dark mode](/docs/guide/dark-mode): both themes, the system setting and no flash on load
+
+export default Docs.withMeta(meta)

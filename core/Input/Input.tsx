@@ -1,5 +1,4 @@
 import React, {
-  useEffect,
   useId,
   useImperativeHandle,
   useMemo,
@@ -87,7 +86,6 @@ const InputComponent = React.forwardRef<
       .filter(Boolean)
       .join(' ') || undefined
 
-  const [selfValue, setSelfValue] = useState<string>('')
   const [hover, setHover] = useState<boolean>(false)
   const isControlledComponent = useMemo(() => value !== undefined, [value])
   const labelClasses = useMemo(
@@ -113,12 +111,10 @@ const InputComponent = React.forwardRef<
 
   const changeHandler = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (disabled || readOnly) return
-    setSelfValue(event.target.value)
     if (onChange) onChange(event)
   }
 
   const clearHandler = (event: React.MouseEvent<HTMLButtonElement>) => {
-    setSelfValue('')
     if (onClearClick) onClearClick(event)
     /* istanbul ignore next */
     if (!inputRef.current) return
@@ -149,14 +145,10 @@ const InputComponent = React.forwardRef<
     onClick: iconClickHandler
   }
 
-  useEffect(() => {
-    if (isControlledComponent) {
-      setSelfValue(value as string)
-    }
-  }, [isControlledComponent, value])
-
+  // a controlled field shows the value it gets back, so a parent can refuse
+  // or rewrite what was typed
   const controlledValue = isControlledComponent
-    ? { value: selfValue }
+    ? { value: value as string }
     : { defaultValue: initialValue }
   const inputProps = {
     ...props,
@@ -253,7 +245,7 @@ const InputComponent = React.forwardRef<
               className={styles.floating}
               style={
                 {
-                  left: icon ? '2.5em' : '0.75em',
+                  insetInlineStart: icon ? '2.5em' : '0.75em',
                   '--input-floating-bg':
                     colors.bgColor === 'transparent'
                       ? theme.palette.background

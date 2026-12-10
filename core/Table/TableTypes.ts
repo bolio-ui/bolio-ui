@@ -19,6 +19,7 @@ export type TableAbstractColumn<TableDataItem extends TableDataItemBase> = {
   className: string
   width?: number
   sortable?: boolean
+  hidden?: boolean
   sorter?: (a: TableDataItem, b: TableDataItem) => number
   renderHandler: TableColumnRender<TableDataItem>
 }

@@ -1,0 +1,37 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+
+.chip {
+  padding: 0.5em 0.875em;
+  margin: 0;
+  font: inherit;
+  line-height: 1.4;
+  color: var(--suggestion-muted);
+  text-align: start;
+  cursor: pointer;
+  background-color: var(--suggestion-bg);
+  border: 1px solid var(--suggestion-border);
+  border-radius: var(--suggestion-radius);
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.chip:hover {
+  color: var(--suggestion-color);
+  background-color: var(--suggestion-hover);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--suggestion-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    transition: none;
+  }
+}

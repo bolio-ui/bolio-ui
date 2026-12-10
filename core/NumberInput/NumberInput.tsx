@@ -252,7 +252,7 @@ const NumberInputComponent = React.forwardRef<
             aria-describedby={describedBy}
             className={styles.input}
             style={{
-              textAlign: hideControls ? 'left' : 'center',
+              textAlign: hideControls ? 'start' : 'center',
               ...(props as { style?: React.CSSProperties }).style
             }}
           />

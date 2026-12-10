@@ -1,0 +1,81 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { Navbar, Button, Avatar } from 'core'
+
+export const meta = {
+  title: 'Navbar',
+  description: 'The bar at the top of an app or a site, with the brand, the links and the actions.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 171
+}
+
+## Navbar
+
+The bar at the top of an app or a site: the brand at the start, the links and the actions at the end. On small screens the links fold into a menu button. Put it in `AppShell.Header`, or at the top of a page with `sticky`.
+
+<Playground
+  desc="Pass the links as `Navbar.Link`, and mark the current page with `active`."
+  scope={{ Navbar, Button, Avatar }}
+  code={`
+<Navbar
+  brand="Acme"
+  actions={
+    <>
+      <Button auto scale={0.6}>Sign in</Button>
+      <Avatar text="JD" scale={0.8} />
+    </>
+  }
+>
+  <Navbar.Link href="#" active>Dashboard</Navbar.Link>
+  <Navbar.Link href="#">Customers</Navbar.Link>
+  <Navbar.Link href="#">Invoices</Navbar.Link>
+</Navbar>
+`}
+/>
+
+<Playground
+  title="Menu on small screens"
+  desc="Up to `breakpoint` the links fold into a menu. Here it is `lg`, so it folds on most screens: open the menu to see the links."
+  scope={{ Navbar }}
+  code={`
+<Navbar brand="Acme" breakpoint="lg">
+  <Navbar.Link href="#" active>Dashboard</Navbar.Link>
+  <Navbar.Link href="#">Customers</Navbar.Link>
+  <Navbar.Link href="#">Invoices</Navbar.Link>
+</Navbar>
+`}
+/>
+
+<Attributes edit="/content/docs/components/navbar.mdx">
+<Attributes.Title>Navbar.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **brand** | the logo or the name, at the start | `ReactNode` | - | - |
+| **actions** | buttons at the end | `ReactNode` | - | - |
+| **breakpoint** | up to this screen size the links fold into a menu | `string` | `'xs', 'sm', 'md', 'lg', 'xl'` | `'xs'` |
+| **sticky** | stays at the top while the page scrolls | `boolean` | - | `false` |
+| **label** | the name of the links, for screen readers | `string` | - | `'Main'` |
+| **menuLabel** | the name of the menu button | `string` | - | `'Menu'` |
+| ... | native props of `header` | `HTMLAttributes` | - | - |
+
+<Attributes.Title>Navbar.Link.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **active** | the page the user is on | `boolean` | - | `false` |
+| ... | native props of `a` | `AnchorHTMLAttributes` | - | - |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` of `Navbar` points at the `header`, and the one of `Navbar.Link` at the `a`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The links sit in a `nav` named by `label`, and the current one has `aria-current="page"`.
+- • The menu button has `aria-expanded` and `aria-controls`. Escape and a followed link close the menu.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

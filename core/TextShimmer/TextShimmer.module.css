@@ -1,0 +1,33 @@
+/* a light sweeps over the text, for work in progress */
+.shimmer {
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(
+      90deg,
+      var(--shimmer-muted) 35%,
+      var(--shimmer-color) 50%,
+      var(--shimmer-muted) 65%
+    )
+    0 0 / 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shimmer var(--shimmer-duration) linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer {
+    color: var(--shimmer-muted);
+    background: none;
+    animation: none;
+  }
+}

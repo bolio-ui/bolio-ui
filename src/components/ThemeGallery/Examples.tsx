@@ -79,7 +79,7 @@ import {
   useTheme
 } from 'core'
 import { AreaChart, BarChart, LineChart } from 'core/Charts'
-import ThemeGallery, { Muted, Tile } from './index'
+import ThemeGallery, { Muted, PageLink, Tile } from './index'
 import { IconButton, NavItem, Shell } from './Shell'
 import styles from './ThemeGallery.module.css'
 
@@ -100,7 +100,8 @@ const MONTHS = [
 
 const frameStyle = (theme: ReturnType<typeof useTheme>) => ({
   borderColor: theme.palette.border,
-  borderRadius: `calc(${theme.layout.radius} + 8px)`
+  borderRadius: `calc(${theme.layout.radius} + 8px)`,
+  boxShadow: theme.expressiveness.shadowMedium
 })
 
 const Head: React.FC<
@@ -1029,7 +1030,10 @@ export const Pricing: React.FC = () => {
         <Text b my={0} style={{ fontSize: 22 }}>
           Pick the plan that fits your team
         </Text>
-        <Muted>No credit card required. Cancel anytime.</Muted>
+        <Muted>
+          No credit card required. Cancel anytime.{' '}
+          <PageLink>Talk to sales</PageLink>
+        </Muted>
         <SegmentedControl initialValue="monthly" aria-label="Billing">
           <SegmentedControl.Item value="monthly">Monthly</SegmentedControl.Item>
           <SegmentedControl.Item value="yearly">
@@ -1101,8 +1105,8 @@ export const Login: React.FC = () => {
         </Input.Password>
         <div className={styles.between}>
           <Checkbox checked>Remember me</Checkbox>
-          <Text small my={0} style={{ color: theme.palette.primary }}>
-            Forgot password?
+          <Text small my={0}>
+            <PageLink>Forgot password?</PageLink>
           </Text>
         </div>
         <Button type="primary" width="100%">
@@ -1112,7 +1116,9 @@ export const Login: React.FC = () => {
         <Button width="100%" icon={icon(Github)}>
           Continue with GitHub
         </Button>
-        <Muted>New here? Create an account, it takes 2 minutes.</Muted>
+        <Muted>
+          New here? <PageLink>Create an account</PageLink>, it takes 2 minutes.
+        </Muted>
       </div>
       <div
         className={styles.loginSide}

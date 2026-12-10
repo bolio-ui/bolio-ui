@@ -1,0 +1,43 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { DownloadTrigger, Button } from 'core'
+
+export const meta = {
+  title: 'DownloadTrigger',
+  description: 'Turns the click of any element into the download of a file you build in the browser.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 135
+}
+
+## DownloadTrigger
+
+Turns the click of its child into the download of a file you build in the browser, such as a CSV export. It adds no element, so the child keeps its own look and its own `onClick`.
+
+<Playground
+  desc="Pass the text, the file name and the type of the file."
+  scope={{ DownloadTrigger, Button }}
+  code={`
+<DownloadTrigger
+  data={['id,name', '1,Ana', '2,Bruno'].join(String.fromCharCode(10))}
+  fileName="people.csv"
+  mimeType="text/csv"
+>
+  <Button>Download CSV</Button>
+</DownloadTrigger>
+`}
+/>
+
+<Attributes edit="/content/docs/components/download-trigger.mdx">
+<Attributes.Title>DownloadTrigger.Props</Attributes.Title>
+
+| Attribute    | Description                                           | Type                | Accepted values                       | Default        |
+| ------------ | ----------------------------------------------------- | ------------------- | ------------------------------------- | -------------- |
+| **data**     | content of the file, as text or as a Blob             | `string \| Blob`    | -                                     | -              |
+| **fileName** | name the browser gives the file                       | `string`            | `'report.csv'`, ...                   | -              |
+| **mimeType** | type of the file when `data` is text                  | `string`            | `'text/csv'`, `'application/json'`, ... | `'text/plain'` |
+| **children** | the element that starts the download, a single one    | `ReactElement`      | `Button`, `a`, ...                    | -              |
+
+</Attributes>
+
+export default Docs.withMeta(meta)

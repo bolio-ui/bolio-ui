@@ -1,0 +1,57 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { PromptSuggestion, Text, Spacer } from 'core'
+
+export const meta = {
+  title: 'PromptSuggestion',
+  description: 'Prompts the user can pick to start a conversation.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 161
+}
+
+## PromptSuggestion
+
+Ready prompts that start a conversation. Show them before the first message, when the user does not know what to ask.
+
+<Playground
+  desc="Pass the texts in `suggestions`. `onSelect` reports the one picked."
+  scope={{ PromptSuggestion, Text, Spacer }}
+  code={`
+() => {
+  const [picked, setPicked] = React.useState('Nothing picked yet')
+  return (
+    <>
+      <PromptSuggestion
+        suggestions={['Summarize this page', 'Write a reply to Acme', 'Find the late invoices']}
+        onSelect={setPicked}
+      />
+      <Spacer h={1} />
+      <Text p small my={0}>{picked}</Text>
+    </>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/prompt-suggestion.mdx">
+<Attributes.Title>PromptSuggestion.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **suggestions** | the texts to offer | `string[]` | - | - |
+| **onSelect** | called with the suggestion picked | `(suggestion: string) => void` | - | - |
+| **label** | the name of the group, for screen readers | `string` | - | `'Suggestions'` |
+| ... | native props of `div` | `HTMLAttributes` | - | - |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the root `div`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The suggestions are buttons in a `group` named by `label`.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

@@ -122,6 +122,17 @@ Show source code in a standardized way. Want to display shell code snippets? try
 `}
 />
 
+<Playground
+  title="Copy button"
+  desc="With `copyable`, the header gets a button that copies the text of the block."
+  scope={{ Code }}
+  code={`
+<Code block copyable name="install.sh" my={0}>
+  yarn add @bolio-ui/core
+</Code>
+`}
+/>
+
 <Attributes edit="/content/docs/components/code.mdx">
 <Attributes.Title>Code.Props</Attributes.Title>
 
@@ -133,6 +144,9 @@ Show source code in a standardized way. Want to display shell code snippets? try
 | **tabs**        | names of the tabs, in place of `name`       | `string[]`                | -                  | `[]`    |
 | **activeTab**   | index of the active tab                     | `number`                  | -                  | `0`     |
 | **onTabChange** | called with the index of the chosen tab     | `(index: number) => void` | -                  | -       |
+| **copyable**    | a button in the header that copies the text | `boolean`                 | -                  | `false` |
+| **copyLabel**   | text of the copy button                     | `string`                  | -                  | `'Copy'` |
+| **copiedLabel** | text after a copy                           | `string`                  | -                  | `'Copied'` |
 | ...             | native props                                | `HTMLAttributes`          | `'className', ...` | -       |
 
 </Attributes>

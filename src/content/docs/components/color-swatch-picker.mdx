@@ -1,0 +1,64 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ColorSwatchPicker, Text } from 'core'
+
+export const meta = {
+  title: 'ColorSwatchPicker',
+  description: 'A row of colors to choose one with a click, for labels, themes or tags.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 155
+}
+
+## ColorSwatchPicker
+
+A row of colors to choose one with a click. Use it when a short list of colors is enough, such as the color of a label or a tag. To only show a color, use <a href="/docs/components/color-swatch">ColorSwatch</a>.
+
+<Playground
+  desc="Name the group with `aria-label`, and name each color with `getLabel`."
+  scope={{ ColorSwatchPicker, Text }}
+  code={`
+() => {
+  const names = { '#0070f3': 'Blue', '#7928ca': 'Purple', '#ff0080': 'Pink', '#f5a623': 'Orange', '#17c964': 'Green' }
+  const [color, setColor] = React.useState('#0070f3')
+  return (
+    <>
+      <ColorSwatchPicker
+        aria-label="Label color"
+        colors={Object.keys(names)}
+        getLabel={(value) => names[value]}
+        value={color}
+        onChange={setColor}
+      />
+      <Text p small>{names[color]}</Text>
+    </>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/color-swatch-picker.mdx">
+<Attributes.Title>ColorSwatchPicker.Props</Attributes.Title>
+
+| Attribute        | Description                                 | Type                        | Accepted values | Default        |
+| ---------------- | ------------------------------------------- | --------------------------- | --------------- | -------------- |
+| **colors**       | the colors to choose from, any CSS color    | `string[]`                  | -               | -              |
+| **value**        | the chosen color, as written in `colors`    | `string`                    | -               | -              |
+| **initialValue** | the color of an uncontrolled picker         | `string`                    | -               | -              |
+| **onChange**     | called with the chosen color                | `(color: string) => void`   | -               | -              |
+| **getLabel**     | the name read for each color                | `(color: string) => string` | -               | the color      |
+| **disabled**     | blocks every color                          | `boolean`                   | -               | `false`        |
+| ...              | native props of `div`                       | `HTMLAttributes`            | -               | -              |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `div` of the group.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The group has `role="group"`, name it with `aria-label`.
+- • Each color is a `button` with `aria-pressed`. A hex code is hard to understand when heard, so give names with `getLabel`.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

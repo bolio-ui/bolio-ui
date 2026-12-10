@@ -70,6 +70,18 @@ const Autocomplete: React.FC<Props> = ({ offsetTop = 0 }) => {
 
   const isOpen = isFocused && hits.length > 0
 
+  // Waits for the visitor to stop typing, so "butt" on the way to "button"
+  // does not count as a search with no answer
+  React.useEffect(() => {
+    const term = value.trim()
+    if (!term || hits.length > 0) return
+    const timer = setTimeout(
+      () => track('search_no_results', { search_term: term }),
+      800
+    )
+    return () => clearTimeout(timer)
+  }, [value, hits.length])
+
   // the first suggestion is highlighted again for every new search
   React.useEffect(() => setHighlighted(0), [value])
 
@@ -91,7 +103,7 @@ const Autocomplete: React.FC<Props> = ({ offsetTop = 0 }) => {
       event.preventDefault()
       const { path } = hits[highlighted]
       onClear()
-      track('search_select', { page_path: path })
+      track('search_select', { page_path: path, search_term: value })
       router.push(path)
     }
   }

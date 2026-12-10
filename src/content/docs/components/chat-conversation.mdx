@@ -1,0 +1,70 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ChatConversation, ChatMessage, Button, Spacer } from 'core'
+
+export const meta = {
+  title: 'ChatConversation',
+  description: 'A scrolling list of messages that follows new ones while the reader is at the end.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 160
+}
+
+## ChatConversation
+
+The frame of a chat. It scrolls, follows each new message while the reader is at the end, and stops following when they scroll up to read. A button then brings them back to the last message. Set its height with `h`.
+
+<Playground
+  desc="Put the messages inside. A message that grows while it streams keeps the view at the end too."
+  scope={{ ChatConversation, ChatMessage, Button, Spacer }}
+  code={`
+() => {
+  const [messages, setMessages] = React.useState([
+    { role: 'user', text: 'Which plan fits a team of five?' },
+    { role: 'assistant', text: 'Team fits five people: it starts at two seats and grows with you.' },
+    { role: 'user', text: 'Can we pay once a year?' },
+    { role: 'assistant', text: 'Yes. A yearly plan costs two months less than paying each month.' }
+  ])
+  const add = () =>
+    setMessages([
+      ...messages,
+      { role: 'user', text: 'And the price?' },
+      { role: 'assistant', text: 'Team costs $12 per seat a month, so $60 for five.' }
+    ])
+  return (
+    <>
+      <ChatConversation h={12}>
+        {messages.map((message, index) => (
+          <ChatMessage key={index} role={message.role}>{message.text}</ChatMessage>
+        ))}
+      </ChatConversation>
+      <Spacer h={1} />
+      <Button auto scale={0.75} onClick={add}>Add messages</Button>
+    </>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/chat-conversation.mdx">
+<Attributes.Title>ChatConversation.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **label** | the name of the conversation, for screen readers | `string` | - | `'Conversation'` |
+| **scrollLabel** | the name of the button that goes to the last message | `string` | - | `'Go to the last message'` |
+| ... | native props of `div` | `HTMLAttributes` | - | - |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the root `div`. The list that scrolls is inside it.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The list has `role="log"`, so screen readers announce new messages.
+- • The list takes focus, so the keyboard can scroll it.
+- • The button back to the end has a name from `scrollLabel`.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

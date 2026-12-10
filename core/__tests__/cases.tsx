@@ -3,16 +3,57 @@ import React from 'react'
 import * as Bolio from '..'
 
 const {
+  ActionBar,
   Affix,
   Alert,
+  AlphaSlider,
   AngleSlider,
+  ApprovalCard,
+  AspectRatio,
   Autocomplete,
   Avatar,
   Badge,
   BarsList,
   BulletChart,
+  ChatAttachment,
+  ChatConversation,
+  ChatListView,
+  ChatMessage,
+  ChatSource,
+  ChatTool,
+  ColorArea,
+  ColorSwatchPicker,
+  CompareSlider,
+  DataGrid,
+  DownloadTrigger,
+  EmojiReactionButton,
+  Field,
+  FileButton,
+  HueSlider,
+  JsonInput,
+  Kanban,
+  MaskInput,
   MatrixChart,
+  Menubar,
+  ModelSelector,
+  NativeSelect,
+  Navbar,
+  NavigationMenu,
+  PromptInput,
+  PromptSuggestion,
+  QRCode,
+  RangeSlider,
+  Reasoning,
+  RichTextEditor,
+  ScrollShadow,
+  Sidebar,
   SunburstChart,
+  TableOfContents,
+  Terminal,
+  TextShimmer,
+  ThemeIcon,
+  ToggleGroup,
+  TrendChip,
   WaffleChart,
   GaugeChart,
   Heatmap,
@@ -564,6 +605,209 @@ export const cases: Array<[string, () => React.ReactElement]> = [
     )
   ],
   ['Burger', () => <Burger label="Open menu" />],
+  [
+    'AspectRatio',
+    () => (
+      <AspectRatio ratio={2}>
+        <div>Frame</div>
+      </AspectRatio>
+    )
+  ],
+  [
+    'DownloadTrigger',
+    () => (
+      <DownloadTrigger data="a" fileName="a.txt">
+        <button type="button">Download</button>
+      </DownloadTrigger>
+    )
+  ],
+  [
+    'Field',
+    () => (
+      <Field
+        label="Email"
+        description="We send the receipt here."
+        error="Enter a valid email"
+      >
+        <Input />
+      </Field>
+    )
+  ],
+  ['FileButton', () => <FileButton>Upload</FileButton>],
+  [
+    'NativeSelect',
+    () => (
+      <NativeSelect aria-label="Country">
+        <option value="br">Brazil</option>
+      </NativeSelect>
+    )
+  ],
+  ['RangeSlider', () => <RangeSlider initialValue={[20, 80]} />],
+  ['ScrollShadow', () => <ScrollShadow h="5em">Content</ScrollShadow>],
+  [
+    'ThemeIcon',
+    () => (
+      <ThemeIcon type="success" light>
+        A
+      </ThemeIcon>
+    )
+  ],
+  [
+    'CompareSlider',
+    () => <CompareSlider before={<div>Before</div>} after={<div>After</div>} />
+  ],
+  [
+    'Menubar',
+    () => (
+      <Menubar>
+        <Menubar.Menu label="File">
+          <Menu.Item>New</Menu.Item>
+        </Menubar.Menu>
+      </Menubar>
+    )
+  ],
+  [
+    'NavigationMenu',
+    () => (
+      <NavigationMenu aria-label="Main">
+        <NavigationMenu.Item label="Docs" href="#" />
+      </NavigationMenu>
+    )
+  ],
+  ['ChatMessage', () => <ChatMessage copyValue="Hi">Hello</ChatMessage>],
+  ['PromptInput', () => <PromptInput onSubmit={() => {}} />],
+  [
+    'DataGrid',
+    () => (
+      <DataGrid
+        data={[{ name: 'Ada' }]}
+        columns={[{ prop: 'name', label: 'Name' }]}
+      />
+    )
+  ],
+  [
+    'Kanban',
+    () => <Kanban initialValue={[{ id: 'a', title: 'To do', cards: [] }]} />
+  ],
+  ['RichTextEditor', () => <RichTextEditor initialValue="<p>Hello</p>" />],
+  [
+    'ToggleGroup',
+    () => (
+      <ToggleGroup aria-label="Style">
+        <ToggleGroup.Item value="bold">Bold</ToggleGroup.Item>
+      </ToggleGroup>
+    )
+  ],
+  ['MaskInput', () => <MaskInput aria-label="Phone" mask="(###) ###-####" />],
+  ['JsonInput', () => <JsonInput aria-label="Data" initialValue='{"a":1}' />],
+  ['QRCode', () => <QRCode value="https://bolio-ui.com" />],
+  [
+    'TableOfContents',
+    () => (
+      <TableOfContents headings={[{ id: 'a', label: 'Install', level: 2 }]} />
+    )
+  ],
+  ['ColorArea', () => <ColorArea initialValue="#0070f3" />],
+  ['HueSlider', () => <HueSlider initialValue={210} />],
+  ['AlphaSlider', () => <AlphaSlider color="#0070f3" />],
+  [
+    'ColorSwatchPicker',
+    () => (
+      <ColorSwatchPicker aria-label="Color" colors={['#0070f3', '#ff0080']} />
+    )
+  ],
+  [
+    'Reasoning',
+    () => <Reasoning duration={3}>Two seats fit the Team plan.</Reasoning>
+  ],
+  [
+    'ModelSelector',
+    () => (
+      <ModelSelector
+        models={[{ value: 'fast', label: 'Fast', provider: 'Acme' }]}
+      />
+    )
+  ],
+  [
+    'Terminal',
+    () => (
+      <Terminal
+        title="~/app"
+        lines={[{ type: 'command', text: 'yarn' }, { text: 'Done' }]}
+      />
+    )
+  ],
+  [
+    'ApprovalCard',
+    () => <ApprovalCard title="Send the invoice" description="To Acme" />
+  ],
+  [
+    'ChatAttachment',
+    () => <ChatAttachment name="report.pdf" size={2048} onRemove={() => {}} />
+  ],
+  [
+    'ChatConversation',
+    () => (
+      <ChatConversation>
+        <p>Hello</p>
+      </ChatConversation>
+    )
+  ],
+  [
+    'ChatListView',
+    () => (
+      <ChatListView
+        items={[{ id: '1', title: 'Pricing', group: 'Today' }]}
+        onDelete={() => {}}
+      />
+    )
+  ],
+  ['ChatSource', () => <ChatSource index={1} href="https://example.com" />],
+  [
+    'ChatTool',
+    () => <ChatTool name="search" input={{ q: 'a' }} output="ok" initialOpen />
+  ],
+  [
+    'PromptSuggestion',
+    () => <PromptSuggestion suggestions={['Summarize', 'Translate']} />
+  ],
+  ['TextShimmer', () => <TextShimmer>Thinking</TextShimmer>],
+  [
+    'ActionBar',
+    () => (
+      <ActionBar count={2} fixed={false} onClear={() => {}}>
+        <button type="button">Archive</button>
+      </ActionBar>
+    )
+  ],
+  [
+    'EmojiReactionButton',
+    () => <EmojiReactionButton emoji="👍" count={3} label="Thumbs up" />
+  ],
+  ['TrendChip', () => <TrendChip value={-4.2} />],
+  [
+    'Navbar',
+    () => (
+      <Navbar brand="Acme">
+        <Navbar.Link href="#" active>
+          Home
+        </Navbar.Link>
+      </Navbar>
+    )
+  ],
+  [
+    'Sidebar',
+    () => (
+      <Sidebar header="Acme" collapsible>
+        <Sidebar.Section title="Main">
+          <Sidebar.Item href="#" active badge={2}>
+            Inbox
+          </Sidebar.Item>
+          <Sidebar.Item>Settings</Sidebar.Item>
+        </Sidebar.Section>
+      </Sidebar>
+    )
+  ],
   ['Alert', () => <Alert title="Heads up">Your trial ends soon.</Alert>],
   [
     'Chip',

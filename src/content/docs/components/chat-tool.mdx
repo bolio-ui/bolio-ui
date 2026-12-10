@@ -1,0 +1,61 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ChatTool, Spacer } from 'core'
+
+export const meta = {
+  title: 'ChatTool',
+  description: 'Shows a tool the model called, its state, the input and the output.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 164
+}
+
+## ChatTool
+
+Shows a tool that the model called: its name, its state and, when opened, the input and the output. Use it in the answers of an agent, so the user sees what it did.
+
+<Playground
+  desc="The `state` is `pending`, `running`, `done` or `error`. Objects show as JSON, and text and elements as they are."
+  scope={{ ChatTool, Spacer }}
+  code={`
+<>
+  <ChatTool
+    name="search_invoices"
+    input={{ status: 'late', month: 'March' }}
+    output={[{ id: 1042, customer: 'Acme', total: 840 }, { id: 1043, customer: 'Acme', total: 400 }]}
+    initialOpen
+  />
+  <Spacer h={0.5} />
+  <ChatTool name="send_email" state="running" input={{ to: 'billing@acme.com' }} />
+  <Spacer h={0.5} />
+  <ChatTool name="charge_card" state="error" output="The card was declined." />
+</>
+`}
+/>
+
+<Attributes edit="/content/docs/components/chat-tool.mdx">
+<Attributes.Title>ChatTool.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **name** | the name of the tool | `string` | - | - |
+| **state** | where the call is | `ChatToolState` | `'pending', 'running', 'done', 'error'` | `'done'` |
+| **input** | the arguments of the call | `unknown` | - | - |
+| **output** | the result | `unknown` | - | - |
+| **initialOpen** | starts open | `boolean` | - | `false` |
+| **labels** | the texts of the states and the sections | `Partial<ChatToolLabels>` | - | English |
+| ... | native props of `div` | `HTMLAttributes` | - | - |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the root `div`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The header is a `button` with `aria-expanded` and `aria-controls`.
+- • The state is written as text, not shown by color alone.
+- • With reduced motion on, the dot of a running call does not pulse.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

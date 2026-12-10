@@ -3,6 +3,7 @@ import useScale, { withScale } from '../use-scale'
 import useTheme from '../use-theme'
 import { addColorAlpha } from '../utils/color'
 import { joinClasses } from '../use-classes'
+import useClipboard from '../use-clipboard'
 import type { AnyElement } from '../utils/types'
 import styles from './Code.module.css'
 
@@ -14,6 +15,10 @@ interface Props {
   tabs?: string[]
   activeTab?: number
   onTabChange?: (index: number) => void
+  // a button in the header that copies the text of the block
+  copyable?: boolean
+  copyLabel?: string
+  copiedLabel?: string
 }
 
 type NativeAttrs = Omit<React.HTMLAttributes<AnyElement>, keyof Props>
@@ -33,6 +38,9 @@ const CodeComponent = React.forwardRef<
       tabs = [],
       activeTab = 0,
       onTabChange,
+      copyable = false,
+      copyLabel = 'Copy',
+      copiedLabel = 'Copied',
       ...props
     },
     ref
@@ -41,6 +49,14 @@ const CodeComponent = React.forwardRef<
     const theme = useTheme()
     const id = React.useId()
     const tabRefs = React.useRef<Array<HTMLButtonElement | null>>([])
+    const preRef = React.useRef<HTMLPreElement | null>(null)
+    const { copy } = useClipboard()
+    const [copied, setCopied] = React.useState(false)
+    React.useEffect(() => {
+      if (!copied) return
+      const timer = setTimeout(() => setCopied(false), 1500)
+      return () => clearTimeout(timer)
+    }, [copied])
 
     const { background, border, tab } = useMemo(() => {
       if (!classic)
@@ -80,7 +96,7 @@ const CodeComponent = React.forwardRef<
       )
 
     const nameStyle: React.CSSProperties = {
-      borderRight: `1px solid ${theme.palette.accents_2}`,
+      borderInlineEnd: `1px solid ${theme.palette.accents_2}`,
       color: theme.palette.accents_5,
       fontSize: SCALES.font(0.8125),
       padding: `${SCALES.font(0.32)} ${SCALES.font(0.5)} ${SCALES.font(0.32)} ${SCALES.font(0.5)}`
@@ -100,7 +116,10 @@ const CodeComponent = React.forwardRef<
             borderRadius: theme.layout.radius,
             backgroundColor: background,
             '--code-tab-hover-color': theme.palette.foreground,
-            '--code-tab-focus-color': theme.palette.accents_5
+            '--code-tab-focus-color': theme.palette.accents_5,
+            '--code-copy-color': theme.palette.accents_5,
+            '--code-copy-hover': theme.palette.foreground,
+            '--code-copy-focus': theme.palette.primary
           } as React.CSSProperties
         }
       >
@@ -156,8 +175,21 @@ const CodeComponent = React.forwardRef<
               </div>
             )
           )}
+          {copyable && (
+            <button
+              type="button"
+              className={styles.copy}
+              onClick={() => {
+                copy(preRef.current?.textContent ?? '')
+                setCopied(true)
+              }}
+            >
+              {copied ? copiedLabel : copyLabel}
+            </button>
+          )}
         </header>
         <pre
+          ref={preRef}
           className={className}
           style={{
             padding: `${SCALES.pt(1.1)} ${SCALES.pr(1)} ${SCALES.pb(1.1)} ${SCALES.pl(1)}`

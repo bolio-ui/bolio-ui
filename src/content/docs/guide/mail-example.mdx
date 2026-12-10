@@ -1,0 +1,63 @@
+import Docs from 'src/templates/Docs'
+import { Spacer } from 'core'
+
+export const meta = {
+  title: 'Mail example',
+  description:
+    'A Vite inbox with a navbar, a folder sidebar, a reading pane and bulk actions, built with Bolio UI.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## Mail example
+
+<Spacer h={2} />
+
+### Get the example
+
+The [Vite mail example](https://github.com/bolio-ui/bolio-ui/tree/master/examples/create-vite-mail) is an inbox with a search field in the navbar, a sidebar of folders, a message list, a reading pane and an action bar for the selected messages. Copy the folder and run it:
+
+```bash
+yarn
+yarn dev
+```
+
+<Spacer h={2} />
+
+### Lay out the app shell
+
+`AppShell` places the header, the side navigation and the main area. Put a `Navbar` in the header and a `Sidebar` on the side. A `badge` on an item shows the unread count:
+
+```tsx
+<AppShell>
+  <AppShell.Header>
+    <Navbar brand="Mail" actions={<Avatar text="AS" />} />
+  </AppShell.Header>
+  <AppShell.Navbar>
+    <Sidebar collapsible>
+      <Sidebar.Section>
+        <Sidebar.Item icon={<Inbox />} badge={unread} active>
+          Inbox
+        </Sidebar.Item>
+      </Sidebar.Section>
+    </Sidebar>
+  </AppShell.Navbar>
+  <AppShell.Main>{/* list and reading pane */}</AppShell.Main>
+</AppShell>
+```
+
+<Spacer h={2} />
+
+### Act on the selected messages
+
+Keep the selected ids in state and give their count to `ActionBar`. The bar appears while something is selected and clears it with `onClear`:
+
+```tsx
+<ActionBar count={selected.length} onClear={() => setSelected([])}>
+  <Button auto scale={0.6} onClick={archive}>
+    Archive
+  </Button>
+</ActionBar>
+```
+
+export default Docs.withMeta(meta)

@@ -20,7 +20,16 @@ const setup = (labels?: { confirm?: string; cancel?: string }) =>
     </BolioUIProvider>
   )
 
+// a closed modal leaves after its fade out
+const settle = () =>
+  act(() => {
+    jest.advanceTimersByTime(1000)
+  })
+
 describe('<ModalsProvider />', () => {
+  beforeEach(() => jest.useFakeTimers())
+  afterEach(() => jest.useRealTimers())
+
   it('renders the app and no modal at the start', () => {
     setup()
     expect(screen.getByText('app')).toBeInTheDocument()
@@ -51,6 +60,7 @@ describe('<ModalsProvider />', () => {
       api.open({ title: 'Two', children: 'b' })
     })
     act(() => api.close(id))
+    settle()
     expect(screen.queryByText('One')).toBeNull()
     expect(screen.getByText('Two')).toBeInTheDocument()
   })
@@ -64,6 +74,7 @@ describe('<ModalsProvider />', () => {
     })
     expect(screen.getAllByRole('dialog')).toHaveLength(3)
     act(() => api.closeAll())
+    settle()
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
@@ -100,6 +111,7 @@ describe('<ModalsProvider />', () => {
       keyCode: 27
     })
     expect(onClose).toHaveBeenCalledTimes(1)
+    settle()
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
@@ -142,6 +154,7 @@ describe('<ModalsProvider />', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Confirm' }))
       expect(onConfirm).toHaveBeenCalledTimes(1)
       expect(onCancel).not.toHaveBeenCalled()
+      settle()
       expect(screen.queryByRole('alertdialog')).toBeNull()
     })
 
@@ -155,6 +168,7 @@ describe('<ModalsProvider />', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
       expect(onCancel).toHaveBeenCalledTimes(1)
       expect(onConfirm).not.toHaveBeenCalled()
+      settle()
       expect(screen.queryByRole('alertdialog')).toBeNull()
     })
 
@@ -181,6 +195,7 @@ describe('<ModalsProvider />', () => {
       expect(screen.getByRole('button', { name: 'Sim' })).toBeInTheDocument()
       expect(screen.getByRole('button', { name: 'Não' })).toBeInTheDocument()
       act(() => api.closeAll())
+      settle()
       act(() => {
         api.openConfirm({ title: 'Apagar?', labels: { confirm: 'Apagar' } })
       })
@@ -221,5 +236,56 @@ describe('<ModalsProvider />', () => {
       'useModals must be used inside <ModalsProvider>'
     )
     spy.mockRestore()
+  })
+
+  it('puts the confirm buttons in the actions row and frees the page scroll', () => {
+    setup()
+    act(() => {
+      api.openConfirm({ title: 'Step 1', labels: { confirm: 'Next' } })
+    })
+    const next = screen.getByRole('button', { name: 'Next' })
+    const cancel = screen.getByRole('button', { name: 'Cancel' })
+    expect(next.parentElement).toBe(cancel.parentElement)
+    expect(next.parentElement).not.toBe(screen.getByRole('alertdialog'))
+    expect(document.body.style.overflow).toBe('hidden')
+
+    act(() => {
+      api.open({ title: 'Step 2' })
+    })
+    act(() => {
+      api.closeAll()
+    })
+    settle()
+    expect(document.body.style.overflow).not.toBe('hidden')
+  })
+
+  it('shows only the last modal of the stack and brings back the one below', () => {
+    setup()
+    let second = ''
+    act(() => {
+      api.open({ title: 'Step 1' })
+      second = api.open({ title: 'Step 2' })
+    })
+    const backdropOf = (text: string) =>
+      screen.getByText(text).closest('[role=dialog]')!.parentElement!
+        .parentElement!
+    expect(backdropOf('Step 1').className).toMatch(/waiting/)
+    expect(backdropOf('Step 2').className).not.toMatch(/waiting/)
+    act(() => {
+      api.close(second)
+    })
+    expect(backdropOf('Step 1').className).not.toMatch(/waiting/)
+  })
+
+  it('keeps the last modal while its backdrop fades out', () => {
+    setup()
+    let id = ''
+    act(() => {
+      id = api.open({ title: 'Bye' })
+    })
+    act(() => api.close(id))
+    expect(screen.getByText('Bye')).toBeInTheDocument()
+    settle()
+    expect(screen.queryByText('Bye')).toBeNull()
   })
 })

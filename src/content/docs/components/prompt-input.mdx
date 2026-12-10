@@ -1,0 +1,113 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { PromptInput, ChatMessage, Button, Group, Stack } from 'core'
+
+export const meta = {
+  title: 'PromptInput',
+  description: 'The field to write to an assistant, with a send button that becomes a stop button while the answer is coming.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 143
+}
+
+## PromptInput
+
+The field to write to an assistant. Enter sends, Shift and Enter break the line, and an empty message is not sent. While an answer is coming, `streaming` turns the send button into a stop button.
+
+<Playground
+  desc="`onSubmit` gets the text, and the field is cleared after."
+  scope={{ PromptInput, ChatMessage, Stack }}
+  code={`
+() => {
+  const [sent, setSent] = React.useState([])
+  return (
+    <Stack gap={1}>
+      {sent.map((text, index) => (
+        <ChatMessage key={index} role="user">{text}</ChatMessage>
+      ))}
+      <PromptInput onSubmit={(text) => setSent([...sent, text])} />
+    </Stack>
+  )
+}
+`}
+/>
+
+<Playground
+  title="Streaming"
+  desc="Set `streaming` while the answer is coming, and stop it in `onStop`."
+  scope={{ PromptInput, ChatMessage, Stack }}
+  code={`
+() => {
+  const [streaming, setStreaming] = React.useState(false)
+  const timer = React.useRef()
+  const send = () => {
+    setStreaming(true)
+    timer.current = setTimeout(() => setStreaming(false), 2500)
+  }
+  const stop = () => {
+    clearTimeout(timer.current)
+    setStreaming(false)
+  }
+  return (
+    <Stack gap={1}>
+      {streaming && <ChatMessage loading />}
+      <PromptInput streaming={streaming} onSubmit={send} onStop={stop} />
+    </Stack>
+  )
+}
+`}
+/>
+
+<Playground
+  title="Suggestions"
+  desc="Suggestions are buttons that fill the field, with `value` and `onChange`."
+  scope={{ PromptInput, Button, Group, Stack }}
+  code={`
+() => {
+  const [text, setText] = React.useState('')
+  return (
+    <Stack gap={1}>
+      <Group gap={0.5}>
+        {['Summarize this page', 'Explain the error', 'Write a test'].map((suggestion) => (
+          <Button key={suggestion} auto scale={0.7} onClick={() => setText(suggestion)}>
+            {suggestion}
+          </Button>
+        ))}
+      </Group>
+      <PromptInput value={text} onChange={setText} onSubmit={() => {}} />
+    </Stack>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/prompt-input.mdx">
+<Attributes.Title>PromptInput.Props</Attributes.Title>
+
+| Attribute        | Description                                          | Type                      | Accepted values          | Default          |
+| ---------------- | ---------------------------------------------------- | ------------------------- | ------------------------ | ---------------- |
+| **value**        | the text, to control it                              | `string`                  | -                        | -                |
+| **initialValue** | the text to start with                               | `string`                  | -                        | `''`             |
+| **onChange**     | called with the text when it changes                 | `(value: string) => void` | -                        | -                |
+| **onSubmit**     | called with the text when the user sends it          | `(value: string) => void` | -                        | -                |
+| **streaming**    | an answer is coming: shows the stop button           | `boolean`                 | -                        | `false`          |
+| **onStop**       | called when the user presses the stop button         | `() => void`              | -                        | -                |
+| **placeholder**  | hint in the empty field                              | `string`                  | -                        | `'Ask something'` |
+| **disabled**     | block the field and the send button                  | `boolean`                 | -                        | `false`          |
+| **label**        | accessible name of the field                         | `string`                  | -                        | `'Message'`      |
+| **submitLabel**  | text of the send button                              | `string`                  | -                        | `'Send'`         |
+| **stopLabel**    | text of the stop button                              | `string`                  | -                        | `'Stop'`         |
+| ...              | native props of `form`                               | `FormHTMLAttributes`      | `'id', 'className', ...` | -                |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `form`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The field is named by `label`, and the send button is disabled while the field is empty.
+- • Enter from an input method that is composing a word is not a send.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

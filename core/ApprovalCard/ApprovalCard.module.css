@@ -1,0 +1,45 @@
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375em;
+  padding: 0.875em 1em;
+  color: var(--approval-color);
+  background-color: var(--approval-bg);
+  border: 1px solid var(--approval-border);
+  border-inline-start: 3px solid var(--approval-accent);
+  border-radius: var(--approval-radius);
+}
+
+.title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.description {
+  line-height: 1.5;
+  color: var(--approval-muted);
+}
+
+.details {
+  margin-top: 0.25em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  justify-content: flex-end;
+  margin-top: 0.5em;
+}
+
+.result {
+  align-self: flex-start;
+  padding: 0.125em 0.625em;
+  margin-top: 0.5em;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--approval-done);
+  background-color: var(--approval-done-bg);
+  border-radius: 999px;
+}

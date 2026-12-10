@@ -41,7 +41,7 @@
   max-width: 12px;
   max-height: 12px;
   display: inline-block;
-  margin-right: 0.5em;
+  margin-inline-end: 0.5em;
 }
 
 .pre .traffic .close {
@@ -92,4 +92,24 @@
 .pre .tab:focus-visible {
   outline: 2px solid var(--code-tab-focus-color);
   outline-offset: -2px;
+}
+
+.pre .copy {
+  margin-inline: auto 0.5em;
+  padding: 0.25em 0.5em;
+  font: inherit;
+  font-size: 0.8125em;
+  color: var(--code-copy-color);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+}
+
+.pre .copy:hover {
+  color: var(--code-copy-hover);
+}
+
+.pre .copy:focus-visible {
+  outline: 2px solid var(--code-copy-focus);
 }

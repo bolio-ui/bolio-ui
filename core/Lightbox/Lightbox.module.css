@@ -82,7 +82,7 @@
 
 .close {
   top: 1rem;
-  right: 1rem;
+  inset-inline-end: 1rem;
 }
 
 .previous,
@@ -92,9 +92,9 @@
 }
 
 .previous {
-  left: 1rem;
+  inset-inline-start: 1rem;
 }
 
 .next {
-  right: 1rem;
+  inset-inline-end: 1rem;
 }

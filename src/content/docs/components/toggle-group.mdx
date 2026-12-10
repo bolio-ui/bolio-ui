@@ -1,0 +1,82 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ToggleGroup, Text } from 'core'
+
+export const meta = {
+  title: 'ToggleGroup',
+  description: 'A row of buttons that turn on and off, with one choice or several at the same time.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 147
+}
+
+## ToggleGroup
+
+A row of buttons that turn on and off. With one choice, pressing the item that is on turns it off. With `multiple`, each item turns on and off by itself, like the bold and italic buttons of an editor. For one required choice among a few, use <a href="/docs/components/segmented-control">SegmentedControl</a>.
+
+<Playground
+  desc="Give the group an `aria-label`. Press an item to turn it on, and press it again to turn it off."
+  scope={{ ToggleGroup }}
+  code={`
+<ToggleGroup aria-label="Alignment" initialValue="left">
+  <ToggleGroup.Item value="left">Left</ToggleGroup.Item>
+  <ToggleGroup.Item value="center">Center</ToggleGroup.Item>
+  <ToggleGroup.Item value="right">Right</ToggleGroup.Item>
+</ToggleGroup>
+`}
+/>
+
+<Playground
+  title="Multiple"
+  desc="With `multiple`, the value is a list of the items that are on."
+  scope={{ ToggleGroup, Text }}
+  code={`
+() => {
+  const [styles, setStyles] = React.useState(['bold'])
+  return (
+    <>
+      <ToggleGroup multiple aria-label="Text style" value={styles} onChange={setStyles}>
+        <ToggleGroup.Item value="bold">Bold</ToggleGroup.Item>
+        <ToggleGroup.Item value="italic">Italic</ToggleGroup.Item>
+        <ToggleGroup.Item value="underline">Underline</ToggleGroup.Item>
+      </ToggleGroup>
+      <Text p small>On: {styles.join(', ') || 'none'}</Text>
+    </>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/toggle-group.mdx">
+<Attributes.Title>ToggleGroup.Props</Attributes.Title>
+
+| Attribute        | Description                                      | Type                                  | Accepted values | Default |
+| ---------------- | ------------------------------------------------ | ------------------------------------- | --------------- | ------- |
+| **multiple**     | more than one item can be on                     | `boolean`                             | -               | `false` |
+| **value**        | the item that is on, or the list with `multiple` | `string \| string[]`                  | -               | -       |
+| **initialValue** | the value of an uncontrolled group               | `string \| string[]`                  | -               | -       |
+| **onChange**     | called with the new value                        | `(value: string \| string[]) => void` | -               | -       |
+| **disabled**     | turns off every item                             | `boolean`                             | -               | `false` |
+| ...              | native props of `div`                            | `HTMLAttributes`                      | -               | -       |
+
+<Attributes.Title>ToggleGroup.Item.Props</Attributes.Title>
+
+| Attribute    | Description           | Type                   | Accepted values | Default |
+| ------------ | --------------------- | ---------------------- | --------------- | ------- |
+| **value**    | unique in the group   | `string`               | -               | -       |
+| **disabled** | turns off the item    | `boolean`              | -               | `false` |
+| ...          | native props of `button` | `ButtonHTMLAttributes` | -            | -       |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` of ToggleGroup points at the `div` of the group, and the one of ToggleGroup.Item at its `button`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The group has `role="group"`, so give it an `aria-label`.
+- • Each item is a `button` with `aria-pressed`, so screen readers say if it is on.
+- • An item with only an icon needs an `aria-label`.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

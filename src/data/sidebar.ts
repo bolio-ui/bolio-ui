@@ -42,6 +42,36 @@ export const guide = [
     tag: 'New'
   },
   {
+    name: 'Pricing page example',
+    url: '/docs/guide/pricing-page-example',
+    tag: 'New'
+  },
+  {
+    name: 'Mail example',
+    url: '/docs/guide/mail-example',
+    tag: 'New'
+  },
+  {
+    name: 'Chat example',
+    url: '/docs/guide/chat-example',
+    tag: 'New'
+  },
+  {
+    name: 'CRM example',
+    url: '/docs/guide/crm-example',
+    tag: 'New'
+  },
+  {
+    name: 'Finances example',
+    url: '/docs/guide/finances-example',
+    tag: 'New'
+  },
+  {
+    name: 'Blocks',
+    url: '/docs/guide/blocks',
+    tag: 'New'
+  },
+  {
     name: 'Controlled and uncontrolled',
     url: '/docs/guide/controlled-and-uncontrolled',
     tag: 'New'
@@ -52,12 +82,37 @@ export const guide = [
     tag: 'New'
   },
   {
+    name: 'Form libraries',
+    url: '/docs/guide/form-libraries',
+    tag: 'New'
+  },
+  {
+    name: 'Animation',
+    url: '/docs/guide/animation',
+    tag: 'New'
+  },
+  {
+    name: 'Composition',
+    url: '/docs/guide/composition',
+    tag: 'New'
+  },
+  {
     name: 'Page structure',
     url: '/docs/guide/page-structure'
   },
   {
     name: 'Scale and spacing',
     url: '/docs/guide/scale-and-spacing',
+    tag: 'New'
+  },
+  {
+    name: 'Right to left',
+    url: '/docs/guide/right-to-left',
+    tag: 'New'
+  },
+  {
+    name: 'Design principles',
+    url: '/docs/guide/design-principles',
     tag: 'New'
   },
   {
@@ -96,6 +151,16 @@ export const guide = [
   {
     name: 'AGENTS.md',
     url: '/docs/guide/agents-md',
+    tag: 'New'
+  },
+  {
+    name: 'DESIGN.md',
+    url: '/docs/guide/design-md',
+    tag: 'New'
+  },
+  {
+    name: 'Theming for agents',
+    url: '/docs/guide/theming-for-agents',
     tag: 'New'
   },
   {
@@ -155,6 +220,11 @@ export const guide = [
   {
     name: 'Customize Themes',
     url: '/docs/guide/customize-themes'
+  },
+  {
+    name: 'Dark mode',
+    url: '/docs/guide/dark-mode',
+    tag: 'New'
   }
 ]
 
@@ -186,6 +256,11 @@ export const components = [
   {
     name: 'Alert',
     url: '/docs/components/alert',
+    tag: 'New'
+  },
+  {
+    name: 'AspectRatio',
+    url: '/docs/components/aspect-ratio',
     tag: 'New'
   },
   {
@@ -248,6 +323,11 @@ export const components = [
     url: '/docs/components/row'
   },
   {
+    name: 'ScrollShadow',
+    url: '/docs/components/scroll-shadow',
+    tag: 'New'
+  },
+  {
     name: 'Splitter',
     url: '/docs/components/splitter',
     tag: 'New'
@@ -277,7 +357,8 @@ export const components = [
   },
   {
     name: 'Code',
-    url: '/docs/components/code'
+    url: '/docs/components/code',
+    tag: 'Updated'
   },
   {
     name: 'DateTimePicker',
@@ -335,6 +416,21 @@ export const components = [
     url: '/docs/components/button-group'
   },
   {
+    name: 'DownloadTrigger',
+    url: '/docs/components/download-trigger',
+    tag: 'New'
+  },
+  {
+    name: 'EmojiReactionButton',
+    url: '/docs/components/emoji-reaction-button',
+    tag: 'New'
+  },
+  {
+    name: 'FileButton',
+    url: '/docs/components/file-button',
+    tag: 'New'
+  },
+  {
     name: 'Menu',
     url: '/docs/components/menu',
     tag: 'Updated'
@@ -343,6 +439,11 @@ export const components = [
     name: 'Forms',
     url: '',
     icon: 'Edit3'
+  },
+  {
+    name: 'AlphaSlider',
+    url: '/docs/components/alpha-slider',
+    tag: 'New'
   },
   {
     name: 'AngleSlider',
@@ -365,6 +466,11 @@ export const components = [
     tag: 'Updated'
   },
   {
+    name: 'ColorArea',
+    url: '/docs/components/color-area',
+    tag: 'New'
+  },
+  {
     name: 'Color Input',
     url: '/docs/components/color-input',
     tag: 'New'
@@ -375,13 +481,43 @@ export const components = [
     tag: 'New'
   },
   {
+    name: 'ColorSwatchPicker',
+    url: '/docs/components/color-swatch-picker',
+    tag: 'New'
+  },
+  {
     name: 'Combobox',
     url: '/docs/components/combobox',
     tag: 'Updated'
   },
   {
+    name: 'Field',
+    url: '/docs/components/field',
+    tag: 'New'
+  },
+  {
+    name: 'HueSlider',
+    url: '/docs/components/hue-slider',
+    tag: 'New'
+  },
+  {
+    name: 'JsonInput',
+    url: '/docs/components/json-input',
+    tag: 'New'
+  },
+  {
+    name: 'MaskInput',
+    url: '/docs/components/mask-input',
+    tag: 'New'
+  },
+  {
     name: 'MiniCalendar',
     url: '/docs/components/mini-calendar',
+    tag: 'New'
+  },
+  {
+    name: 'ModelSelector',
+    url: '/docs/components/model-selector',
     tag: 'New'
   },
   {
@@ -413,8 +549,28 @@ export const components = [
     url: '/docs/components/input'
   },
   {
+    name: 'NativeSelect',
+    url: '/docs/components/native-select',
+    tag: 'New'
+  },
+  {
     name: 'Number Input',
     url: '/docs/components/number-input'
+  },
+  {
+    name: 'PromptInput',
+    url: '/docs/components/prompt-input',
+    tag: 'New'
+  },
+  {
+    name: 'RangeSlider',
+    url: '/docs/components/range-slider',
+    tag: 'New'
+  },
+  {
+    name: 'RichTextEditor',
+    url: '/docs/components/rich-text-editor',
+    tag: 'New'
   },
   {
     name: 'Tags Input',
@@ -477,6 +633,11 @@ export const components = [
     url: '/docs/components/toggle'
   },
   {
+    name: 'ToggleGroup',
+    url: '/docs/components/toggle-group',
+    tag: 'New'
+  },
+  {
     name: 'Data Display',
     url: '',
     icon: 'Database'
@@ -529,6 +690,31 @@ export const components = [
     url: '/docs/components/card'
   },
   {
+    name: 'ChatAttachment',
+    url: '/docs/components/chat-attachment',
+    tag: 'New'
+  },
+  {
+    name: 'ChatConversation',
+    url: '/docs/components/chat-conversation',
+    tag: 'New'
+  },
+  {
+    name: 'ChatMessage',
+    url: '/docs/components/chat-message',
+    tag: 'New'
+  },
+  {
+    name: 'ChatSource',
+    url: '/docs/components/chat-source',
+    tag: 'New'
+  },
+  {
+    name: 'ChatTool',
+    url: '/docs/components/chat-tool',
+    tag: 'New'
+  },
+  {
     name: 'ColorSwatch',
     url: '/docs/components/color-swatch',
     tag: 'New'
@@ -544,8 +730,18 @@ export const components = [
     tag: 'Updated'
   },
   {
+    name: 'CompareSlider',
+    url: '/docs/components/compare-slider',
+    tag: 'New'
+  },
+  {
     name: 'CompositeChart',
     url: '/docs/components/composite-chart',
+    tag: 'New'
+  },
+  {
+    name: 'DataGrid',
+    url: '/docs/components/data-grid',
     tag: 'New'
   },
   {
@@ -595,6 +791,11 @@ export const components = [
     tag: 'New'
   },
   {
+    name: 'Kanban',
+    url: '/docs/components/kanban',
+    tag: 'New'
+  },
+  {
     name: 'LineChart',
     url: '/docs/components/line-chart',
     tag: 'New'
@@ -620,6 +821,16 @@ export const components = [
     tag: 'New'
   },
   {
+    name: 'PromptSuggestion',
+    url: '/docs/components/prompt-suggestion',
+    tag: 'New'
+  },
+  {
+    name: 'QRCode',
+    url: '/docs/components/qr-code',
+    tag: 'New'
+  },
+  {
     name: 'QuarterPicker',
     url: '/docs/components/quarter-picker',
     tag: 'New'
@@ -632,6 +843,11 @@ export const components = [
   {
     name: 'RadialBarChart',
     url: '/docs/components/radial-bar-chart',
+    tag: 'New'
+  },
+  {
+    name: 'Reasoning',
+    url: '/docs/components/reasoning',
     tag: 'New'
   },
   {
@@ -674,6 +890,16 @@ export const components = [
     tag: 'Updated'
   },
   {
+    name: 'Terminal',
+    url: '/docs/components/terminal',
+    tag: 'New'
+  },
+  {
+    name: 'ThemeIcon',
+    url: '/docs/components/theme-icon',
+    tag: 'New'
+  },
+  {
     name: 'Timeline',
     url: '/docs/components/timeline',
     tag: 'New'
@@ -686,6 +912,11 @@ export const components = [
   {
     name: 'Treemap',
     url: '/docs/components/treemap',
+    tag: 'New'
+  },
+  {
+    name: 'TrendChip',
+    url: '/docs/components/trend-chip',
     tag: 'New'
   },
   {
@@ -707,6 +938,16 @@ export const components = [
     name: 'Feedback',
     url: '',
     icon: 'Bell'
+  },
+  {
+    name: 'ActionBar',
+    url: '/docs/components/action-bar',
+    tag: 'New'
+  },
+  {
+    name: 'ApprovalCard',
+    url: '/docs/components/approval-card',
+    tag: 'New'
   },
   {
     name: 'Capacity',
@@ -756,6 +997,11 @@ export const components = [
   {
     name: 'Spinner',
     url: '/docs/components/spinner'
+  },
+  {
+    name: 'TextShimmer',
+    url: '/docs/components/text-shimmer',
+    tag: 'New'
   },
   {
     name: 'Overlays',
@@ -812,9 +1058,34 @@ export const components = [
     url: '/docs/components/breadcrumbs'
   },
   {
+    name: 'ChatListView',
+    url: '/docs/components/chat-list-view',
+    tag: 'New'
+  },
+  {
     name: 'Command',
     url: '/docs/components/command',
     tag: 'Updated'
+  },
+  {
+    name: 'FloatingIndicator',
+    url: '/docs/components/floating-indicator',
+    tag: 'New'
+  },
+  {
+    name: 'Menubar',
+    url: '/docs/components/menubar',
+    tag: 'New'
+  },
+  {
+    name: 'Navbar',
+    url: '/docs/components/navbar',
+    tag: 'New'
+  },
+  {
+    name: 'NavigationMenu',
+    url: '/docs/components/navigation-menu',
+    tag: 'New'
   },
   {
     name: 'NavLink',
@@ -826,8 +1097,18 @@ export const components = [
     url: '/docs/components/pagination'
   },
   {
+    name: 'Sidebar',
+    url: '/docs/components/sidebar',
+    tag: 'New'
+  },
+  {
     name: 'Stepper',
     url: '/docs/components/stepper'
+  },
+  {
+    name: 'TableOfContents',
+    url: '/docs/components/table-of-contents',
+    tag: 'New'
   },
   {
     name: 'Tour',

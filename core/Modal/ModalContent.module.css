@@ -1,6 +1,6 @@
 .content {
   position: relative;
-  text-align: left;
+  text-align: start;
 }
 
 .content > :global(*:first-child) {

@@ -1,5 +1,6 @@
 .clearIcon {
-  padding: 0 0 0 0.5em;
+  padding-block: 0 0;
+  padding-inline: 0.5em 0;
   margin: 0;
   display: inline-flex;
   align-items: center;

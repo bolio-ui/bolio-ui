@@ -1,0 +1,85 @@
+.bar {
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  max-width: calc(100vw - 2em);
+  padding: 0.375em 0.5em 0.375em 1em;
+  color: var(--action-bar-color);
+  background-color: var(--action-bar-bg);
+  border: 1px solid var(--action-bar-border);
+  border-radius: var(--action-bar-radius);
+  box-shadow: var(--action-bar-shadow);
+  animation: action-bar-in 0.2s ease;
+}
+
+.fixed {
+  position: fixed;
+  bottom: 1.5em;
+  left: 50%;
+  z-index: 900;
+  transform: translateX(-50%);
+  animation-name: action-bar-in-fixed;
+}
+
+.count {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.clear {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.75em;
+  height: 1.75em;
+  padding: 0;
+  color: var(--action-bar-muted);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+}
+
+.clear:hover {
+  color: var(--action-bar-color);
+  background-color: var(--action-bar-hover);
+}
+
+.clear:focus-visible {
+  outline: 2px solid var(--action-bar-focus);
+}
+
+.divider {
+  align-self: stretch;
+  width: 1px;
+  margin: 0.25em 0.25em;
+  background-color: var(--action-bar-border);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375em;
+  align-items: center;
+}
+
+@keyframes action-bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+  }
+}
+
+@keyframes action-bar-in-fixed {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 0.5em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}

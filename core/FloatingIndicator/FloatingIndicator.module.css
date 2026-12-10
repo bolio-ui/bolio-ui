@@ -1,0 +1,19 @@
+.indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  box-sizing: border-box;
+  pointer-events: none;
+  background-color: var(--indicator-bg);
+  border-radius: var(--indicator-radius);
+  box-shadow: var(--indicator-shadow);
+  transition-property: transform, width, height;
+  transition-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator {
+    transition: none;
+  }
+}

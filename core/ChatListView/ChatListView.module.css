@@ -1,0 +1,132 @@
+.list {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  color: var(--chat-list-color);
+}
+
+.empty {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--chat-list-muted);
+}
+
+.heading {
+  padding: 0 0.625em 0.375em;
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--chat-list-muted);
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125em;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  margin: 0;
+}
+
+.item {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125em;
+  width: 100%;
+  padding: 0.5em 0.625em;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: calc(var(--chat-list-radius) * 0.8);
+}
+
+.row:has(.delete) .item {
+  padding-inline-end: 2.25em;
+}
+
+.item:hover {
+  background-color: var(--chat-list-hover);
+}
+
+.item[aria-current='page'] {
+  background-color: var(--chat-list-active);
+}
+
+.item:focus-visible,
+.delete:focus-visible {
+  outline: 2px solid var(--chat-list-focus);
+  outline-offset: -2px;
+}
+
+.top {
+  display: flex;
+  gap: 0.5em;
+  align-items: baseline;
+}
+
+.title,
+.description {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  flex: 1;
+  font-weight: 500;
+}
+
+.time {
+  flex: none;
+  font-size: 0.85em;
+  color: var(--chat-list-muted);
+}
+
+.description {
+  font-size: 0.9em;
+  color: var(--chat-list-muted);
+}
+
+.delete {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 0.375em;
+  display: grid;
+  place-items: center;
+  width: 1.75em;
+  height: 1.75em;
+  padding: 0;
+  color: var(--chat-list-muted);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateY(-50%);
+}
+
+.row:hover .delete,
+.row:focus-within .delete {
+  opacity: 1;
+}
+
+.delete:hover {
+  color: var(--chat-list-color);
+}
+
+@media (hover: none) {
+  .delete {
+    opacity: 1;
+  }
+}

@@ -27,7 +27,7 @@
 
 .nav {
   overflow: auto;
-  border-right: 1px solid var(--shell-border);
+  border-inline-end: 1px solid var(--shell-border);
 }
 
 .main {
@@ -36,7 +36,7 @@
 
 .aside {
   overflow: auto;
-  border-left: 1px solid var(--shell-border);
+  border-inline-start: 1px solid var(--shell-border);
 }
 
 .footer {

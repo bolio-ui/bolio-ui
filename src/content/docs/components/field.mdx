@@ -1,0 +1,65 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { Field, Input, NativeSelect } from 'core'
+
+export const meta = {
+  title: 'Field',
+  description: 'A label, a hint and an error message tied to the control inside it.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 138
+}
+
+## Field
+
+A label, a hint and an error message tied to the control inside it. Field gives the control an `id` for the label and links the hint and the error to it, so a screen reader reads them with the control.
+
+<Playground
+  desc="Wrap a single control. Input, Textarea and NativeSelect work."
+  scope={{ Field, Input }}
+  code={`
+<Field label="Email" description="We send the receipt here." required>
+  <Input placeholder="you@company.com" />
+</Field>
+`}
+/>
+
+<Playground
+  title="Error"
+  desc="An error message also puts the control in the error state."
+  scope={{ Field, NativeSelect }}
+  code={`
+<Field label="Country" error="Choose where you live">
+  <NativeSelect defaultValue="">
+    <option value="" disabled>Select</option>
+    <option value="br">Brazil</option>
+    <option value="pt">Portugal</option>
+  </NativeSelect>
+</Field>
+`}
+/>
+
+<Attributes edit="/content/docs/components/field.mdx">
+<Attributes.Title>Field.Props</Attributes.Title>
+
+| Attribute       | Description                                          | Type             | Accepted values          | Default |
+| --------------- | ---------------------------------------------------- | ---------------- | ------------------------ | ------- |
+| **label**       | name of the control                                  | `ReactNode`      | -                        | -       |
+| **description** | hint under the label                                 | `ReactNode`      | -                        | -       |
+| **error**       | error message, which also sets `error` on the control | `ReactNode`      | -                        | -       |
+| **required**    | mark the label and set `aria-required`               | `boolean`        | -                        | `false` |
+| **children**    | the control, a single element                        | `ReactElement`   | `Input`, `Textarea`, `NativeSelect` | -       |
+| ...             | native props of `div`                                | `HTMLAttributes` | `'id', 'className', ...` | -       |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the wrapper `div`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The label is a `label` for the control, and the hint and the error are listed in its `aria-describedby`.
+- • The control keeps an `id` you set. Otherwise Field creates one.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

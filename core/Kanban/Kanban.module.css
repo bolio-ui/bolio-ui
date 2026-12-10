@@ -1,0 +1,86 @@
+.kanban {
+  display: flex;
+  gap: 1em;
+  align-items: flex-start;
+  position: relative;
+  overflow-x: auto;
+}
+
+.column {
+  flex: 1 0 14em;
+  min-width: 14em;
+  padding: 0.75em;
+  background-color: var(--kanban-column);
+  border-radius: var(--kanban-radius);
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+
+.column[data-over] {
+  outline-color: var(--kanban-over);
+}
+
+.title {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 0.75em;
+  font-size: 0.875em;
+  font-weight: 600;
+}
+
+.count {
+  font-weight: 400;
+  color: var(--kanban-muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+  min-height: 3em;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 0.75em;
+  font-size: 0.875em;
+  cursor: grab;
+  user-select: none;
+  background-color: var(--kanban-card);
+  border: 1px solid var(--kanban-line);
+  border-radius: var(--kanban-radius);
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.card:focus-visible,
+.card[data-grabbed] {
+  outline: 2px solid var(--kanban-over);
+  outline-offset: 1px;
+}
+
+.card[data-grabbed] {
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+}
+
+.empty {
+  padding: 0.75em 0;
+  font-size: 0.875em;
+  color: var(--kanban-muted);
+  text-align: center;
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

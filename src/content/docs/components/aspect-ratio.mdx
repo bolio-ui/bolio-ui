@@ -1,0 +1,56 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { AspectRatio, Text, useTheme } from 'core'
+
+export const meta = {
+  title: 'AspectRatio',
+  description: 'A frame that keeps its width to height ratio, for images, videos and embeds.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 131
+}
+
+## AspectRatio
+
+A frame that keeps its width to height ratio at any width. The child fills the frame, and an `img` or `video` covers it without stretching.
+
+<Playground
+  desc="Set the ratio as width divided by height."
+  scope={{ AspectRatio, Text, useTheme }}
+  code={`
+() => {
+  const theme = useTheme()
+  return (
+    <AspectRatio ratio={16 / 9} w="20em">
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          borderRadius: theme.layout.radius,
+          background: theme.palette.accents_2
+        }}
+      >
+        <Text p b my={0}>16 / 9</Text>
+      </div>
+    </AspectRatio>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/aspect-ratio.mdx">
+<Attributes.Title>AspectRatio.Props</Attributes.Title>
+
+| Attribute | Description                              | Type             | Accepted values            | Default |
+| --------- | ---------------------------------------- | ---------------- | -------------------------- | ------- |
+| **ratio** | width divided by height                  | `number`         | `16 / 9`, `4 / 3`, `1`, ... | `1`     |
+| ...       | native props of `div`                    | `HTMLAttributes` | `'id', 'className', ...`   | -       |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the frame, a `div`.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

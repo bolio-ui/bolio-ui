@@ -1,5 +1,81 @@
 [
   {
+    "title": "ActionBar",
+    "component": true,
+    "path": "/docs/components/action-bar"
+  },
+  {
+    "head": "ActionBar",
+    "title": "ActionBar General",
+    "component": false,
+    "path": "/docs/components/action-bar#general"
+  },
+  {
+    "head": "ActionBar",
+    "title": "ActionBar In place",
+    "component": false,
+    "path": "/docs/components/action-bar#in-place"
+  },
+  {
+    "head": "ActionBar",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/action-bar#apis"
+  },
+  {
+    "head": "ActionBar",
+    "title": "ActionBar Props",
+    "component": false,
+    "path": "/docs/components/action-bar#actionbar.props"
+  },
+  {
+    "head": "ActionBar",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/action-bar#ref"
+  },
+  {
+    "head": "ActionBar",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/action-bar#accessibility"
+  },
+  {
+    "title": "AlphaSlider",
+    "component": true,
+    "path": "/docs/components/alpha-slider"
+  },
+  {
+    "head": "AlphaSlider",
+    "title": "AlphaSlider General",
+    "component": false,
+    "path": "/docs/components/alpha-slider#general"
+  },
+  {
+    "head": "AlphaSlider",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/alpha-slider#apis"
+  },
+  {
+    "head": "AlphaSlider",
+    "title": "AlphaSlider Props",
+    "component": false,
+    "path": "/docs/components/alpha-slider#alphaslider.props"
+  },
+  {
+    "head": "AlphaSlider",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/alpha-slider#ref"
+  },
+  {
+    "head": "AlphaSlider",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/alpha-slider#accessibility"
+  },
+  {
     "title": "AngleSlider",
     "component": true,
     "path": "/docs/components/angle-slider"
@@ -39,6 +115,41 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/angle-slider#accessibility"
+  },
+  {
+    "title": "ApprovalCard",
+    "component": true,
+    "path": "/docs/components/approval-card"
+  },
+  {
+    "head": "ApprovalCard",
+    "title": "ApprovalCard General",
+    "component": false,
+    "path": "/docs/components/approval-card#general"
+  },
+  {
+    "head": "ApprovalCard",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/approval-card#apis"
+  },
+  {
+    "head": "ApprovalCard",
+    "title": "ApprovalCard Props",
+    "component": false,
+    "path": "/docs/components/approval-card#approvalcard.props"
+  },
+  {
+    "head": "ApprovalCard",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/approval-card#ref"
+  },
+  {
+    "head": "ApprovalCard",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/approval-card#accessibility"
   },
   {
     "title": "AreaChart",
@@ -86,6 +197,35 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/area-chart#accessibility"
+  },
+  {
+    "title": "AspectRatio",
+    "component": true,
+    "path": "/docs/components/aspect-ratio"
+  },
+  {
+    "head": "AspectRatio",
+    "title": "AspectRatio General",
+    "component": false,
+    "path": "/docs/components/aspect-ratio#general"
+  },
+  {
+    "head": "AspectRatio",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/aspect-ratio#apis"
+  },
+  {
+    "head": "AspectRatio",
+    "title": "AspectRatio Props",
+    "component": false,
+    "path": "/docs/components/aspect-ratio#aspectratio.props"
+  },
+  {
+    "head": "AspectRatio",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/aspect-ratio#ref"
   },
   {
     "title": "Avatar",
@@ -1163,6 +1303,234 @@
     "path": "/docs/components/cascader#accessibility"
   },
   {
+    "title": "ChatAttachment",
+    "component": true,
+    "path": "/docs/components/chat-attachment"
+  },
+  {
+    "head": "ChatAttachment",
+    "title": "ChatAttachment General",
+    "component": false,
+    "path": "/docs/components/chat-attachment#general"
+  },
+  {
+    "head": "ChatAttachment",
+    "title": "ChatAttachment Image preview",
+    "component": false,
+    "path": "/docs/components/chat-attachment#image-preview"
+  },
+  {
+    "head": "ChatAttachment",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/chat-attachment#apis"
+  },
+  {
+    "head": "ChatAttachment",
+    "title": "ChatAttachment Props",
+    "component": false,
+    "path": "/docs/components/chat-attachment#chatattachment.props"
+  },
+  {
+    "head": "ChatAttachment",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/chat-attachment#ref"
+  },
+  {
+    "head": "ChatAttachment",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/chat-attachment#accessibility"
+  },
+  {
+    "title": "ChatConversation",
+    "component": true,
+    "path": "/docs/components/chat-conversation"
+  },
+  {
+    "head": "ChatConversation",
+    "title": "ChatConversation General",
+    "component": false,
+    "path": "/docs/components/chat-conversation#general"
+  },
+  {
+    "head": "ChatConversation",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/chat-conversation#apis"
+  },
+  {
+    "head": "ChatConversation",
+    "title": "ChatConversation Props",
+    "component": false,
+    "path": "/docs/components/chat-conversation#chatconversation.props"
+  },
+  {
+    "head": "ChatConversation",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/chat-conversation#ref"
+  },
+  {
+    "head": "ChatConversation",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/chat-conversation#accessibility"
+  },
+  {
+    "title": "ChatListView",
+    "component": true,
+    "path": "/docs/components/chat-list-view"
+  },
+  {
+    "head": "ChatListView",
+    "title": "ChatListView General",
+    "component": false,
+    "path": "/docs/components/chat-list-view#general"
+  },
+  {
+    "head": "ChatListView",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/chat-list-view#apis"
+  },
+  {
+    "head": "ChatListView",
+    "title": "ChatListView Props",
+    "component": false,
+    "path": "/docs/components/chat-list-view#chatlistview.props"
+  },
+  {
+    "head": "ChatListView",
+    "title": "ChatListItem",
+    "component": false,
+    "path": "/docs/components/chat-list-view#chatlistitem"
+  },
+  {
+    "head": "ChatListView",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/chat-list-view#ref"
+  },
+  {
+    "head": "ChatListView",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/chat-list-view#accessibility"
+  },
+  {
+    "title": "ChatMessage",
+    "component": true,
+    "path": "/docs/components/chat-message"
+  },
+  {
+    "head": "ChatMessage",
+    "title": "ChatMessage General",
+    "component": false,
+    "path": "/docs/components/chat-message#general"
+  },
+  {
+    "head": "ChatMessage",
+    "title": "ChatMessage Waiting for the answer",
+    "component": false,
+    "path": "/docs/components/chat-message#waiting-for-the-answer"
+  },
+  {
+    "head": "ChatMessage",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/chat-message#apis"
+  },
+  {
+    "head": "ChatMessage",
+    "title": "ChatMessage Props",
+    "component": false,
+    "path": "/docs/components/chat-message#chatmessage.props"
+  },
+  {
+    "head": "ChatMessage",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/chat-message#ref"
+  },
+  {
+    "head": "ChatMessage",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/chat-message#accessibility"
+  },
+  {
+    "title": "ChatSource",
+    "component": true,
+    "path": "/docs/components/chat-source"
+  },
+  {
+    "head": "ChatSource",
+    "title": "ChatSource General",
+    "component": false,
+    "path": "/docs/components/chat-source#general"
+  },
+  {
+    "head": "ChatSource",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/chat-source#apis"
+  },
+  {
+    "head": "ChatSource",
+    "title": "ChatSource Props",
+    "component": false,
+    "path": "/docs/components/chat-source#chatsource.props"
+  },
+  {
+    "head": "ChatSource",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/chat-source#ref"
+  },
+  {
+    "head": "ChatSource",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/chat-source#accessibility"
+  },
+  {
+    "title": "ChatTool",
+    "component": true,
+    "path": "/docs/components/chat-tool"
+  },
+  {
+    "head": "ChatTool",
+    "title": "ChatTool General",
+    "component": false,
+    "path": "/docs/components/chat-tool#general"
+  },
+  {
+    "head": "ChatTool",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/chat-tool#apis"
+  },
+  {
+    "head": "ChatTool",
+    "title": "ChatTool Props",
+    "component": false,
+    "path": "/docs/components/chat-tool#chattool.props"
+  },
+  {
+    "head": "ChatTool",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/chat-tool#ref"
+  },
+  {
+    "head": "ChatTool",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/chat-tool#accessibility"
+  },
+  {
     "title": "Checkbox",
     "component": true,
     "path": "/docs/components/checkbox"
@@ -1297,6 +1665,12 @@
     "title": "Code Classic Style",
     "component": false,
     "path": "/docs/components/code#classic-style"
+  },
+  {
+    "head": "Code",
+    "title": "Code Copy button",
+    "component": false,
+    "path": "/docs/components/code#copy-button"
   },
   {
     "head": "Code",
@@ -1494,6 +1868,12 @@
   },
   {
     "head": "Color Picker",
+    "title": "Color Picker Opacity",
+    "component": false,
+    "path": "/docs/components/color-picker#opacity"
+  },
+  {
+    "head": "Color Picker",
     "title": "Color Picker Controlled",
     "component": false,
     "path": "/docs/components/color-picker#controlled"
@@ -1586,6 +1966,82 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/autocomplete#accessibility"
+  },
+  {
+    "title": "ColorArea",
+    "component": true,
+    "path": "/docs/components/color-area"
+  },
+  {
+    "head": "ColorArea",
+    "title": "ColorArea General",
+    "component": false,
+    "path": "/docs/components/color-area#general"
+  },
+  {
+    "head": "ColorArea",
+    "title": "ColorArea With a hue slider",
+    "component": false,
+    "path": "/docs/components/color-area#with-a-hue-slider"
+  },
+  {
+    "head": "ColorArea",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/color-area#apis"
+  },
+  {
+    "head": "ColorArea",
+    "title": "ColorArea Props",
+    "component": false,
+    "path": "/docs/components/color-area#colorarea.props"
+  },
+  {
+    "head": "ColorArea",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/color-area#ref"
+  },
+  {
+    "head": "ColorArea",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/color-area#accessibility"
+  },
+  {
+    "title": "ColorSwatchPicker",
+    "component": true,
+    "path": "/docs/components/color-swatch-picker"
+  },
+  {
+    "head": "ColorSwatchPicker",
+    "title": "ColorSwatchPicker General",
+    "component": false,
+    "path": "/docs/components/color-swatch-picker#general"
+  },
+  {
+    "head": "ColorSwatchPicker",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/color-swatch-picker#apis"
+  },
+  {
+    "head": "ColorSwatchPicker",
+    "title": "ColorSwatchPicker Props",
+    "component": false,
+    "path": "/docs/components/color-swatch-picker#colorswatchpicker.props"
+  },
+  {
+    "head": "ColorSwatchPicker",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/color-swatch-picker#ref"
+  },
+  {
+    "head": "ColorSwatchPicker",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/color-swatch-picker#accessibility"
   },
   {
     "title": "Combobox",
@@ -1704,6 +2160,47 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/command#accessibility"
+  },
+  {
+    "title": "CompareSlider",
+    "component": true,
+    "path": "/docs/components/compare-slider"
+  },
+  {
+    "head": "CompareSlider",
+    "title": "CompareSlider General",
+    "component": false,
+    "path": "/docs/components/compare-slider#general"
+  },
+  {
+    "head": "CompareSlider",
+    "title": "CompareSlider Controlled",
+    "component": false,
+    "path": "/docs/components/compare-slider#controlled"
+  },
+  {
+    "head": "CompareSlider",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/compare-slider#apis"
+  },
+  {
+    "head": "CompareSlider",
+    "title": "CompareSlider Props",
+    "component": false,
+    "path": "/docs/components/compare-slider#compareslider.props"
+  },
+  {
+    "head": "CompareSlider",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/compare-slider#ref"
+  },
+  {
+    "head": "CompareSlider",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/compare-slider#accessibility"
   },
   {
     "title": "CompositeChart",
@@ -1845,6 +2342,59 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/context-menu#accessibility"
+  },
+  {
+    "title": "DataGrid",
+    "component": true,
+    "path": "/docs/components/data-grid"
+  },
+  {
+    "head": "DataGrid",
+    "title": "DataGrid General",
+    "component": false,
+    "path": "/docs/components/data-grid#general"
+  },
+  {
+    "head": "DataGrid",
+    "title": "DataGrid Selection, pages and export",
+    "component": false,
+    "path": "/docs/components/data-grid#selection,-pages-and-export"
+  },
+  {
+    "head": "DataGrid",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/data-grid#apis"
+  },
+  {
+    "head": "DataGrid",
+    "title": "DataGrid Props",
+    "component": false,
+    "path": "/docs/components/data-grid#datagrid.props"
+  },
+  {
+    "head": "DataGrid",
+    "title": "DataGridColumn",
+    "component": false,
+    "path": "/docs/components/data-grid#datagridcolumn"
+  },
+  {
+    "head": "DataGrid",
+    "title": "Search and export",
+    "component": false,
+    "path": "/docs/components/data-grid#search-and-export"
+  },
+  {
+    "head": "DataGrid",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/data-grid#ref"
+  },
+  {
+    "head": "DataGrid",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/data-grid#accessibility"
   },
   {
     "title": "DatePicker",
@@ -2294,6 +2844,29 @@
     "path": "/docs/components/dot#dottypes"
   },
   {
+    "title": "DownloadTrigger",
+    "component": true,
+    "path": "/docs/components/download-trigger"
+  },
+  {
+    "head": "DownloadTrigger",
+    "title": "DownloadTrigger General",
+    "component": false,
+    "path": "/docs/components/download-trigger#general"
+  },
+  {
+    "head": "DownloadTrigger",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/download-trigger#apis"
+  },
+  {
+    "head": "DownloadTrigger",
+    "title": "DownloadTrigger Props",
+    "component": false,
+    "path": "/docs/components/download-trigger#downloadtrigger.props"
+  },
+  {
     "title": "Drawer",
     "component": true,
     "path": "/docs/components/drawer"
@@ -2412,6 +2985,47 @@
     "path": "/docs/components/emoji-picker#accessibility"
   },
   {
+    "title": "EmojiReactionButton",
+    "component": true,
+    "path": "/docs/components/emoji-reaction-button"
+  },
+  {
+    "head": "EmojiReactionButton",
+    "title": "EmojiReactionButton General",
+    "component": false,
+    "path": "/docs/components/emoji-reaction-button#general"
+  },
+  {
+    "head": "EmojiReactionButton",
+    "title": "EmojiReactionButton Add a reaction",
+    "component": false,
+    "path": "/docs/components/emoji-reaction-button#add-a-reaction"
+  },
+  {
+    "head": "EmojiReactionButton",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/emoji-reaction-button#apis"
+  },
+  {
+    "head": "EmojiReactionButton",
+    "title": "EmojiReactionButton Props",
+    "component": false,
+    "path": "/docs/components/emoji-reaction-button#emojireactionbutton.props"
+  },
+  {
+    "head": "EmojiReactionButton",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/emoji-reaction-button#ref"
+  },
+  {
+    "head": "EmojiReactionButton",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/emoji-reaction-button#accessibility"
+  },
+  {
     "title": "Empty State",
     "component": true,
     "path": "/docs/components/empty-state"
@@ -2524,6 +3138,47 @@
     "path": "/docs/components/dropzone#accessibility"
   },
   {
+    "title": "Field",
+    "component": true,
+    "path": "/docs/components/field"
+  },
+  {
+    "head": "Field",
+    "title": "Field General",
+    "component": false,
+    "path": "/docs/components/field#general"
+  },
+  {
+    "head": "Field",
+    "title": "Field Error",
+    "component": false,
+    "path": "/docs/components/field#error"
+  },
+  {
+    "head": "Field",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/field#apis"
+  },
+  {
+    "head": "Field",
+    "title": "Field Props",
+    "component": false,
+    "path": "/docs/components/field#field.props"
+  },
+  {
+    "head": "Field",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/field#ref"
+  },
+  {
+    "head": "Field",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/field#accessibility"
+  },
+  {
     "title": "Fieldset",
     "component": true,
     "path": "/docs/components/fieldset"
@@ -2581,6 +3236,70 @@
     "title": "Fieldset Group Props",
     "component": false,
     "path": "/docs/components/fieldset#fieldset.group.props"
+  },
+  {
+    "title": "FileButton",
+    "component": true,
+    "path": "/docs/components/file-button"
+  },
+  {
+    "head": "FileButton",
+    "title": "FileButton General",
+    "component": false,
+    "path": "/docs/components/file-button#general"
+  },
+  {
+    "head": "FileButton",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/file-button#apis"
+  },
+  {
+    "head": "FileButton",
+    "title": "FileButton Props",
+    "component": false,
+    "path": "/docs/components/file-button#filebutton.props"
+  },
+  {
+    "head": "FileButton",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/file-button#ref"
+  },
+  {
+    "title": "FloatingIndicator",
+    "component": true,
+    "path": "/docs/components/floating-indicator"
+  },
+  {
+    "head": "FloatingIndicator",
+    "title": "FloatingIndicator General",
+    "component": false,
+    "path": "/docs/components/floating-indicator#general"
+  },
+  {
+    "head": "FloatingIndicator",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/floating-indicator#apis"
+  },
+  {
+    "head": "FloatingIndicator",
+    "title": "FloatingIndicator Props",
+    "component": false,
+    "path": "/docs/components/floating-indicator#floatingindicator.props"
+  },
+  {
+    "head": "FloatingIndicator",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/floating-indicator#ref"
+  },
+  {
+    "head": "FloatingIndicator",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/floating-indicator#accessibility"
   },
   {
     "title": "FunnelChart",
@@ -2852,6 +3571,41 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/heatmap#accessibility"
+  },
+  {
+    "title": "HueSlider",
+    "component": true,
+    "path": "/docs/components/hue-slider"
+  },
+  {
+    "head": "HueSlider",
+    "title": "HueSlider General",
+    "component": false,
+    "path": "/docs/components/hue-slider#general"
+  },
+  {
+    "head": "HueSlider",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/hue-slider#apis"
+  },
+  {
+    "head": "HueSlider",
+    "title": "HueSlider Props",
+    "component": false,
+    "path": "/docs/components/hue-slider#hueslider.props"
+  },
+  {
+    "head": "HueSlider",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/hue-slider#ref"
+  },
+  {
+    "head": "HueSlider",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/hue-slider#accessibility"
   },
   {
     "title": "Icons",
@@ -3156,6 +3910,47 @@
     "path": "/docs/components/input#accessibility"
   },
   {
+    "title": "JsonInput",
+    "component": true,
+    "path": "/docs/components/json-input"
+  },
+  {
+    "head": "JsonInput",
+    "title": "JsonInput General",
+    "component": false,
+    "path": "/docs/components/json-input#general"
+  },
+  {
+    "head": "JsonInput",
+    "title": "JsonInput Without formatting",
+    "component": false,
+    "path": "/docs/components/json-input#without-formatting"
+  },
+  {
+    "head": "JsonInput",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/json-input#apis"
+  },
+  {
+    "head": "JsonInput",
+    "title": "JsonInput Props",
+    "component": false,
+    "path": "/docs/components/json-input#jsoninput.props"
+  },
+  {
+    "head": "JsonInput",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/json-input#ref"
+  },
+  {
+    "head": "JsonInput",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/json-input#accessibility"
+  },
+  {
     "title": "JsonViewer",
     "component": true,
     "path": "/docs/components/json-viewer"
@@ -3207,6 +4002,59 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/json-viewer#accessibility"
+  },
+  {
+    "title": "Kanban",
+    "component": true,
+    "path": "/docs/components/kanban"
+  },
+  {
+    "head": "Kanban",
+    "title": "Kanban General",
+    "component": false,
+    "path": "/docs/components/kanban#general"
+  },
+  {
+    "head": "Kanban",
+    "title": "Kanban Controlled",
+    "component": false,
+    "path": "/docs/components/kanban#controlled"
+  },
+  {
+    "head": "Kanban",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/kanban#apis"
+  },
+  {
+    "head": "Kanban",
+    "title": "Kanban Props",
+    "component": false,
+    "path": "/docs/components/kanban#kanban.props"
+  },
+  {
+    "head": "Kanban",
+    "title": "KanbanColumn",
+    "component": false,
+    "path": "/docs/components/kanban#kanbancolumn"
+  },
+  {
+    "head": "Kanban",
+    "title": "KanbanCard",
+    "component": false,
+    "path": "/docs/components/kanban#kanbancard"
+  },
+  {
+    "head": "Kanban",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/kanban#ref"
+  },
+  {
+    "head": "Kanban",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/kanban#accessibility"
   },
   {
     "title": "Keyboard",
@@ -3497,6 +4345,47 @@
     "path": "/docs/components/marquee#accessibility"
   },
   {
+    "title": "MaskInput",
+    "component": true,
+    "path": "/docs/components/mask-input"
+  },
+  {
+    "head": "MaskInput",
+    "title": "MaskInput General",
+    "component": false,
+    "path": "/docs/components/mask-input#general"
+  },
+  {
+    "head": "MaskInput",
+    "title": "MaskInput Controlled",
+    "component": false,
+    "path": "/docs/components/mask-input#controlled"
+  },
+  {
+    "head": "MaskInput",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/mask-input#apis"
+  },
+  {
+    "head": "MaskInput",
+    "title": "MaskInput Props",
+    "component": false,
+    "path": "/docs/components/mask-input#maskinput.props"
+  },
+  {
+    "head": "MaskInput",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/mask-input#ref"
+  },
+  {
+    "head": "MaskInput",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/mask-input#accessibility"
+  },
+  {
     "title": "Menu",
     "component": true,
     "path": "/docs/components/menu"
@@ -3592,6 +4481,47 @@
     "path": "/docs/components/menu#accessibility"
   },
   {
+    "title": "Menubar",
+    "component": true,
+    "path": "/docs/components/menubar"
+  },
+  {
+    "head": "Menubar",
+    "title": "Menubar General",
+    "component": false,
+    "path": "/docs/components/menubar#general"
+  },
+  {
+    "head": "Menubar",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/menubar#apis"
+  },
+  {
+    "head": "Menubar",
+    "title": "Menubar Props",
+    "component": false,
+    "path": "/docs/components/menubar#menubar.props"
+  },
+  {
+    "head": "Menubar",
+    "title": "Menubar.Menu Props",
+    "component": false,
+    "path": "/docs/components/menubar#menubar.menu.props"
+  },
+  {
+    "head": "Menubar",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/menubar#ref"
+  },
+  {
+    "head": "Menubar",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/menubar#accessibility"
+  },
+  {
     "title": "MiniCalendar",
     "component": true,
     "path": "/docs/components/mini-calendar"
@@ -3637,6 +4567,47 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/mini-calendar#accessibility"
+  },
+  {
+    "title": "ModelSelector",
+    "component": true,
+    "path": "/docs/components/model-selector"
+  },
+  {
+    "head": "ModelSelector",
+    "title": "ModelSelector General",
+    "component": false,
+    "path": "/docs/components/model-selector#general"
+  },
+  {
+    "head": "ModelSelector",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/model-selector#apis"
+  },
+  {
+    "head": "ModelSelector",
+    "title": "ModelSelector Props",
+    "component": false,
+    "path": "/docs/components/model-selector#modelselector.props"
+  },
+  {
+    "head": "ModelSelector",
+    "title": "ModelOption",
+    "component": false,
+    "path": "/docs/components/model-selector#modeloption"
+  },
+  {
+    "head": "ModelSelector",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/model-selector#ref"
+  },
+  {
+    "head": "ModelSelector",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/model-selector#accessibility"
   },
   {
     "title": "MonthPicker",
@@ -3868,6 +4839,141 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/modals-provider#accessibility"
+  },
+  {
+    "title": "NativeSelect",
+    "component": true,
+    "path": "/docs/components/native-select"
+  },
+  {
+    "head": "NativeSelect",
+    "title": "NativeSelect General",
+    "component": false,
+    "path": "/docs/components/native-select#general"
+  },
+  {
+    "head": "NativeSelect",
+    "title": "NativeSelect Variants",
+    "component": false,
+    "path": "/docs/components/native-select#variants"
+  },
+  {
+    "head": "NativeSelect",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/native-select#apis"
+  },
+  {
+    "head": "NativeSelect",
+    "title": "NativeSelect Props",
+    "component": false,
+    "path": "/docs/components/native-select#nativeselect.props"
+  },
+  {
+    "head": "NativeSelect",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/native-select#ref"
+  },
+  {
+    "head": "NativeSelect",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/native-select#accessibility"
+  },
+  {
+    "title": "Navbar",
+    "component": true,
+    "path": "/docs/components/navbar"
+  },
+  {
+    "head": "Navbar",
+    "title": "Navbar General",
+    "component": false,
+    "path": "/docs/components/navbar#general"
+  },
+  {
+    "head": "Navbar",
+    "title": "Navbar Menu on small screens",
+    "component": false,
+    "path": "/docs/components/navbar#menu-on-small-screens"
+  },
+  {
+    "head": "Navbar",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/navbar#apis"
+  },
+  {
+    "head": "Navbar",
+    "title": "Navbar Props",
+    "component": false,
+    "path": "/docs/components/navbar#navbar.props"
+  },
+  {
+    "head": "Navbar",
+    "title": "Navbar.Link Props",
+    "component": false,
+    "path": "/docs/components/navbar#navbar.link.props"
+  },
+  {
+    "head": "Navbar",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/navbar#ref"
+  },
+  {
+    "head": "Navbar",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/navbar#accessibility"
+  },
+  {
+    "title": "NavigationMenu",
+    "component": true,
+    "path": "/docs/components/navigation-menu"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "NavigationMenu General",
+    "component": false,
+    "path": "/docs/components/navigation-menu#general"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/navigation-menu#apis"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "NavigationMenu Props",
+    "component": false,
+    "path": "/docs/components/navigation-menu#navigationmenu.props"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "NavigationMenu.Item Props",
+    "component": false,
+    "path": "/docs/components/navigation-menu#navigationmenu.item.props"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "NavigationMenu.Link Props",
+    "component": false,
+    "path": "/docs/components/navigation-menu#navigationmenu.link.props"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/navigation-menu#ref"
+  },
+  {
+    "head": "NavigationMenu",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/navigation-menu#accessibility"
   },
   {
     "title": "NavLink",
@@ -4595,6 +5701,135 @@
     "path": "/docs/components/progress#accessibility"
   },
   {
+    "title": "PromptInput",
+    "component": true,
+    "path": "/docs/components/prompt-input"
+  },
+  {
+    "head": "PromptInput",
+    "title": "PromptInput General",
+    "component": false,
+    "path": "/docs/components/prompt-input#general"
+  },
+  {
+    "head": "PromptInput",
+    "title": "PromptInput Streaming",
+    "component": false,
+    "path": "/docs/components/prompt-input#streaming"
+  },
+  {
+    "head": "PromptInput",
+    "title": "PromptInput Suggestions",
+    "component": false,
+    "path": "/docs/components/prompt-input#suggestions"
+  },
+  {
+    "head": "PromptInput",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/prompt-input#apis"
+  },
+  {
+    "head": "PromptInput",
+    "title": "PromptInput Props",
+    "component": false,
+    "path": "/docs/components/prompt-input#promptinput.props"
+  },
+  {
+    "head": "PromptInput",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/prompt-input#ref"
+  },
+  {
+    "head": "PromptInput",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/prompt-input#accessibility"
+  },
+  {
+    "title": "PromptSuggestion",
+    "component": true,
+    "path": "/docs/components/prompt-suggestion"
+  },
+  {
+    "head": "PromptSuggestion",
+    "title": "PromptSuggestion General",
+    "component": false,
+    "path": "/docs/components/prompt-suggestion#general"
+  },
+  {
+    "head": "PromptSuggestion",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/prompt-suggestion#apis"
+  },
+  {
+    "head": "PromptSuggestion",
+    "title": "PromptSuggestion Props",
+    "component": false,
+    "path": "/docs/components/prompt-suggestion#promptsuggestion.props"
+  },
+  {
+    "head": "PromptSuggestion",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/prompt-suggestion#ref"
+  },
+  {
+    "head": "PromptSuggestion",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/prompt-suggestion#accessibility"
+  },
+  {
+    "title": "QRCode",
+    "component": true,
+    "path": "/docs/components/qr-code"
+  },
+  {
+    "head": "QRCode",
+    "title": "QRCode General",
+    "component": false,
+    "path": "/docs/components/qr-code#general"
+  },
+  {
+    "head": "QRCode",
+    "title": "QRCode Level and size",
+    "component": false,
+    "path": "/docs/components/qr-code#level-and-size"
+  },
+  {
+    "head": "QRCode",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/qr-code#apis"
+  },
+  {
+    "head": "QRCode",
+    "title": "QRCode Props",
+    "component": false,
+    "path": "/docs/components/qr-code#qrcode.props"
+  },
+  {
+    "head": "QRCode",
+    "title": "Colors and limits",
+    "component": false,
+    "path": "/docs/components/qr-code#colors-and-limits"
+  },
+  {
+    "head": "QRCode",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/qr-code#ref"
+  },
+  {
+    "head": "QRCode",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/qr-code#accessibility"
+  },
+  {
     "title": "QuarterPicker",
     "component": true,
     "path": "/docs/components/quarter-picker"
@@ -4843,6 +6078,47 @@
     "path": "/docs/components/radio#accessibility"
   },
   {
+    "title": "RangeSlider",
+    "component": true,
+    "path": "/docs/components/range-slider"
+  },
+  {
+    "head": "RangeSlider",
+    "title": "RangeSlider General",
+    "component": false,
+    "path": "/docs/components/range-slider#general"
+  },
+  {
+    "head": "RangeSlider",
+    "title": "RangeSlider Step and markers",
+    "component": false,
+    "path": "/docs/components/range-slider#step-and-markers"
+  },
+  {
+    "head": "RangeSlider",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/range-slider#apis"
+  },
+  {
+    "head": "RangeSlider",
+    "title": "RangeSlider Props",
+    "component": false,
+    "path": "/docs/components/range-slider#rangeslider.props"
+  },
+  {
+    "head": "RangeSlider",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/range-slider#ref"
+  },
+  {
+    "head": "RangeSlider",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/range-slider#accessibility"
+  },
+  {
     "title": "Rating",
     "component": true,
     "path": "/docs/components/rating"
@@ -4920,6 +6196,106 @@
     "path": "/docs/components/rating#accessibility"
   },
   {
+    "title": "Reasoning",
+    "component": true,
+    "path": "/docs/components/reasoning"
+  },
+  {
+    "head": "Reasoning",
+    "title": "Reasoning General",
+    "component": false,
+    "path": "/docs/components/reasoning#general"
+  },
+  {
+    "head": "Reasoning",
+    "title": "Reasoning While the model thinks",
+    "component": false,
+    "path": "/docs/components/reasoning#while-the-model-thinks"
+  },
+  {
+    "head": "Reasoning",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/reasoning#apis"
+  },
+  {
+    "head": "Reasoning",
+    "title": "Reasoning Props",
+    "component": false,
+    "path": "/docs/components/reasoning#reasoning.props"
+  },
+  {
+    "head": "Reasoning",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/reasoning#ref"
+  },
+  {
+    "head": "Reasoning",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/reasoning#accessibility"
+  },
+  {
+    "title": "RichTextEditor",
+    "component": true,
+    "path": "/docs/components/rich-text-editor"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "RichTextEditor General",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#general"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "RichTextEditor Controlled",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#controlled"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "RichTextEditor Controls",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#controls"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "RichTextEditor Disabled",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#disabled"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#apis"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "RichTextEditor Props",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#richtexteditor.props"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "HTML and safety",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#html-and-safety"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#ref"
+  },
+  {
+    "head": "RichTextEditor",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/rich-text-editor#accessibility"
+  },
+  {
     "title": "RollingNumber",
     "component": true,
     "path": "/docs/components/rolling-number"
@@ -4994,6 +6370,47 @@
     "title": "Ref",
     "component": false,
     "path": "/docs/components/row#ref"
+  },
+  {
+    "title": "ScrollShadow",
+    "component": true,
+    "path": "/docs/components/scroll-shadow"
+  },
+  {
+    "head": "ScrollShadow",
+    "title": "ScrollShadow Vertical",
+    "component": false,
+    "path": "/docs/components/scroll-shadow#vertical"
+  },
+  {
+    "head": "ScrollShadow",
+    "title": "ScrollShadow Horizontal",
+    "component": false,
+    "path": "/docs/components/scroll-shadow#horizontal"
+  },
+  {
+    "head": "ScrollShadow",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/scroll-shadow#apis"
+  },
+  {
+    "head": "ScrollShadow",
+    "title": "ScrollShadow Props",
+    "component": false,
+    "path": "/docs/components/scroll-shadow#scrollshadow.props"
+  },
+  {
+    "head": "ScrollShadow",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/scroll-shadow#ref"
+  },
+  {
+    "head": "ScrollShadow",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/scroll-shadow#accessibility"
   },
   {
     "title": "Section",
@@ -5219,6 +6636,59 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/select#accessibility"
+  },
+  {
+    "title": "Sidebar",
+    "component": true,
+    "path": "/docs/components/sidebar"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Sidebar General",
+    "component": false,
+    "path": "/docs/components/sidebar#general"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Sidebar With an AppShell",
+    "component": false,
+    "path": "/docs/components/sidebar#with-an-appshell"
+  },
+  {
+    "head": "Sidebar",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/sidebar#apis"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Sidebar Props",
+    "component": false,
+    "path": "/docs/components/sidebar#sidebar.props"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Sidebar.Section Props",
+    "component": false,
+    "path": "/docs/components/sidebar#sidebar.section.props"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Sidebar.Item Props",
+    "component": false,
+    "path": "/docs/components/sidebar#sidebar.item.props"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/sidebar#ref"
+  },
+  {
+    "head": "Sidebar",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/sidebar#accessibility"
   },
   {
     "title": "Slider",
@@ -5871,6 +7341,53 @@
     "path": "/docs/components/table#accessibility"
   },
   {
+    "title": "TableOfContents",
+    "component": true,
+    "path": "/docs/components/table-of-contents"
+  },
+  {
+    "head": "TableOfContents",
+    "title": "TableOfContents General",
+    "component": false,
+    "path": "/docs/components/table-of-contents#general"
+  },
+  {
+    "head": "TableOfContents",
+    "title": "TableOfContents Headings by hand",
+    "component": false,
+    "path": "/docs/components/table-of-contents#headings-by-hand"
+  },
+  {
+    "head": "TableOfContents",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/table-of-contents#apis"
+  },
+  {
+    "head": "TableOfContents",
+    "title": "TableOfContents Props",
+    "component": false,
+    "path": "/docs/components/table-of-contents#tableofcontents.props"
+  },
+  {
+    "head": "TableOfContents",
+    "title": "TableOfContentsHeading",
+    "component": false,
+    "path": "/docs/components/table-of-contents#tableofcontentsheading"
+  },
+  {
+    "head": "TableOfContents",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/table-of-contents#ref"
+  },
+  {
+    "head": "TableOfContents",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/table-of-contents#accessibility"
+  },
+  {
     "title": "Tabs",
     "component": true,
     "path": "/docs/components/tabs"
@@ -6084,6 +7601,53 @@
     "path": "/docs/components/tags-input#accessibility"
   },
   {
+    "title": "Terminal",
+    "component": true,
+    "path": "/docs/components/terminal"
+  },
+  {
+    "head": "Terminal",
+    "title": "Terminal General",
+    "component": false,
+    "path": "/docs/components/terminal#general"
+  },
+  {
+    "head": "Terminal",
+    "title": "Terminal Streaming",
+    "component": false,
+    "path": "/docs/components/terminal#streaming"
+  },
+  {
+    "head": "Terminal",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/terminal#apis"
+  },
+  {
+    "head": "Terminal",
+    "title": "Terminal Props",
+    "component": false,
+    "path": "/docs/components/terminal#terminal.props"
+  },
+  {
+    "head": "Terminal",
+    "title": "TerminalLine",
+    "component": false,
+    "path": "/docs/components/terminal#terminalline"
+  },
+  {
+    "head": "Terminal",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/terminal#ref"
+  },
+  {
+    "head": "Terminal",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/terminal#accessibility"
+  },
+  {
     "title": "Text",
     "component": true,
     "path": "/docs/components/text"
@@ -6242,6 +7806,82 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/textarea#accessibility"
+  },
+  {
+    "title": "TextShimmer",
+    "component": true,
+    "path": "/docs/components/text-shimmer"
+  },
+  {
+    "head": "TextShimmer",
+    "title": "TextShimmer General",
+    "component": false,
+    "path": "/docs/components/text-shimmer#general"
+  },
+  {
+    "head": "TextShimmer",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/text-shimmer#apis"
+  },
+  {
+    "head": "TextShimmer",
+    "title": "TextShimmer Props",
+    "component": false,
+    "path": "/docs/components/text-shimmer#textshimmer.props"
+  },
+  {
+    "head": "TextShimmer",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/text-shimmer#ref"
+  },
+  {
+    "head": "TextShimmer",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/text-shimmer#accessibility"
+  },
+  {
+    "title": "ThemeIcon",
+    "component": true,
+    "path": "/docs/components/theme-icon"
+  },
+  {
+    "head": "ThemeIcon",
+    "title": "ThemeIcon General",
+    "component": false,
+    "path": "/docs/components/theme-icon#general"
+  },
+  {
+    "head": "ThemeIcon",
+    "title": "ThemeIcon Variants",
+    "component": false,
+    "path": "/docs/components/theme-icon#variants"
+  },
+  {
+    "head": "ThemeIcon",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/theme-icon#apis"
+  },
+  {
+    "head": "ThemeIcon",
+    "title": "ThemeIcon Props",
+    "component": false,
+    "path": "/docs/components/theme-icon#themeicon.props"
+  },
+  {
+    "head": "ThemeIcon",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/theme-icon#ref"
+  },
+  {
+    "head": "ThemeIcon",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/theme-icon#accessibility"
   },
   {
     "title": "Timeline",
@@ -6484,6 +8124,53 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/toggle#accessibility"
+  },
+  {
+    "title": "ToggleGroup",
+    "component": true,
+    "path": "/docs/components/toggle-group"
+  },
+  {
+    "head": "ToggleGroup",
+    "title": "ToggleGroup General",
+    "component": false,
+    "path": "/docs/components/toggle-group#general"
+  },
+  {
+    "head": "ToggleGroup",
+    "title": "ToggleGroup Multiple",
+    "component": false,
+    "path": "/docs/components/toggle-group#multiple"
+  },
+  {
+    "head": "ToggleGroup",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/toggle-group#apis"
+  },
+  {
+    "head": "ToggleGroup",
+    "title": "ToggleGroup Props",
+    "component": false,
+    "path": "/docs/components/toggle-group#togglegroup.props"
+  },
+  {
+    "head": "ToggleGroup",
+    "title": "ToggleGroup.Item Props",
+    "component": false,
+    "path": "/docs/components/toggle-group#togglegroup.item.props"
+  },
+  {
+    "head": "ToggleGroup",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/toggle-group#ref"
+  },
+  {
+    "head": "ToggleGroup",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/toggle-group#accessibility"
   },
   {
     "title": "Tooltip",
@@ -6767,6 +8454,47 @@
     "title": "Accessibility",
     "component": false,
     "path": "/docs/components/treemap#accessibility"
+  },
+  {
+    "title": "TrendChip",
+    "component": true,
+    "path": "/docs/components/trend-chip"
+  },
+  {
+    "head": "TrendChip",
+    "title": "TrendChip General",
+    "component": false,
+    "path": "/docs/components/trend-chip#general"
+  },
+  {
+    "head": "TrendChip",
+    "title": "TrendChip With a Stat",
+    "component": false,
+    "path": "/docs/components/trend-chip#with-a-stat"
+  },
+  {
+    "head": "TrendChip",
+    "title": "APIs",
+    "component": false,
+    "path": "/docs/components/trend-chip#apis"
+  },
+  {
+    "head": "TrendChip",
+    "title": "TrendChip Props",
+    "component": false,
+    "path": "/docs/components/trend-chip#trendchip.props"
+  },
+  {
+    "head": "TrendChip",
+    "title": "Ref",
+    "component": false,
+    "path": "/docs/components/trend-chip#ref"
+  },
+  {
+    "head": "TrendChip",
+    "title": "Accessibility",
+    "component": false,
+    "path": "/docs/components/trend-chip#accessibility"
   },
   {
     "title": "WeekPicker",
@@ -8887,6 +10615,82 @@
     "path": "/docs/guide/agents-md#related-documentation"
   },
   {
+    "title": "DESIGN.md",
+    "component": true,
+    "path": "/docs/guide/design-md"
+  },
+  {
+    "head": "DESIGN.md",
+    "title": "Why a DESIGN.md",
+    "component": false,
+    "path": "/docs/guide/design-md#why-a-design.md"
+  },
+  {
+    "head": "DESIGN.md",
+    "title": "The file",
+    "component": false,
+    "path": "/docs/guide/design-md#the-file"
+  },
+  {
+    "head": "DESIGN.md",
+    "title": "Keep it in sync",
+    "component": false,
+    "path": "/docs/guide/design-md#keep-it-in-sync"
+  },
+  {
+    "head": "DESIGN.md",
+    "title": "Related documentation",
+    "component": false,
+    "path": "/docs/guide/design-md#related-documentation"
+  },
+  {
+    "title": "Theming for agents",
+    "component": true,
+    "path": "/docs/guide/theming-for-agents"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "What the agent needs",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#what-the-agent-needs"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "Create the theme",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#create-the-theme"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "Tell the agent about it",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#tell-the-agent-about-it"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "Let it read the tokens",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#let-it-read-the-tokens"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "A prompt that works",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#a-prompt-that-works"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "Check the result",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#check-the-result"
+  },
+  {
+    "head": "Theming for agents",
+    "title": "Related documentation",
+    "component": false,
+    "path": "/docs/guide/theming-for-agents#related-documentation"
+  },
+  {
     "title": "Example with Gatsby",
     "component": true,
     "path": "/docs/guide/bolio-ui-plus-gatsby"
@@ -9230,6 +11034,53 @@
     "path": "/docs/guide/customize-themes#themes-ap-is"
   },
   {
+    "title": "Dark mode",
+    "component": true,
+    "path": "/docs/guide/dark-mode"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Dark mode Both themes",
+    "component": false,
+    "path": "/docs/guide/dark-mode#both-themes"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Turn it on",
+    "component": false,
+    "path": "/docs/guide/dark-mode#turn-it-on"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Follow the system",
+    "component": false,
+    "path": "/docs/guide/dark-mode#follow-the-system"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Remember the choice",
+    "component": false,
+    "path": "/docs/guide/dark-mode#remember-the-choice"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Open with no flash",
+    "component": false,
+    "path": "/docs/guide/dark-mode#open-with-no-flash"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Colors that work in both",
+    "component": false,
+    "path": "/docs/guide/dark-mode#colors-that-work-in-both"
+  },
+  {
+    "head": "Dark mode",
+    "title": "Related documentation",
+    "component": false,
+    "path": "/docs/guide/dark-mode#related-documentation"
+  },
+  {
     "title": "Default Theme",
     "component": true,
     "path": "/docs/guide/default-theme"
@@ -9504,6 +11355,204 @@
     "path": "/docs/guide/account-pages-example#check-that-two-passwords-match"
   },
   {
+    "title": "Pricing page example",
+    "component": true,
+    "path": "/docs/guide/pricing-page-example"
+  },
+  {
+    "head": "Pricing page example",
+    "title": "Get the example",
+    "component": false,
+    "path": "/docs/guide/pricing-page-example#get-the-example"
+  },
+  {
+    "head": "Pricing page example",
+    "title": "Switch between monthly and yearly",
+    "component": false,
+    "path": "/docs/guide/pricing-page-example#switch-between-monthly-and-yearly"
+  },
+  {
+    "head": "Pricing page example",
+    "title": "Highlight the recommended plan",
+    "component": false,
+    "path": "/docs/guide/pricing-page-example#highlight-the-recommended-plan"
+  },
+  {
+    "head": "Pricing page example",
+    "title": "Say what happens after the click",
+    "component": false,
+    "path": "/docs/guide/pricing-page-example#say-what-happens-after-the-click"
+  },
+  {
+    "head": "Pricing page example",
+    "title": "Answer the questions in a list",
+    "component": false,
+    "path": "/docs/guide/pricing-page-example#answer-the-questions-in-a-list"
+  },
+  {
+    "title": "Mail example",
+    "component": true,
+    "path": "/docs/guide/mail-example"
+  },
+  {
+    "head": "Mail example",
+    "title": "Get the example",
+    "component": false,
+    "path": "/docs/guide/mail-example#get-the-example"
+  },
+  {
+    "head": "Mail example",
+    "title": "Lay out the app shell",
+    "component": false,
+    "path": "/docs/guide/mail-example#lay-out-the-app-shell"
+  },
+  {
+    "head": "Mail example",
+    "title": "Act on the selected messages",
+    "component": false,
+    "path": "/docs/guide/mail-example#act-on-the-selected-messages"
+  },
+  {
+    "title": "Chat example",
+    "component": true,
+    "path": "/docs/guide/chat-example"
+  },
+  {
+    "head": "Chat example",
+    "title": "Get the example",
+    "component": false,
+    "path": "/docs/guide/chat-example#get-the-example"
+  },
+  {
+    "head": "Chat example",
+    "title": "Follow new messages",
+    "component": false,
+    "path": "/docs/guide/chat-example#follow-new-messages"
+  },
+  {
+    "head": "Chat example",
+    "title": "Stop a reply",
+    "component": false,
+    "path": "/docs/guide/chat-example#stop-a-reply"
+  },
+  {
+    "title": "CRM example",
+    "component": true,
+    "path": "/docs/guide/crm-example"
+  },
+  {
+    "head": "CRM example",
+    "title": "Get the example",
+    "component": false,
+    "path": "/docs/guide/crm-example#get-the-example"
+  },
+  {
+    "head": "CRM example",
+    "title": "Show the trend on a stat",
+    "component": false,
+    "path": "/docs/guide/crm-example#show-the-trend-on-a-stat"
+  },
+  {
+    "head": "CRM example",
+    "title": "Move deals between stages",
+    "component": false,
+    "path": "/docs/guide/crm-example#move-deals-between-stages"
+  },
+  {
+    "head": "CRM example",
+    "title": "Select contacts in the grid",
+    "component": false,
+    "path": "/docs/guide/crm-example#select-contacts-in-the-grid"
+  },
+  {
+    "title": "Finances example",
+    "component": true,
+    "path": "/docs/guide/finances-example"
+  },
+  {
+    "head": "Finances example",
+    "title": "Get the example",
+    "component": false,
+    "path": "/docs/guide/finances-example#get-the-example"
+  },
+  {
+    "head": "Finances example",
+    "title": "Add recharts for the charts",
+    "component": false,
+    "path": "/docs/guide/finances-example#add-recharts-for-the-charts"
+  },
+  {
+    "head": "Finances example",
+    "title": "Filter the transactions",
+    "component": false,
+    "path": "/docs/guide/finances-example#filter-the-transactions"
+  },
+  {
+    "title": "Blocks",
+    "component": true,
+    "path": "/docs/guide/blocks"
+  },
+  {
+    "head": "Blocks",
+    "title": "Sign in",
+    "component": false,
+    "path": "/docs/guide/blocks#sign-in"
+  },
+  {
+    "head": "Blocks",
+    "title": "Sign in block",
+    "component": false,
+    "path": "/docs/guide/blocks#sign-in-block"
+  },
+  {
+    "head": "Blocks",
+    "title": "Sign up",
+    "component": false,
+    "path": "/docs/guide/blocks#sign-up"
+  },
+  {
+    "head": "Blocks",
+    "title": "Sign up block",
+    "component": false,
+    "path": "/docs/guide/blocks#sign-up-block"
+  },
+  {
+    "head": "Blocks",
+    "title": "Sidebar layout",
+    "component": false,
+    "path": "/docs/guide/blocks#sidebar-layout"
+  },
+  {
+    "head": "Blocks",
+    "title": "Sidebar layout block",
+    "component": false,
+    "path": "/docs/guide/blocks#sidebar-layout-block"
+  },
+  {
+    "head": "Blocks",
+    "title": "Mail",
+    "component": false,
+    "path": "/docs/guide/blocks#mail"
+  },
+  {
+    "head": "Blocks",
+    "title": "Mail block",
+    "component": false,
+    "path": "/docs/guide/blocks#mail-block"
+  },
+  {
+    "head": "Blocks",
+    "title": "Chat",
+    "component": false,
+    "path": "/docs/guide/blocks#chat"
+  },
+  {
+    "head": "Blocks",
+    "title": "Chat block",
+    "component": false,
+    "path": "/docs/guide/blocks#chat-block"
+  },
+  {
     "title": "Form recipes",
     "component": true,
     "path": "/docs/guide/form-recipes"
@@ -9543,6 +11592,117 @@
     "title": "Edit a record that loads later",
     "component": false,
     "path": "/docs/guide/form-recipes#edit-a-record-that-loads-later"
+  },
+  {
+    "title": "Form libraries",
+    "component": true,
+    "path": "/docs/guide/form-libraries"
+  },
+  {
+    "head": "Form libraries",
+    "title": "Two hooks with the same name",
+    "component": false,
+    "path": "/docs/guide/form-libraries#two-hooks-with-the-same-name"
+  },
+  {
+    "head": "Form libraries",
+    "title": "React Hook Form with text fields",
+    "component": false,
+    "path": "/docs/guide/form-libraries#react-hook-form-with-text-fields"
+  },
+  {
+    "head": "Form libraries",
+    "title": "React Hook Form with selects, checkboxes and toggles",
+    "component": false,
+    "path": "/docs/guide/form-libraries#react-hook-form-with-selects-checkboxes-and-toggles"
+  },
+  {
+    "head": "Form libraries",
+    "title": "TanStack Form",
+    "component": false,
+    "path": "/docs/guide/form-libraries#tanstack-form"
+  },
+  {
+    "head": "Form libraries",
+    "title": "Which one to pick",
+    "component": false,
+    "path": "/docs/guide/form-libraries#which-one-to-pick"
+  },
+  {
+    "title": "Animation",
+    "component": true,
+    "path": "/docs/guide/animation"
+  },
+  {
+    "head": "Animation",
+    "title": "What moves on its own",
+    "component": false,
+    "path": "/docs/guide/animation#what-moves-on-its-own"
+  },
+  {
+    "head": "Animation",
+    "title": "Reduced motion",
+    "component": false,
+    "path": "/docs/guide/animation#reduced-motion"
+  },
+  {
+    "head": "Animation",
+    "title": "Open and close a block",
+    "component": false,
+    "path": "/docs/guide/animation#open-and-close-a-block"
+  },
+  {
+    "head": "Animation",
+    "title": "Show a block when it scrolls into view",
+    "component": false,
+    "path": "/docs/guide/animation#show-a-block-when-it-scrolls-into-view"
+  },
+  {
+    "head": "Animation",
+    "title": "With a motion library",
+    "component": false,
+    "path": "/docs/guide/animation#with-a-motion-library"
+  },
+  {
+    "head": "Animation",
+    "title": "Good motion",
+    "component": false,
+    "path": "/docs/guide/animation#good-motion"
+  },
+  {
+    "title": "Composition",
+    "component": true,
+    "path": "/docs/guide/composition"
+  },
+  {
+    "head": "Composition",
+    "title": "Compound components",
+    "component": false,
+    "path": "/docs/guide/composition#compound-components"
+  },
+  {
+    "head": "Composition",
+    "title": "Render props",
+    "component": false,
+    "path": "/docs/guide/composition#render-props"
+  },
+  {
+    "head": "Composition",
+    "title": "Your own components",
+    "component": false,
+    "path": "/docs/guide/composition#your-own-components"
+  },
+  {
+    "head": "Composition",
+    "title": "Fields with a label and an error",
+    "component": false,
+    "path": "/docs/guide/composition#fields-with-a-label-and-an-error"
+  },
+  {
+    "head": "Composition",
+    "title": "Refs",
+    "component": false,
+    "path": "/docs/guide/composition#refs"
   },
   {
     "title": "Page structure",
@@ -9627,6 +11787,71 @@
     "path": "/docs/guide/scale-and-spacing#scaleprops"
   },
   {
+    "title": "Design principles",
+    "component": true,
+    "path": "/docs/guide/design-principles"
+  },
+  {
+    "head": "Design principles",
+    "title": "Calm by default",
+    "component": false,
+    "path": "/docs/guide/design-principles#calm-by-default"
+  },
+  {
+    "head": "Design principles",
+    "title": "One accent per view",
+    "component": false,
+    "path": "/docs/guide/design-principles#one-accent-per-view"
+  },
+  {
+    "head": "Design principles",
+    "title": "Accessible from the start",
+    "component": false,
+    "path": "/docs/guide/design-principles#accessible-from-the-start"
+  },
+  {
+    "head": "Design principles",
+    "title": "Keyboard first",
+    "component": false,
+    "path": "/docs/guide/design-principles#keyboard-first"
+  },
+  {
+    "head": "Design principles",
+    "title": "Motion with a purpose",
+    "component": false,
+    "path": "/docs/guide/design-principles#motion-with-a-purpose"
+  },
+  {
+    "head": "Design principles",
+    "title": "Native first",
+    "component": false,
+    "path": "/docs/guide/design-principles#native-first"
+  },
+  {
+    "head": "Design principles",
+    "title": "One way to size things",
+    "component": false,
+    "path": "/docs/guide/design-principles#one-way-to-size-things"
+  },
+  {
+    "head": "Design principles",
+    "title": "Themes over overrides",
+    "component": false,
+    "path": "/docs/guide/design-principles#themes-over-overrides"
+  },
+  {
+    "head": "Design principles",
+    "title": "Controlled or not",
+    "component": false,
+    "path": "/docs/guide/design-principles#controlled-or-not"
+  },
+  {
+    "head": "Design principles",
+    "title": "Both directions",
+    "component": false,
+    "path": "/docs/guide/design-principles#both-directions"
+  },
+  {
     "title": "Refs and accessibility",
     "component": true,
     "path": "/docs/guide/refs-and-accessibility"
@@ -9677,6 +11902,35 @@
     "title": "In your own components",
     "component": false,
     "path": "/docs/guide/controlled-and-uncontrolled#in-your-own-components"
+  },
+  {
+    "title": "Right to left",
+    "component": true,
+    "path": "/docs/guide/right-to-left"
+  },
+  {
+    "head": "Right to left",
+    "title": "Turn it on",
+    "component": false,
+    "path": "/docs/guide/right-to-left#turn-it-on"
+  },
+  {
+    "head": "Right to left",
+    "title": "What follows the direction",
+    "component": false,
+    "path": "/docs/guide/right-to-left#what-follows-the-direction"
+  },
+  {
+    "head": "Right to left",
+    "title": "What stays physical",
+    "component": false,
+    "path": "/docs/guide/right-to-left#what-stays-physical"
+  },
+  {
+    "head": "Right to left",
+    "title": "Not mirrored yet",
+    "component": false,
+    "path": "/docs/guide/right-to-left#not-mirrored-yet"
   },
   {
     "title": "Affix",
@@ -10061,9 +12315,27 @@
   },
   {
     "head": "Schedule",
-    "title": "Schedule Create and open events",
+    "title": "Schedule Recurring events",
     "component": false,
-    "path": "/docs/components/schedule#create-and-open-events"
+    "path": "/docs/components/schedule#recurring-events"
+  },
+  {
+    "head": "Schedule",
+    "title": "Schedule Resources",
+    "component": false,
+    "path": "/docs/components/schedule#resources"
+  },
+  {
+    "head": "Schedule",
+    "title": "Schedule Create events",
+    "component": false,
+    "path": "/docs/components/schedule#create-events"
+  },
+  {
+    "head": "Schedule",
+    "title": "Schedule Open events and slots",
+    "component": false,
+    "path": "/docs/components/schedule#open-events-and-slots"
   },
   {
     "head": "Schedule",
@@ -10085,9 +12357,27 @@
   },
   {
     "head": "Schedule",
+    "title": "ScheduleRecurrence",
+    "component": false,
+    "path": "/docs/components/schedule#schedulerecurrence"
+  },
+  {
+    "head": "Schedule",
+    "title": "ScheduleResource",
+    "component": false,
+    "path": "/docs/components/schedule#scheduleresource"
+  },
+  {
+    "head": "Schedule",
     "title": "ScheduleLabels",
     "component": false,
     "path": "/docs/components/schedule#schedulelabels"
+  },
+  {
+    "head": "Schedule",
+    "title": "ScheduleNewEvent",
+    "component": false,
+    "path": "/docs/components/schedule#schedulenewevent"
   },
   {
     "head": "Schedule",

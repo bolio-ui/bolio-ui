@@ -1,0 +1,53 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ChatSource, ChatMessage } from 'core'
+
+export const meta = {
+  title: 'ChatSource',
+  description: 'A link to a source an answer cites, with the number of the citation.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 163
+}
+
+## ChatSource
+
+A link to a page that an answer cites. It shows the number of the citation and the title, or the site when there is no title, and opens in a new tab.
+
+<Playground
+  desc="Put the sources at the end of an answer."
+  scope={{ ChatSource, ChatMessage }}
+  code={`
+<ChatMessage>
+  The Team plan starts at two seats and costs $12 per seat a month.
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+    <ChatSource index={1} href="https://example.com/pricing" title="Pricing" />
+    <ChatSource index={2} href="https://www.example.org/docs/seats" />
+  </div>
+</ChatMessage>
+`}
+/>
+
+<Attributes edit="/content/docs/components/chat-source.mdx">
+<Attributes.Title>ChatSource.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **href** | the address of the source | `string` | - | - |
+| **title** | the name of the page | `ReactNode` | - | the site of `href` |
+| **index** | the number of the citation | `number` | - | - |
+| **target** | where the link opens | `string` | - | `'_blank'` |
+| ... | native props of `a` | `AnchorHTMLAttributes` | - | - |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `a`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • It is a real link, so it works with the keyboard and the context menu.
+- • A link that opens a new tab gets `rel="noopener noreferrer"`.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

@@ -24,9 +24,10 @@
   box-sizing: border-box;
   width: 100%;
   height: var(--file-input-height);
-  padding: 0 2.25em 0 0.875em;
+  padding-block: 0 0;
+  padding-inline: 0.875em 2.25em;
   font: inherit;
-  text-align: left;
+  text-align: start;
   color: var(--file-input-color);
   background-color: var(--file-input-bg);
   border: 1px solid var(--file-input-border);
@@ -66,7 +67,7 @@
 .clear {
   position: absolute;
   top: 50%;
-  right: 0.5em;
+  inset-inline-end: 0.5em;
   display: flex;
   align-items: center;
   justify-content: center;

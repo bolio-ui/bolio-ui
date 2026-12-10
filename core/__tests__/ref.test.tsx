@@ -4,17 +4,56 @@ import * as Bolio from '..'
 import type { AnyElement } from '../utils/types'
 
 const {
+  ActionBar,
   Affix,
   Alert,
+  AlphaSlider,
   AngleSlider,
+  ApprovalCard,
+  AspectRatio,
   BolioUIProvider,
   Autocomplete,
   Avatar,
   Badge,
   BarsList,
   BulletChart,
+  ChatAttachment,
+  ChatConversation,
+  ChatListView,
+  ChatMessage,
+  ChatSource,
+  ChatTool,
+  ColorArea,
+  ColorSwatchPicker,
+  CompareSlider,
+  DataGrid,
+  EmojiReactionButton,
+  Field,
+  FileButton,
+  HueSlider,
+  JsonInput,
+  Kanban,
+  MaskInput,
   MatrixChart,
+  Menubar,
+  NativeSelect,
+  Navbar,
+  NavigationMenu,
+  PromptInput,
+  PromptSuggestion,
+  QRCode,
+  RangeSlider,
+  Reasoning,
+  RichTextEditor,
+  ScrollShadow,
+  Sidebar,
   SunburstChart,
+  TableOfContents,
+  Terminal,
+  TextShimmer,
+  ThemeIcon,
+  ToggleGroup,
+  TrendChip,
   WaffleChart,
   GaugeChart,
   Heatmap,
@@ -526,6 +565,148 @@ const cases: Array<[string, (ref: Ref) => React.ReactElement, string?]> = [
   ['AngleSlider', (ref) => <AngleSlider ref={ref} aria-label="Angle" />],
   ['Affix', (ref) => <Affix ref={ref}>Pinned</Affix>],
   ['Burger', (ref) => <Burger ref={ref} label="Open menu" />, 'BUTTON'],
+  ['AspectRatio', (ref) => <AspectRatio ref={ref}>Frame</AspectRatio>],
+  [
+    'Field',
+    (ref) => (
+      <Field ref={ref} label="Email">
+        <Input />
+      </Field>
+    )
+  ],
+  ['FileButton', (ref) => <FileButton ref={ref}>Upload</FileButton>, 'BUTTON'],
+  [
+    'NativeSelect',
+    (ref) => (
+      <NativeSelect ref={ref} aria-label="Country">
+        <option value="br">Brazil</option>
+      </NativeSelect>
+    ),
+    'SELECT'
+  ],
+  ['RangeSlider', (ref) => <RangeSlider ref={ref} />],
+  ['ScrollShadow', (ref) => <ScrollShadow ref={ref}>Content</ScrollShadow>],
+  ['ThemeIcon', (ref) => <ThemeIcon ref={ref}>A</ThemeIcon>, 'SPAN'],
+  [
+    'CompareSlider',
+    (ref) => (
+      <CompareSlider
+        ref={ref}
+        before={<div>Before</div>}
+        after={<div>After</div>}
+      />
+    )
+  ],
+  [
+    'Menubar',
+    (ref) => (
+      <Menubar ref={ref}>
+        <Menubar.Menu label="File">x</Menubar.Menu>
+      </Menubar>
+    )
+  ],
+  [
+    'NavigationMenu',
+    (ref) => (
+      <NavigationMenu ref={ref} aria-label="Main">
+        <NavigationMenu.Item label="Docs" href="#" />
+      </NavigationMenu>
+    ),
+    'NAV'
+  ],
+  ['ChatMessage', (ref) => <ChatMessage ref={ref}>Hello</ChatMessage>],
+  ['PromptInput', (ref) => <PromptInput ref={ref} />, 'FORM'],
+  [
+    'DataGrid',
+    (ref) => (
+      <DataGrid
+        ref={ref}
+        data={[{ name: 'Ada' }]}
+        columns={[{ prop: 'name', label: 'Name' }]}
+      />
+    )
+  ],
+  [
+    'Kanban',
+    (ref) => (
+      <Kanban
+        ref={ref}
+        initialValue={[{ id: 'a', title: 'To do', cards: [] }]}
+      />
+    )
+  ],
+  ['RichTextEditor', (ref) => <RichTextEditor ref={ref} />],
+  [
+    'ToggleGroup',
+    (ref) => (
+      <ToggleGroup ref={ref} aria-label="Style">
+        <ToggleGroup.Item value="bold">Bold</ToggleGroup.Item>
+      </ToggleGroup>
+    )
+  ],
+  [
+    'MaskInput',
+    (ref) => <MaskInput ref={ref} aria-label="Phone" mask="###" />,
+    'INPUT'
+  ],
+  ['JsonInput', (ref) => <JsonInput ref={ref} aria-label="Data" />, 'TEXTAREA'],
+  ['QRCode', (ref) => <QRCode ref={ref} value="Hello" />, 'svg'],
+  [
+    'TableOfContents',
+    (ref) => (
+      <TableOfContents
+        ref={ref}
+        headings={[{ id: 'a', label: 'Install', level: 2 }]}
+      />
+    ),
+    'NAV'
+  ],
+  ['ColorArea', (ref) => <ColorArea ref={ref} />],
+  ['HueSlider', (ref) => <HueSlider ref={ref} />, 'INPUT'],
+  ['AlphaSlider', (ref) => <AlphaSlider ref={ref} />, 'INPUT'],
+  [
+    'ColorSwatchPicker',
+    (ref) => (
+      <ColorSwatchPicker ref={ref} aria-label="Color" colors={['#0070f3']} />
+    )
+  ],
+  ['Reasoning', (ref) => <Reasoning ref={ref}>Text</Reasoning>],
+  ['Terminal', (ref) => <Terminal ref={ref} lines={[{ text: 'Done' }]} />],
+  ['ApprovalCard', (ref) => <ApprovalCard ref={ref} title="Send" />],
+  ['ChatAttachment', (ref) => <ChatAttachment ref={ref} name="report.pdf" />],
+  [
+    'ChatConversation',
+    (ref) => (
+      <ChatConversation ref={ref}>
+        <p>Hello</p>
+      </ChatConversation>
+    )
+  ],
+  ['ChatListView', (ref) => <ChatListView ref={ref} items={[]} />, 'NAV'],
+  [
+    'ChatSource',
+    (ref) => <ChatSource ref={ref} href="https://example.com" />,
+    'A'
+  ],
+  ['ChatTool', (ref) => <ChatTool ref={ref} name="search" />],
+  [
+    'PromptSuggestion',
+    (ref) => <PromptSuggestion ref={ref} suggestions={['Summarize']} />
+  ],
+  [
+    'TextShimmer',
+    (ref) => <TextShimmer ref={ref}>Thinking</TextShimmer>,
+    'SPAN'
+  ],
+  ['ActionBar', (ref) => <ActionBar ref={ref} count={1} fixed={false} />],
+  [
+    'EmojiReactionButton',
+    (ref) => <EmojiReactionButton ref={ref} emoji="👍" label="Thumbs up" />,
+    'BUTTON'
+  ],
+  ['TrendChip', (ref) => <TrendChip ref={ref} value={3} />, 'SPAN'],
+  ['Navbar', (ref) => <Navbar ref={ref} brand="Acme" />, 'HEADER'],
+  ['Sidebar', (ref) => <Sidebar ref={ref} />, 'NAV'],
   ['Alert', (ref) => <Alert ref={ref}>Your trial ends soon.</Alert>],
   ['Chip', (ref) => <Chip ref={ref}>React</Chip>, 'INPUT'],
   [
@@ -574,9 +755,15 @@ describe('ref: every component forwards it to a DOM element', () => {
         })
       )
     } else {
-      // Sparkline and Heatmap are svg, every other component is an HTML element
+      // Sparkline, Heatmap and QRCode are svg, every other component is an HTML element
       expect(ref.current).toBeInstanceOf(
-        ['Sparkline', 'Heatmap', 'MatrixChart', 'SunburstChart'].includes(name)
+        [
+          'Sparkline',
+          'Heatmap',
+          'MatrixChart',
+          'SunburstChart',
+          'QRCode'
+        ].includes(name)
           ? SVGElement
           : HTMLElement
       )

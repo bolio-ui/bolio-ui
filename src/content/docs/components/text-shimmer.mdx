@@ -1,0 +1,48 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { TextShimmer } from 'core'
+
+export const meta = {
+  title: 'TextShimmer',
+  description: 'Text with a light that sweeps over it, for work in progress.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 166
+}
+
+## TextShimmer
+
+Text with a light that sweeps over it. Use it for a short state while something works, such as "Searching the docs".
+
+<Playground
+  desc="`duration` is the seconds of one sweep."
+  scope={{ TextShimmer }}
+  code={`
+<>
+  <TextShimmer>Searching the docs</TextShimmer>
+  <br />
+  <TextShimmer duration={4} font={1.25}>Writing the report</TextShimmer>
+</>
+`}
+/>
+
+<Attributes edit="/content/docs/components/text-shimmer.mdx">
+<Attributes.Title>TextShimmer.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **duration** | seconds of one sweep | `number` | - | `2` |
+| ... | native props of `span` | `HTMLAttributes` | - | - |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `span`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The text stays plain text for screen readers.
+- • With reduced motion on, the light stops and the text shows in the muted color.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

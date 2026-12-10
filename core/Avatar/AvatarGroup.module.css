@@ -4,11 +4,11 @@
 }
 
 .avatarGroup :global(.avatar) {
-  margin-left: var(--avatar-group-overlap);
+  margin-inline-start: var(--avatar-group-overlap);
 }
 
 .count {
   display: inline-flex;
   align-items: center;
-  padding-left: 5.5px;
+  padding-inline-start: 5.5px;
 }

@@ -9,6 +9,7 @@ import React, {
 import Modal from '../Modal'
 import type { ModalProps } from '../Modal'
 import type { ModalActionProps } from '../Modal'
+import styles from './ModalsProvider.module.css'
 
 type FrameProps = Omit<ModalProps, 'visible' | 'children' | 'title'>
 
@@ -45,7 +46,12 @@ interface Item {
   id: string
   kind: 'content' | 'confirm'
   options: OpenModalOptions & ConfirmModalOptions
+  // closed, kept until the fade out ends
+  closing?: boolean
 }
+
+// the leave time of the backdrop, its transition and its clear time
+const LEAVE_MS = 400
 
 const ModalsContext = createContext<ModalsApi | null>(null)
 
@@ -71,6 +77,26 @@ const ModalsProvider: React.FC<ModalsProviderProps> = ({
     return id
   }, [])
 
+  // A closed modal stays a moment with visible off, so its backdrop fades out
+  // instead of disappearing at once
+  const leave = useCallback((match: (item: Item) => boolean) => {
+    const ids: string[] = []
+    setItems((list) =>
+      list.map((item) => {
+        if (item.closing || !match(item)) return item
+        ids.push(item.id)
+        return { ...item, closing: true }
+      })
+    )
+    setTimeout(
+      () =>
+        setItems((list) =>
+          list.filter((item) => !(item.closing && ids.includes(item.id)))
+        ),
+      LEAVE_MS
+    )
+  }, [])
+
   const api = useMemo<ModalsApi>(
     () => ({
       open: (options) => add('content', options),
@@ -83,16 +109,26 @@ const ModalsProvider: React.FC<ModalsProviderProps> = ({
               : item
           )
         ),
-      close: (id) => setItems((last) => last.filter((item) => item.id !== id)),
-      closeAll: () => setItems([])
+      close: (id) => leave((item) => item.id === id),
+      closeAll: () => leave(() => true)
     }),
-    [add]
+    [add, leave]
   )
+
+  const open = items.filter((item) => !item.closing)
+  const last = open[open.length - 1]
 
   return (
     <ModalsContext.Provider value={api}>
       {children}
-      {items.map(({ id, kind, options }) => {
+      {items.map(({ id, kind, options, closing }, index) => {
+        // only the last open modal shows; the ones under it wait hidden, so
+        // the backdrops do not pile up and a step replaces the one before.
+        // A closed one fades out only when nothing open stays under it.
+        const top = closing
+          ? !last && index === items.length - 1
+          : last.id === id
+        const over = open.indexOf(items[index]) > 0
         const {
           title,
           subtitle,
@@ -119,7 +155,18 @@ const ModalsProvider: React.FC<ModalsProviderProps> = ({
           <Modal
             key={id}
             {...frame}
-            visible
+            visible={!closing}
+            backdropClassName={
+              top
+                ? frame.backdropClassName
+                : `${styles.waiting} ${frame.backdropClassName ?? ''}`
+            }
+            // a modal opened over another keeps the page dark, with no fade
+            layerClassName={
+              top && over
+                ? `${styles.instant} ${frame.layerClassName ?? ''}`
+                : frame.layerClassName
+            }
             role={kind === 'confirm' ? 'alertdialog' : frame.role}
             // closed by the user, with Escape, the backdrop or an action
             onClose={() => {
@@ -130,28 +177,30 @@ const ModalsProvider: React.FC<ModalsProviderProps> = ({
             {title && <Modal.Title>{title}</Modal.Title>}
             {subtitle && <Modal.Subtitle>{subtitle}</Modal.Subtitle>}
             {content !== undefined && <Modal.Content>{content}</Modal.Content>}
+            {/* Modal finds its actions among its direct children, so they
+                are not wrapped in a fragment */}
             {kind === 'confirm' && (
-              <>
-                <Modal.Action
-                  passive
-                  {...cancelProps}
-                  onClick={() => {
-                    if (onCancel) onCancel()
-                    if (closeOnCancel) api.close(id)
-                  }}
-                >
-                  {text.cancel}
-                </Modal.Action>
-                <Modal.Action
-                  {...confirmProps}
-                  onClick={() => {
-                    if (onConfirm) onConfirm()
-                    if (closeOnConfirm) api.close(id)
-                  }}
-                >
-                  {text.confirm}
-                </Modal.Action>
-              </>
+              <Modal.Action
+                passive
+                {...cancelProps}
+                onClick={() => {
+                  if (onCancel) onCancel()
+                  if (closeOnCancel) api.close(id)
+                }}
+              >
+                {text.cancel}
+              </Modal.Action>
+            )}
+            {kind === 'confirm' && (
+              <Modal.Action
+                {...confirmProps}
+                onClick={() => {
+                  if (onConfirm) onConfirm()
+                  if (closeOnConfirm) api.close(id)
+                }}
+              >
+                {text.confirm}
+              </Modal.Action>
             )}
           </Modal>
         )

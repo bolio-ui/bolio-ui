@@ -1,0 +1,88 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { CompareSlider, Text } from 'core'
+
+export const meta = {
+  title: 'CompareSlider',
+  description: 'Two pictures on top of each other, with a divider to reveal one or the other.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 141
+}
+
+## CompareSlider
+
+Two pictures on top of each other, with a divider to reveal one or the other. Drag the divider, or focus it and use the arrows.
+
+<Playground
+  desc="The size is the one of the `after` content, and `before` is cut to the same box."
+  scope={{ CompareSlider }}
+  code={`
+<CompareSlider
+  before={<img src="https://bolio-ui.com/logo-white.jpg" alt="Original" />}
+  after={
+    <img
+      src="https://bolio-ui.com/logo-white.jpg"
+      alt="Gray"
+      style={{ filter: 'grayscale(1)' }}
+    />
+  }
+/>
+`}
+/>
+
+<Playground
+  title="Controlled"
+  desc="Read and set the position, from 0 to 100."
+  scope={{ CompareSlider, Text }}
+  code={`
+() => {
+  const [position, setPosition] = React.useState(30)
+  return (
+    <>
+      <CompareSlider
+        value={position}
+        onChange={setPosition}
+        before={<img src="https://bolio-ui.com/logo-white.jpg" alt="Original" />}
+        after={
+          <img
+            src="https://bolio-ui.com/logo-white.jpg"
+            alt="Gray"
+            style={{ filter: 'grayscale(1)' }}
+          />
+        }
+      />
+      <Text p b>{position}% of the first picture</Text>
+    </>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/compare-slider.mdx">
+<Attributes.Title>CompareSlider.Props</Attributes.Title>
+
+| Attribute        | Description                                   | Type                      | Accepted values          | Default        |
+| ---------------- | --------------------------------------------- | ------------------------- | ------------------------ | -------------- |
+| **before**       | shown on the left of the divider              | `ReactNode`               | -                        | -              |
+| **after**        | shown on the right, and sets the size         | `ReactNode`               | -                        | -              |
+| **value**        | position of the divider, to control it        | `number`                  | `0` to `100`             | -              |
+| **initialValue** | position to start with                        | `number`                  | `0` to `100`             | `50`           |
+| **onChange**     | called when the divider moves                 | `(value: number) => void` | -                        | -              |
+| **step**         | distance of an arrow key                      | `number`                  | -                        | `5`            |
+| **label**        | accessible name of the divider                | `string`                  | -                        | `'Comparison'` |
+| ...              | native props of `div`                         | `HTMLAttributes`          | `'id', 'className', ...` | -              |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the box, a `div`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The divider is a `slider` with `aria-valuemin`, `aria-valuemax` and `aria-valuenow`.
+- • Arrows move it by `step`, Page Up and Page Down by two steps, and Home and End go to the limits.
+- • The sides are the left and the right of the pictures, so a right to left page does not flip them.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

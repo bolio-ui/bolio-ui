@@ -1,0 +1,84 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ColorArea, HueSlider, AlphaSlider, ColorSwatch, Text } from 'core'
+
+export const meta = {
+  title: 'ColorArea',
+  description: 'The square of saturation and brightness of a color picker, on its own, to build your own picker.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 152
+}
+
+## ColorArea
+
+The square of saturation and brightness of <a href="/docs/components/color-picker">ColorPicker</a>, on its own. Combine it with <a href="/docs/components/hue-slider">HueSlider</a>, <a href="/docs/components/alpha-slider">AlphaSlider</a> and <a href="/docs/components/color-swatch-picker">ColorSwatchPicker</a> to build a picker with another layout.
+
+<Playground
+  desc="Drag the thumb, or focus it and use the arrow keys. Shift moves in bigger steps."
+  scope={{ ColorArea }}
+  code={`
+<ColorArea initialValue="#0070f3" />
+`}
+/>
+
+<Playground
+  title="With a hue slider"
+  desc="Keep the hue in its own state and pass it in `hue`. A gray has no hue, so the hex code alone would lose it."
+  scope={{ ColorArea, HueSlider, AlphaSlider, ColorSwatch, Text }}
+  code={`
+() => {
+  const [color, setColor] = React.useState('#0070f3')
+  const [hue, setHue] = React.useState(212)
+  const [alpha, setAlpha] = React.useState(1)
+  const change = (next) => {
+    setHue(next)
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16) / 255)
+    const max = Math.max(r, g, b)
+    const s = max ? (max - Math.min(r, g, b)) / max : 0
+    const f = (n) => {
+      const k = (n + next / 60) % 6
+      return Math.round((max - max * s * Math.max(0, Math.min(k, 4 - k, 1))) * 255)
+        .toString(16)
+        .padStart(2, '0')
+    }
+    setColor('#' + f(5) + f(3) + f(1))
+  }
+  return (
+    <div style={{ display: 'grid', gap: 12, width: 240 }}>
+      <ColorArea value={color} hue={hue} onChange={setColor} width="100%" />
+      <HueSlider value={hue} onChange={change} width="100%" />
+      <AlphaSlider value={alpha} color={color} onChange={setAlpha} width="100%" />
+      <Text small my={0}>
+        <ColorSwatch color={color} square /> {color}, {Math.round(alpha * 100)}%
+      </Text>
+    </div>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/color-area.mdx">
+<Attributes.Title>ColorArea.Props</Attributes.Title>
+
+| Attribute        | Description                                    | Type                    | Accepted values | Default                       |
+| ---------------- | ---------------------------------------------- | ----------------------- | --------------- | ----------------------------- |
+| **value**        | `#rrggbb` or `#rgb`, to control it             | `string`                | -               | -                             |
+| **initialValue** | the color of an uncontrolled area              | `string`                | -               | `'#000000'`                   |
+| **onChange**     | called with `#rrggbb` in lowercase             | `(hex: string) => void` | -               | -                             |
+| **hue**          | the hue of the area, from 0 to 360             | `number`                | -               | the hue of the value          |
+| **disabled**     | blocks the area                                | `boolean`               | -               | `false`                       |
+| **label**        | accessible name of the thumb                   | `string`                | -               | `'Saturation and brightness'` |
+| ...              | native props of `div`, scale props such as `width` and `height` | `HTMLAttributes` | - | -                         |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `div` of the area.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The thumb is a `slider` named by `label`. Left and Right change the saturation, Up and Down the brightness, and `aria-valuetext` reads both.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

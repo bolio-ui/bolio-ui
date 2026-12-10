@@ -1,0 +1,125 @@
+import Docs from 'src/templates/Docs'
+import { Spacer } from 'core'
+
+export const meta = {
+  title: 'Animation',
+  description:
+    'How Bolio UI moves, how it respects reduced motion, and the hooks and components to animate your own interface.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## Animation
+
+The components of Bolio UI move with CSS transitions, short and with no library. This page says what moves on its own, how to respect the people who ask for less motion, and what to use when you animate your own interface.
+
+<Spacer h={2} />
+
+### What moves on its own
+
+- • Overlays such as Modal and Drawer fade and slide in and out. The page scroll stays locked until the closing ends.
+- • Collapse opens and closes with a height transition.
+- • Loading states such as Skeleton and Spinner, and Marquee, move while they are on screen.
+- • FloatingIndicator slides between the items it highlights.
+
+None of them needs setup. Durations are short, around 200 to 300 milliseconds, so the interface does not make people wait.
+
+<Spacer h={2} />
+
+### Reduced motion
+
+Some people turn on reduced motion in their system, because motion makes them dizzy or distracts them. Components that move in a loop or by themselves, such as Skeleton, Marquee, Carousel, Rating, Tour, Reasoning, Terminal and FloatingIndicator, stop or jump instead of sliding when it is on.
+
+Do the same in your own CSS:
+
+```css
+.banner {
+  transition: transform 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner {
+    transition: none;
+  }
+}
+```
+
+In a component, read it with [useReducedMotion](/docs/hooks/use-reduced-motion), for an animation that runs in JavaScript or a video that plays by itself:
+
+```tsx
+import { useReducedMotion } from '@bolio-ui/core'
+
+const reduced = useReducedMotion()
+<video src="/intro.mp4" autoPlay={!reduced} muted loop={!reduced} />
+```
+
+<Spacer h={2} />
+
+### Open and close a block
+
+[useCollapse](/docs/hooks/use-collapse) animates the height of any element from 0 to its content and back, which CSS alone cannot do with `height: auto`.
+
+```tsx
+import { useCollapse, Button } from '@bolio-ui/core'
+
+const [opened, setOpened] = React.useState(false)
+const { ref, style, onTransitionEnd } = useCollapse({ opened })
+
+<Button auto onClick={() => setOpened(!opened)}>
+  {opened ? 'Hide details' : 'Show details'}
+</Button>
+<div ref={ref} style={style} onTransitionEnd={onTransitionEnd}>
+  The order ships in two days.
+</div>
+```
+
+<Spacer h={2} />
+
+### Show a block when it scrolls into view
+
+[useInViewport](/docs/hooks/use-in-viewport) tells when an element enters the screen. Pair it with a CSS transition to fade a section in as the page scrolls.
+
+```tsx
+import { useInViewport } from '@bolio-ui/core'
+
+const { ref, inViewport } = useInViewport<HTMLDivElement>()
+
+<div
+  ref={ref}
+  style={{
+    opacity: inViewport ? 1 : 0,
+    transform: inViewport ? 'none' : 'translateY(16px)',
+    transition: 'opacity 0.4s ease, transform 0.4s ease'
+  }}
+>
+  Customers ship 30% faster.
+</div>
+```
+
+<Spacer h={2} />
+
+### With a motion library
+
+For gestures, shared layouts or springs, a library such as Motion does more than CSS. Put the motion element around the component, so the library animates the wrapper and the component keeps its own styles.
+
+```tsx
+import { motion } from 'motion/react'
+import { Card } from '@bolio-ui/core'
+
+<motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
+  <Card>Your trial ends in 3 days.</Card>
+</motion.div>
+```
+
+The library has its own setting for reduced motion; turn it on so its animations follow the system too.
+
+<Spacer h={2} />
+
+### Good motion
+
+- • Keep it short: 150 to 300 milliseconds for most changes.
+- • Move to explain, such as where a panel came from, not to decorate.
+- • Never hide content behind an animation that must end before people can read or click.
+- • Test with reduced motion on.
+
+export default Docs.withMeta(meta)

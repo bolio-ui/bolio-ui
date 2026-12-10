@@ -121,6 +121,8 @@ const TimeGridComponent = React.forwardRef<HTMLDivElement, TimeGridProps>(
     }
 
     const gridStyle = {
+      // "10:30 AM" needs a wider column than "10:30"
+      '--time-grid-column': format === '12h' ? '6.75em' : '5.5em',
       '--time-grid-font-size': SCALES.font(0.875),
       '--time-grid-width': SCALES.width(1, 'auto'),
       '--time-grid-padding-top': SCALES.pt(0),

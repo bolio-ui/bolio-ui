@@ -82,23 +82,122 @@ A calendar of events, by day, week, month, agenda or year. Events sit on a grid 
 />
 
 <Playground
-  title="Create and open events"
-  desc="With `onSlotClick`, each hour is a button that reports its start and end. `onEventClick` reports the event."
+  title="Recurring events"
+  desc="An event with `recurrence` repeats daily, weekly, monthly or yearly. `interval`, `weekdays`, `until`, `count` and `exclude` shape the rule. Each occurrence keeps the `id` of the event, with its own `start` and `end`."
   scope={{ Schedule }}
   code={`
 () => {
-  const [events, setEvents] = React.useState([])
+  const at = (hour, minute = 0) => {
+    const d = new Date()
+    d.setDate(d.getDate() - d.getDay() + 1)
+    d.setHours(hour, minute, 0, 0)
+    return d
+  }
+  const events = [
+    {
+      id: 'standup',
+      title: 'Standup',
+      start: at(9),
+      end: at(9, 30),
+      recurrence: { frequency: 'weekly', weekdays: [1, 2, 3, 4, 5] }
+    },
+    {
+      id: 'gym',
+      title: 'Gym',
+      start: at(18),
+      end: at(19),
+      color: '#16a34a',
+      recurrence: { frequency: 'daily', interval: 2, count: 10 }
+    }
+  ]
+  return <Schedule events={events} height={380} startScrollHour={8} />
+}
+`}
+/>
+
+<Playground
+  title="Resources"
+  desc="With `resources`, the day view has a column per resource: a room, a person or a machine. An event goes in the column of its `resourceId`, with the color of the resource when it has none, and `onSlotClick` also reports the resource."
+  scope={{ Schedule }}
+  code={`
+() => {
+  const resources = [
+    { id: 'a', title: 'Room A' },
+    { id: 'b', title: 'Room B', color: '#16a34a' },
+    { id: 'c', title: 'Room C', color: '#8b5cf6' }
+  ]
+  const at = (hour) => {
+    const d = new Date()
+    d.setHours(hour, 0, 0, 0)
+    return d
+  }
+  const [events, setEvents] = React.useState([
+    { id: 1, title: 'Interview', start: at(9), end: at(10), resourceId: 'a' },
+    { id: 2, title: 'Planning', start: at(9), end: at(11), resourceId: 'b' },
+    { id: 3, title: 'Workshop', start: at(13), end: at(15), resourceId: 'c' }
+  ])
+  return (
+    <Schedule
+      initialView="day"
+      resources={resources}
+      events={events}
+      height={380}
+      startScrollHour={8}
+      onSlotClick={(start, end, resourceId) =>
+        setEvents([...events, { id: events.length + 1, title: 'Booked', start, end, resourceId }])
+      }
+    />
+  )
+}
+`}
+/>
+
+<Playground
+  title="Create events"
+  desc="With `onEventCreate`, the header gets a New event button, and a click or a drag over the hours opens a form with that range. In the month view, a click on a day creates an all-day event. Add the event you get to your list with an id."
+  scope={{ Schedule }}
+  code={`
+() => {
+  const at = (hour) => {
+    const d = new Date()
+    d.setHours(hour, 0, 0, 0)
+    return d
+  }
+  const [events, setEvents] = React.useState([
+    { id: 1, title: 'Standup', start: at(9), end: at(10) }
+  ])
+  return (
+    <Schedule
+      events={events}
+      height={380}
+      startScrollHour={8}
+      onEventCreate={(event) => setEvents([...events, { ...event, id: Date.now() }])}
+    />
+  )
+}
+`}
+/>
+
+<Playground
+  title="Open events and slots"
+  desc="`onEventClick` reports the event. With `onSlotClick`, each hour is a button that reports its start and end, for your own form."
+  scope={{ Schedule }}
+  code={`
+() => {
   const [picked, setPicked] = React.useState('Nothing picked')
+  const at = (hour) => {
+    const d = new Date()
+    d.setHours(hour, 0, 0, 0)
+    return d
+  }
   return (
     <>
       <Schedule
         initialView="day"
         height={300}
-        events={events}
-        intervalMinutes={60}
-        onSlotClick={(start, end) =>
-          setEvents([...events, { id: events.length + 1, title: 'New event', start, end }])
-        }
+        startScrollHour={8}
+        events={[{ id: 1, title: 'Design review', start: at(10), end: at(11) }]}
+        onSlotClick={(start) => setPicked('Slot at ' + start.toLocaleTimeString())}
         onEventClick={(event) => setPicked(event.title + ' (' + event.id + ')')}
       />
       <p>{picked}</p>
@@ -114,6 +213,7 @@ A calendar of events, by day, week, month, agenda or year. Events sit on a grid 
 | Attribute | Description | Type | Accepted values | Default |
 | --- | --- | --- | --- | --- |
 | **events** | what to show | `ScheduleEvent[]` | [ScheduleEvent](#scheduleevent) | `[]` |
+| **resources** | columns of the day view, one per resource | `ScheduleResource[]` | [ScheduleResource](#scheduleresource) | `[]` |
 | **view** | the view, to control it | `string` | `'day', 'week', 'month', 'agenda', 'year'` | - |
 | **initialView** | the view at the start | `string` | `'day', 'week', 'month', 'agenda', 'year'` | `week` |
 | **onViewChange** | called with the new view | `(view: ScheduleView) => void` | - | - |
@@ -134,7 +234,8 @@ A calendar of events, by day, week, month, agenda or year. Events sit on a grid 
 | **getNow** | where the current time comes from | `() => Date` | - | the clock |
 | **labels** | texts of the header and the buttons | `Partial<ScheduleLabels>` | [ScheduleLabels](#schedulelabels) | English |
 | **onEventClick** | called when an event is clicked | `(event: ScheduleEvent) => void` | - | - |
-| **onSlotClick** | called with the start and the end of a slot, and turns the slots into buttons | `(start: Date, end: Date) => void` | - | - |
+| **onSlotClick** | called with the start and the end of a slot, and its resource in the day view with resources; turns the slots into buttons | `(start: Date, end: Date, resourceId?: string \| number) => void` | - | - |
+| **onEventCreate** | turns on creating events, and gets each new one without an id | `(event: ScheduleNewEvent) => void` | [ScheduleNewEvent](#schedulenewevent) | - |
 | **onDayClick** | called when a day number is clicked, which also opens that day | `(date: Date) => void` | - | - |
 | **...** | native props, passed to the root | `HTMLAttributes` | `'aria-label', 'className', ...` | - |
 
@@ -149,6 +250,33 @@ type ScheduleEvent = {
   color?: string // any CSS color, the theme primary when missing
   allDay?: boolean // events of a day or more also go to the all-day row
   payload?: unknown // your own data
+  recurrence?: ScheduleRecurrence // repeats the event
+  resourceId?: string | number // its column in the day view with resources
+}
+```
+
+<Attributes.Title>ScheduleRecurrence</Attributes.Title>
+
+```ts
+type ScheduleRecurrence = {
+  frequency: 'daily' | 'weekly' | 'monthly' | 'yearly'
+  interval?: number // every this many days, weeks, months or years, 1 by default
+  weekdays?: number[] // weekly only, 0 is Sunday; the weekday of start by default
+  until?: Date // the last day an occurrence can start on
+  count?: number // the most occurrences, the first one included
+  exclude?: Date[] // days with no occurrence
+}
+```
+
+A monthly event on the 31st skips the months without one, and a yearly one on February 29 shows only in leap years.
+
+<Attributes.Title>ScheduleResource</Attributes.Title>
+
+```ts
+type ScheduleResource = {
+  id: string | number
+  title: string
+  color?: string // for its events that have no color
 }
 ```
 
@@ -169,6 +297,29 @@ type ScheduleLabels = {
   noEvents: string
   events: (count: number) => string
   more: (count: number) => string
+  // the New event button and its form
+  newEvent: string
+  eventTitle: string
+  eventTitlePlaceholder: string
+  date: string
+  starts: string
+  ends: string
+  resource: string
+  create: string
+  cancel: string
+  endBeforeStart: string
+}
+```
+
+<Attributes.Title>ScheduleNewEvent</Attributes.Title>
+
+```ts
+type ScheduleNewEvent = {
+  title: string
+  start: Date
+  end: Date
+  allDay?: boolean // set when All day is checked
+  resourceId?: string | number // the resource picked, with resources
 }
 ```
 
@@ -180,9 +331,11 @@ The `ref` points at the root `div`.
 
 The header buttons and the views are real buttons, and the view that is on has `aria-pressed`. Each day of the grid is a group named by its date, and each event is a button named by its title and time.
 
-With `onSlotClick`, the slots are one tab stop, moved with the arrow keys: Up and Down between hours, Left and Right between days, Home and End to the first and last hour. In the month view the day numbers work the same way, and Home and End go to the start and end of the week.
+With `onSlotClick` or `onEventCreate`, the slots are one tab stop, moved with the arrow keys: Up and Down between hours, Left and Right between days, Home and End to the first and last hour. In the month view the day numbers work the same way, and Home and End go to the start and end of the week.
 
-Dragging and resizing events are not part of this component.
+With `onEventCreate`, Enter on a slot opens the form for that hour, and the New event button works from any view. The form is a modal with labeled fields, and Create event stays off until the title is filled and the end comes after the start.
+
+Moving and resizing events that already exist are not part of this component.
 
 </Attributes>
 

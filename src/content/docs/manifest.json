@@ -55,14 +55,64 @@
               "path": "/docs/guide/account-pages-example.mdx"
             },
             {
+              "title": "Pricing page example",
+              "keywords": "pricing, plans, billing, monthly, yearly, free, pro, team, faq, segmented control, badge, list, collapse, vite, example, bolio ui",
+              "path": "/docs/guide/pricing-page-example.mdx"
+            },
+            {
+              "title": "Mail example",
+              "keywords": "mail, inbox, email, navbar, sidebar, app shell, action bar, bulk actions, vite, example, bolio ui",
+              "path": "/docs/guide/mail-example.mdx"
+            },
+            {
+              "title": "Chat example",
+              "keywords": "chat, ai, assistant, conversation, prompt input, model selector, streaming, tool call, approval, vite, example, bolio ui",
+              "path": "/docs/guide/chat-example.mdx"
+            },
+            {
+              "title": "CRM example",
+              "keywords": "crm, sales, pipeline, kanban, deals, contacts, data grid, trend chip, action bar, vite, example, bolio ui",
+              "path": "/docs/guide/crm-example.mdx"
+            },
+            {
+              "title": "Finances example",
+              "keywords": "finances, budget, transactions, charts, recharts, area chart, donut chart, bars list, segmented control, vite, example, bolio ui",
+              "path": "/docs/guide/finances-example.mdx"
+            },
+            {
+              "title": "Blocks",
+              "keywords": "blocks, templates, sign in, login, sign up, sidebar, mail, chat, layout, copy, bolio ui",
+              "path": "/docs/guide/blocks.mdx"
+            },
+            {
               "title": "Controlled and uncontrolled",
               "keywords": "controlled, uncontrolled, value, initialValue, checked, initialChecked, onChange, state, useUncontrolled, bolio ui",
               "path": "/docs/guide/controlled-and-uncontrolled.mdx"
             },
             {
+              "title": "Right to left",
+              "keywords": "right to left, rtl, ltr, dir, direction, arabic, hebrew, logical properties, bidi, bolio ui",
+              "path": "/docs/guide/right-to-left.mdx"
+            },
+            {
               "title": "Form recipes",
               "keywords": "form, recipes, useForm, submit, errors, server errors, isDirty, initialize, transformValues, validation, bolio ui",
               "path": "/docs/guide/form-recipes.mdx"
+            },
+            {
+              "title": "Form libraries",
+              "keywords": "form libraries, react hook form, tanstack form, controller, register, validation, bolio ui",
+              "path": "/docs/guide/form-libraries.mdx"
+            },
+            {
+              "title": "Animation",
+              "keywords": "animation, motion, transition, reduced motion, useCollapse, useInViewport, bolio ui",
+              "path": "/docs/guide/animation.mdx"
+            },
+            {
+              "title": "Composition",
+              "keywords": "composition, compound components, render props, wrapper, forwardRef, refs, bolio ui",
+              "path": "/docs/guide/composition.mdx"
             },
             {
               "title": "Page structure",
@@ -73,6 +123,11 @@
               "title": "Scale and spacing",
               "keywords": "scale, spacing, width, height, padding, margin, font, unit, px, py, mx, my, props, bolio ui",
               "path": "/docs/guide/scale-and-spacing.mdx"
+            },
+            {
+              "title": "Design principles",
+              "keywords": "design principles, accessibility, keyboard, motion, themes, bolio ui",
+              "path": "/docs/guide/design-principles.mdx"
             },
             {
               "title": "About Bolio UI",
@@ -111,6 +166,16 @@
               "title": "AGENTS.md",
               "keywords": "agents.md, claude.md, ai, agents, bolio ui",
               "path": "/docs/guide/agents-md.mdx"
+            },
+            {
+              "title": "DESIGN.md",
+              "keywords": "design.md, design system, tokens, colors, typography, ai, agents, bolio ui",
+              "path": "/docs/guide/design-md.mdx"
+            },
+            {
+              "title": "Theming for agents",
+              "keywords": "theming, agents, ai, theme, tokens, design.md, bolio ui",
+              "path": "/docs/guide/theming-for-agents.mdx"
             }
           ]
         },
@@ -182,6 +247,11 @@
               "title": "Customize Themes",
               "updated": true,
               "path": "/docs/guide/customize-themes.mdx"
+            },
+            {
+              "title": "Dark mode",
+              "keywords": "dark mode, theme, color scheme, system, no flash, bolio ui",
+              "path": "/docs/guide/dark-mode.mdx"
             }
           ]
         },
@@ -197,9 +267,24 @@
               "path": "/docs/components/overview.mdx"
             },
             {
+              "title": "ActionBar",
+              "keywords": "action bar, bulk actions, selection, toolbar, floating, bolio ui",
+              "path": "/docs/components/action-bar.mdx"
+            },
+            {
               "title": "Affix",
               "keywords": "affix, fixed, pin, sticky, floating, back to top, overlay",
               "path": "/docs/components/affix.mdx"
+            },
+            {
+              "title": "AlphaSlider",
+              "keywords": "alpha slider, opacity, transparency, color, slider, bolio ui",
+              "path": "/docs/components/alpha-slider.mdx"
+            },
+            {
+              "title": "ApprovalCard",
+              "keywords": "approval, confirm, human in the loop, agent, tool, ai, bolio ui",
+              "path": "/docs/components/approval-card.mdx"
             },
             {
               "title": "AppShell",
@@ -212,9 +297,109 @@
               "path": "/docs/components/alert.mdx"
             },
             {
+              "title": "AspectRatio",
+              "keywords": "aspect ratio, ratio, frame, image, video, embed, 16 / 9, responsive, aspect-ratio, bolio ui",
+              "path": "/docs/components/aspect-ratio.mdx"
+            },
+            {
+              "title": "ChatAttachment",
+              "keywords": "attachment, file, upload, chat, prompt, ai, bolio ui",
+              "path": "/docs/components/chat-attachment.mdx"
+            },
+            {
+              "title": "ChatConversation",
+              "keywords": "conversation, chat, messages, scroll, log, ai, bolio ui",
+              "path": "/docs/components/chat-conversation.mdx"
+            },
+            {
+              "title": "ChatListView",
+              "keywords": "chat list, conversations, history, sidebar, ai, bolio ui",
+              "path": "/docs/components/chat-list-view.mdx"
+            },
+            {
+              "title": "ChatMessage",
+              "keywords": "chat message, message, ai, assistant, bubble, typing, copy, regenerate, conversation, bolio ui",
+              "path": "/docs/components/chat-message.mdx"
+            },
+            {
+              "title": "ChatSource",
+              "keywords": "source, citation, reference, link, chat, ai, bolio ui",
+              "path": "/docs/components/chat-source.mdx"
+            },
+            {
+              "title": "ChatTool",
+              "keywords": "tool call, function call, agent, chat, ai, bolio ui",
+              "path": "/docs/components/chat-tool.mdx"
+            },
+            {
               "title": "Chip",
               "keywords": "chip, pill, tag select, filter, toggle button, multi select, choice",
               "path": "/docs/components/chip.mdx"
+            },
+            {
+              "title": "ColorArea",
+              "keywords": "color area, saturation, brightness, color picker, color, bolio ui",
+              "path": "/docs/components/color-area.mdx"
+            },
+            {
+              "title": "ColorSwatchPicker",
+              "keywords": "color swatch picker, swatches, colors, palette, choose color, bolio ui",
+              "path": "/docs/components/color-swatch-picker.mdx"
+            },
+            {
+              "title": "CompareSlider",
+              "keywords": "compare slider, before after, image comparison, divider, slider, reveal, bolio ui",
+              "path": "/docs/components/compare-slider.mdx"
+            },
+            {
+              "title": "DataGrid",
+              "keywords": "data grid, datagrid, table, search, filter, columns, export, csv, sort, select, pagination, bolio ui",
+              "path": "/docs/components/data-grid.mdx"
+            },
+            {
+              "title": "DownloadTrigger",
+              "keywords": "download, trigger, export, csv, file, blob, save, bolio ui",
+              "path": "/docs/components/download-trigger.mdx"
+            },
+            {
+              "title": "EmojiReactionButton",
+              "keywords": "emoji, reaction, like, toggle, chat, comments, bolio ui",
+              "path": "/docs/components/emoji-reaction-button.mdx"
+            },
+            {
+              "title": "Field",
+              "keywords": "field, label, description, hint, error, required, form, accessibility, aria-describedby, bolio ui",
+              "path": "/docs/components/field.mdx"
+            },
+            {
+              "title": "FileButton",
+              "keywords": "file button, upload, file picker, input file, accept, multiple, camera, bolio ui",
+              "path": "/docs/components/file-button.mdx"
+            },
+            {
+              "title": "FloatingIndicator",
+              "keywords": "floating indicator, active indicator, tabs, slide, highlight, animation, bolio ui",
+              "path": "/docs/components/floating-indicator.mdx"
+            },
+            {
+              "title": "HueSlider",
+              "keywords": "hue slider, hue, color, slider, color picker, bolio ui",
+              "path": "/docs/components/hue-slider.mdx"
+            },
+            {
+              "title": "JsonInput",
+              "keywords": "json input, json, editor, validate, format, textarea, bolio ui",
+              "path": "/docs/components/json-input.mdx"
+            },
+            {
+              "title": "Kanban",
+              "keywords": "kanban, board, columns, cards, drag, drop, tasks, workflow, bolio ui",
+              "path": "/docs/components/kanban.mdx"
+            },
+            {
+              "title": "MaskInput",
+              "keywords": "mask input, mask, phone, date, card, pattern, format, bolio ui",
+              "path": "/docs/components/mask-input.mdx"
             },
             {
               "title": "MatrixChart",
@@ -432,6 +617,31 @@
               "path": "/docs/components/flex.mdx"
             },
             {
+              "title": "Menubar",
+              "keywords": "menubar, menu bar, file edit view, desktop menu, dropdown, keyboard, bolio ui",
+              "path": "/docs/components/menubar.mdx"
+            },
+            {
+              "title": "ModelSelector",
+              "keywords": "model selector, model picker, ai, llm, select, chat, bolio ui",
+              "path": "/docs/components/model-selector.mdx"
+            },
+            {
+              "title": "NativeSelect",
+              "keywords": "native select, select, dropdown, option, mobile, picker, form, bolio ui",
+              "path": "/docs/components/native-select.mdx"
+            },
+            {
+              "title": "Navbar",
+              "keywords": "navbar, header, top bar, navigation, menu, burger, app shell, bolio ui",
+              "path": "/docs/components/navbar.mdx"
+            },
+            {
+              "title": "NavigationMenu",
+              "keywords": "navigation menu, navbar, header, mega menu, links, dropdown, site navigation, bolio ui",
+              "path": "/docs/components/navigation-menu.mdx"
+            },
+            {
               "title": "Overlay",
               "keywords": "overlay, loading overlay, dim, block, blur, backdrop, loading",
               "path": "/docs/components/overlay.mdx"
@@ -647,6 +857,21 @@
               "path": "/docs/components/progress.mdx"
             },
             {
+              "title": "PromptInput",
+              "keywords": "prompt input, prompt, ai, chat input, send, stop, textarea, message field, bolio ui",
+              "path": "/docs/components/prompt-input.mdx"
+            },
+            {
+              "title": "PromptSuggestion",
+              "keywords": "prompt, suggestion, starter, chips, chat, ai, bolio ui",
+              "path": "/docs/components/prompt-suggestion.mdx"
+            },
+            {
+              "title": "QRCode",
+              "keywords": "qr code, qrcode, barcode, scan, link, share, bolio ui",
+              "path": "/docs/components/qr-code.mdx"
+            },
+            {
               "title": "QuarterPicker",
               "keywords": "quarter picker, quarter, quarterly, fiscal, financial, report period",
               "path": "/docs/components/quarter-picker.mdx"
@@ -667,9 +892,24 @@
               "path": "/docs/components/radio.mdx"
             },
             {
+              "title": "RangeSlider",
+              "keywords": "range slider, slider, range, two thumbs, min max, price, filter, bolio ui",
+              "path": "/docs/components/range-slider.mdx"
+            },
+            {
               "title": "Rating",
               "keywords": "rating, types, precision, reviews, custom amount, icon, vote",
               "path": "/docs/components/rating.mdx"
+            },
+            {
+              "title": "Reasoning",
+              "keywords": "reasoning, thinking, chain of thought, ai, chat, collapse, bolio ui",
+              "path": "/docs/components/reasoning.mdx"
+            },
+            {
+              "title": "RichTextEditor",
+              "keywords": "rich text editor, wysiwyg, editor, text, bold, italic, heading, list, link, html, bolio ui",
+              "path": "/docs/components/rich-text-editor.mdx"
             },
             {
               "title": "RollingNumber",
@@ -702,6 +942,11 @@
               "path": "/docs/components/scroll-area.mdx"
             },
             {
+              "title": "ScrollShadow",
+              "keywords": "scroll shadow, scroll, overflow, shadow, fade, scrollable, bolio ui",
+              "path": "/docs/components/scroll-shadow.mdx"
+            },
+            {
               "title": "Section",
               "keywords": "section, band, background, page section, layout",
               "path": "/docs/components/section.mdx"
@@ -715,6 +960,11 @@
               "title": "Select",
               "keywords": "select, types, disabled, option, without Icon, labels, divider, multiple, clear, compose, over width",
               "path": "/docs/components/select.mdx"
+            },
+            {
+              "title": "Sidebar",
+              "keywords": "sidebar, side navigation, app shell, collapsible, menu, bolio ui",
+              "path": "/docs/components/sidebar.mdx"
             },
             {
               "title": "Skeleton",
@@ -777,6 +1027,11 @@
               "path": "/docs/components/table.mdx"
             },
             {
+              "title": "TableOfContents",
+              "keywords": "table of contents, toc, on this page, headings, anchors, scrollspy, bolio ui",
+              "path": "/docs/components/table-of-contents.mdx"
+            },
+            {
               "title": "Tabs",
               "keywords": "tabs, disabled, hide divider, hide border, icon, scroll behavior, imperatively",
               "path": "/docs/components/tabs.mdx"
@@ -792,6 +1047,11 @@
               "path": "/docs/components/tags-input.mdx"
             },
             {
+              "title": "Terminal",
+              "keywords": "terminal, console, shell, commands, output, log, agent, bolio ui",
+              "path": "/docs/components/terminal.mdx"
+            },
+            {
               "title": "Text",
               "keywords": "text, heading, paragraph, small, blockquote, types, sizes, compose",
               "path": "/docs/components/text.mdx"
@@ -800,6 +1060,16 @@
               "title": "Textarea",
               "keywords": "textarea, disabled, types, get change, imperative",
               "path": "/docs/components/textarea.mdx"
+            },
+            {
+              "title": "TextShimmer",
+              "keywords": "shimmer, loading text, thinking, progress, ai, bolio ui",
+              "path": "/docs/components/text-shimmer.mdx"
+            },
+            {
+              "title": "ThemeIcon",
+              "keywords": "theme icon, icon, badge, color, avatar, circle, square, bolio ui",
+              "path": "/docs/components/theme-icon.mdx"
             },
             {
               "title": "Timeline",
@@ -820,6 +1090,11 @@
               "title": "Toggle",
               "keywords": "toggle, types, disabled, get change",
               "path": "/docs/components/toggle.mdx"
+            },
+            {
+              "title": "ToggleGroup",
+              "keywords": "toggle group, toggle buttons, button group, pressed, multiple, bold, italic, bolio ui",
+              "path": "/docs/components/toggle-group.mdx"
             },
             {
               "title": "Toolbar",
@@ -850,6 +1125,11 @@
               "title": "Treemap",
               "keywords": "treemap, tree map, rectangles, hierarchy, proportions, chart, recharts",
               "path": "/docs/components/treemap.mdx"
+            },
+            {
+              "title": "TrendChip",
+              "keywords": "trend, change, percent, delta, kpi, stat, bolio ui",
+              "path": "/docs/components/trend-chip.mdx"
             },
             {
               "title": "WeekPicker",

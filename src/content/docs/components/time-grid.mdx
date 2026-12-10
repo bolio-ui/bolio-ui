@@ -29,19 +29,15 @@ A grid of times to pick one, such as the slots of an appointment. Use it when th
 <Playground
   title="Controlled"
   desc="Pass `value` and update it in `onChange`. With `allowDeselect`, a click on the chosen time clears it."
-  scope={{ TimeGrid, Grid, Text }}
+  scope={{ TimeGrid, Text }}
   code={`
 () => {
   const [time, setTime] = React.useState('')
   return (
-    <Grid.Container gap={2} direction="column">
-      <Grid xs={24} sm={16}>
-        <TimeGrid startTime="14:00" endTime="17:00" allowDeselect value={time} onChange={setTime} />
-      </Grid>
-      <Grid>
-        <Text p b my={0}>{time || 'No time yet'}</Text>
-      </Grid>
-    </Grid.Container>
+    <>
+      <TimeGrid startTime="14:00" endTime="17:00" allowDeselect value={time} onChange={setTime} />
+      <Text p b>{time || 'No time yet'}</Text>
+    </>
   )
 }
 `}

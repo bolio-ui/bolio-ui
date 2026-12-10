@@ -1,0 +1,73 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { QRCode, Input } from 'core'
+
+export const meta = {
+  title: 'QRCode',
+  description: 'Draws a QR code for a text or an address, as an SVG, without a dependency.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 150
+}
+
+## QRCode
+
+Draws a QR code for a text or an address as an SVG. The code is made in the browser, with no dependency, and accepts any text in UTF-8, including accents and emoji.
+
+<Playground
+  desc="Pass the text in `value`."
+  scope={{ QRCode }}
+  code={`
+<QRCode value="https://bolio-ui.com" />
+`}
+/>
+
+<Playground
+  title="Level and size"
+  desc="`level` sets how much of the code can be covered or damaged and still be read: L 7%, M 15%, Q 25% and H 30%. A higher level makes a denser code."
+  scope={{ QRCode, Input }}
+  code={`
+() => {
+  const [text, setText] = React.useState('https://bolio-ui.com/docs')
+  return (
+    <>
+      <Input aria-label="Text of the code" value={text} onChange={(event) => setText(event.target.value)} width="100%" />
+      <div style={{ display: 'flex', gap: 16, marginTop: 16, flexWrap: 'wrap' }}>
+        <QRCode value={text} level="L" size={120} />
+        <QRCode value={text} level="H" size={120} />
+      </div>
+    </>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/qr-code.mdx">
+<Attributes.Title>QRCode.Props</Attributes.Title>
+
+| Attribute      | Description                                         | Type                       | Accepted values          | Default      |
+| -------------- | --------------------------------------------------- | -------------------------- | ------------------------ | ------------ |
+| **value**      | the text or the address to encode                   | `string`                   | -                        | -            |
+| **level**      | how much of the code can be lost and still be read  | `QRLevel`                  | `'L'`, `'M'`, `'Q'`, `'H'` | `'M'`      |
+| **size**       | width and height in pixels                          | `number`                   | -                        | `160`        |
+| **quietZone**  | modules of empty border, scanners need 4            | `number`                   | -                        | `4`          |
+| **color**      | color of the modules                                | `string`                   | -                        | `'#000'`     |
+| **background** | color behind them                                   | `string`                   | -                        | `'#fff'`     |
+| **label**      | accessible name                                     | `string`                   | -                        | the `value`  |
+| ...            | native props of `svg`                               | `SVGAttributes`            | -                        | -            |
+
+<Attributes.Title>Colors and limits</Attributes.Title>
+
+The code keeps black on white in a dark theme, because scanners need strong contrast and many cannot read light modules on a dark background. A text up to 2,953 bytes fits at level L and up to 1,273 at level H; a longer one throws an error.
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `svg`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The `svg` has `role="img"` and is named by `label`, or by the value. Write the address next to the code too, for people who cannot scan it.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

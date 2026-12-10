@@ -1,0 +1,77 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { Reasoning, ChatMessage, Button, Spacer } from 'core'
+
+export const meta = {
+  title: 'Reasoning',
+  description: 'Shows what a model thought before answering, open while it thinks and folded after.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 157
+}
+
+## Reasoning
+
+Shows what a model thought before it answered. While `streaming` is on, the block stays open and the label shines. When it ends, the block folds once so the answer gets the space, and the label says how long it took. A click opens it again.
+
+<Playground
+  desc="Pass the reasoning as children and the seconds in `duration`."
+  scope={{ Reasoning }}
+  code={`
+<Reasoning duration={4}>
+  The user asks for the cheapest plan with two seats. Pro has one seat and Team starts at two, so Team is the answer.
+</Reasoning>
+`}
+/>
+
+<Playground
+  title="While the model thinks"
+  desc="Turn `streaming` on while the text arrives and off when the answer starts."
+  scope={{ Reasoning, ChatMessage, Button, Spacer }}
+  code={`
+() => {
+  const [streaming, setStreaming] = React.useState(true)
+  return (
+    <>
+      <ChatMessage>
+        <Reasoning streaming={streaming} duration={streaming ? undefined : 6}>
+          Checking the invoices of March. Two of them are late, both from the same customer.
+        </Reasoning>
+        <Spacer h={0.5} />
+        {streaming ? null : 'Two invoices from Acme are late, for $1,240 in total.'}
+      </ChatMessage>
+      <Spacer h={1} />
+      <Button auto scale={0.75} onClick={() => setStreaming(!streaming)}>
+        {streaming ? 'Finish thinking' : 'Think again'}
+      </Button>
+    </>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/reasoning.mdx">
+<Attributes.Title>Reasoning.Props</Attributes.Title>
+
+| Attribute          | Description                                        | Type                              | Accepted values | Default                          |
+| ------------------ | -------------------------------------------------- | --------------------------------- | --------------- | -------------------------------- |
+| **streaming**      | the model is thinking, the block stays open        | `boolean`                         | -               | `false`                          |
+| **duration**       | seconds the model thought                          | `number`                          | -               | -                                |
+| **initialOpen**    | starts open                                        | `boolean`                         | -               | `false`                          |
+| **streamingLabel** | the label while thinking                           | `string`                          | -               | `'Thinking'`                     |
+| **doneLabel**      | the label when done                                | `(duration?: number) => string`   | -               | `'Thought for 4 seconds'`, or `'Reasoning'` |
+| ...                | native props of `div`                              | `HTMLAttributes`                  | -               | -                                |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the root `div`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The label is a `button` with `aria-expanded` and `aria-controls` pointing at the text.
+- • The text has `aria-busy` while streaming, so screen readers wait for it to settle.
+- • With reduced motion on, the label does not shine.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

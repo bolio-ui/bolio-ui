@@ -1,0 +1,103 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { RichTextEditor, Text } from 'core'
+
+export const meta = {
+  title: 'RichTextEditor',
+  description:
+    'A text area with bold, italic, headings, lists, quotes and links, that gives the content as HTML.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 146
+}
+
+## RichTextEditor
+
+A text area with a toolbar for bold, italic, underline, strikethrough, headings, lists, quotes and links. It gives the content as HTML. It uses the editing of the browser, so it adds no dependency, and the shortcuts of the system, such as Ctrl or Cmd with B, I, U and Z, work too.
+
+<Playground
+  desc="Name it with `label` and start it with `initialValue`. Select a word and press a button of the toolbar."
+  scope={{ RichTextEditor }}
+  code={`
+<RichTextEditor
+  label="Release notes"
+  placeholder="Write the release notes"
+  initialValue="<h2>Version 2.0</h2><p>The editor <b>keeps</b> the styles you pick.</p>"
+/>
+`}
+/>
+
+<Playground
+  title="Controlled"
+  desc="Keep the HTML in your state with `value` and `onChange`."
+  scope={{ RichTextEditor, Text }}
+  code={`
+() => {
+  const [html, setHtml] = React.useState('<p>Type here.</p>')
+  return (
+    <>
+      <RichTextEditor label="Message" value={html} onChange={setHtml} />
+      <Text p small>{html.length} characters of HTML</Text>
+    </>
+  )
+}
+`}
+/>
+
+<Playground
+  title="Controls"
+  desc="Pick the buttons, and their order, with `controls`."
+  scope={{ RichTextEditor }}
+  code={`
+<RichTextEditor
+  label="Comment"
+  placeholder="Write a comment"
+  controls={['bold', 'italic', 'link']}
+/>
+`}
+/>
+
+<Playground
+  title="Disabled"
+  desc="With `disabled` the toolbar goes away and the text cannot change."
+  scope={{ RichTextEditor }}
+  code={`
+<RichTextEditor
+  label="Terms"
+  disabled
+  initialValue="<p>These terms were accepted on <b>June 3</b>.</p>"
+/>
+`}
+/>
+
+<Attributes edit="/content/docs/components/rich-text-editor.mdx">
+<Attributes.Title>RichTextEditor.Props</Attributes.Title>
+
+| Attribute        | Description                                | Type                     | Accepted values                                                                                                                   | Default    |
+| ---------------- | ------------------------------------------ | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| **value**        | the HTML, to control the editor            | `string`                 | -                                                                                                                                 | -          |
+| **initialValue** | the HTML of an uncontrolled editor         | `string`                 | -                                                                                                                                 | `''`       |
+| **onChange**     | called with the HTML after each change     | `(html: string) => void` | -                                                                                                                                 | -          |
+| **controls**     | the buttons of the toolbar, in order       | `RichTextControl[]`      | `'bold'`, `'italic'`, `'underline'`, `'strike'`, `'heading2'`, `'heading3'`, `'bulletList'`, `'orderedList'`, `'quote'`, `'link'` | all        |
+| **placeholder**  | hint in the empty editor                   | `string`                 | -                                                                                                                                 | -          |
+| **label**        | accessible name of the text area           | `string`                 | -                                                                                                                                 | `'Editor'` |
+| **disabled**     | hides the toolbar and blocks the editing   | `boolean`                | -                                                                                                                                 | `false`    |
+| ...              | native props of `div`, such as `className` | `HTMLAttributes`         | -                                                                                                                                 | -          |
+
+<Attributes.Title>HTML and safety</Attributes.Title>
+
+Pasted text comes in plain, without the styles of the page it came from. The link field accepts http, https, mailto, tel and paths on the site, adds https when there is no scheme and refuses addresses such as `javascript:`. The editor does not clean the HTML you give it in `value`, so clean HTML that comes from other people before you pass it, and again on the server before you show it on another page.
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the root `div`, around the toolbar and the text area.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The text area is a `textbox` with `aria-multiline`, named by `label`.
+- • The buttons are in a Toolbar, so Tab enters it once and the arrow keys move between them. Each one has a name, and `aria-pressed` tells if the style is on where the caret is.
+- • The link field opens under the toolbar with the focus in it. Escape closes it and puts the focus back in the text.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

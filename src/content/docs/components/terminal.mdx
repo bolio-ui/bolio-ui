@@ -1,0 +1,93 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { Terminal, Button, Spacer } from 'core'
+
+export const meta = {
+  title: 'Terminal',
+  description: 'Shows commands and their output, such as the steps an agent runs, with a button to copy the commands.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 159
+}
+
+## Terminal
+
+Shows commands and their output, such as the steps an agent runs or the setup of a project. Commands get the prompt, errors get the error color, and the copy button copies only the commands. To show one command to copy, use <a href="/docs/components/snippet">Snippet</a>.
+
+<Playground
+  desc="Each line has a `type`: `command`, `output` (the default) or `error`."
+  scope={{ Terminal }}
+  code={`
+<Terminal
+  title="~/shop"
+  copyable
+  lines={[
+    { type: 'command', text: 'yarn add @bolio-ui/core' },
+    { text: 'Done in 3.2s.' },
+    { type: 'command', text: 'yarn build' },
+    { type: 'error', text: 'Missing the API_URL variable. Add it to .env and build again.' }
+  ]}
+/>
+`}
+/>
+
+<Playground
+  title="Streaming"
+  desc="With `streaming` on, a caret blinks after the last line while a command runs."
+  scope={{ Terminal, Button, Spacer }}
+  code={`
+() => {
+  const steps = ['Installing 214 packages', 'Building 38 pages', 'Uploading 2.1 MB', 'Live at shop.example.com']
+  const [count, setCount] = React.useState(1)
+  const done = count === steps.length
+  return (
+    <>
+      <Terminal
+        title="deploy"
+        streaming={!done}
+        lines={[{ type: 'command', text: 'yarn deploy' }, ...steps.slice(0, count).map((text) => ({ text }))]}
+      />
+      <Spacer h={1} />
+      <Button auto scale={0.75} onClick={() => setCount(done ? 1 : count + 1)}>
+        {done ? 'Deploy again' : 'Next step'}
+      </Button>
+    </>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/terminal.mdx">
+<Attributes.Title>Terminal.Props</Attributes.Title>
+
+| Attribute       | Description                                 | Type             | Accepted values | Default           |
+| --------------- | ------------------------------------------- | ---------------- | --------------- | ----------------- |
+| **lines**       | the lines, from top to bottom               | `TerminalLine[]` | -               | -                 |
+| **title**       | the text of the bar on top                  | `string`         | -               | -                 |
+| **prompt**      | shown before each command                   | `string`         | -               | `'$'`             |
+| **streaming**   | a caret blinks after the last line          | `boolean`        | -               | `false`           |
+| **copyable**    | a button that copies the commands           | `boolean`        | -               | `false`           |
+| **copyLabel**   | text of the copy button                     | `string`         | -               | `'Copy commands'` |
+| **copiedLabel** | text after a copy                           | `string`         | -               | `'Copied'`        |
+| ...             | native props of `div`                       | `HTMLAttributes` | -               | -                 |
+
+<Attributes.Title>TerminalLine</Attributes.Title>
+
+| Attribute | Description              | Type                                | Accepted values | Default    |
+| --------- | ------------------------ | ----------------------------------- | --------------- | ---------- |
+| **type**  | how the line is shown    | `'command' \| 'output' \| 'error'`  | -               | `'output'` |
+| **text**  | the text of the line     | `string`                            | -               | -          |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the root `div`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The lines are a `log` region, so screen readers read new lines as they come, and the region takes the focus to scroll with the keys.
+- • The prompt is hidden from screen readers, and the caret too.
+- • An error has only a different color; write in the text that it is an error, as in the example.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

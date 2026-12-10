@@ -1,0 +1,35 @@
+.list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-inline-start: 1px solid var(--toc-line);
+}
+
+.item {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.link {
+  display: block;
+  padding: 0.25em 0;
+  margin-inline-start: -1px;
+  color: var(--toc-color);
+  text-decoration: none;
+  border-inline-start: 2px solid transparent;
+}
+
+.link:hover {
+  color: var(--toc-active);
+}
+
+.link[aria-current='location'] {
+  color: var(--toc-active);
+  font-weight: 500;
+  border-inline-start-color: var(--toc-mark);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--toc-focus);
+  outline-offset: 2px;
+}

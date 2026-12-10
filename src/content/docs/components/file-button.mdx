@@ -1,0 +1,58 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { FileButton, Grid, Text } from 'core'
+
+export const meta = {
+  title: 'FileButton',
+  description: 'A button that opens the file picker and hands back the chosen files.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 134
+}
+
+## FileButton
+
+A button that opens the file picker and hands back the chosen files as a list. It takes every prop of Button, so type, size and icon work the same way.
+
+<Playground
+  desc="Limit the kinds of file with accept, and allow several with multiple."
+  scope={{ FileButton, Grid, Text }}
+  code={`
+() => {
+  const [files, setFiles] = React.useState([])
+  return (
+    <Grid.Container gap={2} alignItems="center">
+      <Grid>
+        <FileButton accept="image/*" multiple onChange={setFiles}>
+          Upload images
+        </FileButton>
+      </Grid>
+      <Grid>
+        <Text p b my={0}>
+          {files.length ? files.map((file) => file.name).join(', ') : 'No file yet'}
+        </Text>
+      </Grid>
+    </Grid.Container>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/file-button.mdx">
+<Attributes.Title>FileButton.Props</Attributes.Title>
+
+| Attribute    | Description                                  | Type                      | Accepted values                  | Default |
+| ------------ | -------------------------------------------- | ------------------------- | -------------------------------- | ------- |
+| **onChange** | called with the files the user picked        | `(files: File[]) => void` | -                                | -       |
+| **multiple** | allow more than one file                     | `boolean`                 | -                                | `false` |
+| **accept**   | kinds of file the picker offers              | `string`                  | `'image/*'`, `'.pdf'`, ...       | -       |
+| **capture**  | camera to use on a phone                     | `string`                  | `'user'`, `'environment'`        | -       |
+| ...          | props of Button                              | `ButtonProps`             | `'type', 'loading', 'icon', ...` | -       |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `button`.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

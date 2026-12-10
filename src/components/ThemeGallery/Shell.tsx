@@ -48,7 +48,8 @@ export const Shell: React.FC<
       className={styles.app}
       style={{
         borderColor: theme.palette.border,
-        borderRadius: `calc(${theme.layout.radius} + 8px)`
+        borderRadius: `calc(${theme.layout.radius} + 8px)`,
+        boxShadow: theme.expressiveness.shadowMedium
       }}
     >
       <aside

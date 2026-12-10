@@ -1,0 +1,58 @@
+import Docs from 'src/templates/Docs'
+import { Spacer } from 'core'
+
+export const meta = {
+  title: 'Chat example',
+  description:
+    'A Vite AI chat with a conversation list, a model selector, streamed replies, tool calls and approvals, built with Bolio UI.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## Chat example
+
+<Spacer h={2} />
+
+### Get the example
+
+The [Vite chat example](https://github.com/bolio-ui/bolio-ui/tree/master/examples/create-vite-chat) is an AI chat with a list of past conversations, a model selector, prompt suggestions, and replies that carry reasoning, tool calls, sources and an approval step. Copy the folder and run it:
+
+```bash
+yarn
+yarn dev
+```
+
+The replies are simulated in `src/App.tsx`. Replace the `send` function with a call to your own API.
+
+<Spacer h={2} />
+
+### Follow new messages
+
+`ChatConversation` scrolls to the bottom as messages arrive, stops following when the reader scrolls up, and shows a button to jump back down. Give it a height, or let it fill a flex column:
+
+```tsx
+<ChatConversation style={{ flex: 1, minHeight: 0 }}>
+  {messages.map((message) => (
+    <ChatMessage key={message.id} role={message.role}>
+      {message.text || <TextShimmer>Thinking</TextShimmer>}
+    </ChatMessage>
+  ))}
+</ChatConversation>
+```
+
+<Spacer h={2} />
+
+### Stop a reply
+
+Set `streaming` on `PromptInput` while a reply is on its way. The send button turns into a stop button that calls `onStop`:
+
+```tsx
+<PromptInput
+  placeholder="Ask anything"
+  onSubmit={send}
+  streaming={phase !== 'idle'}
+  onStop={stop}
+/>
+```
+
+export default Docs.withMeta(meta)

@@ -1,5 +1,5 @@
 .li {
-  margin-right: 0.428em;
+  margin-inline-end: 0.428em;
   display: inline-block;
 }
 
@@ -53,4 +53,8 @@
 .button :global(svg) {
   width: 1.3em;
   height: 1.3em;
+}
+
+:global([dir='rtl']) .button :global(svg) {
+  transform: scaleX(-1);
 }

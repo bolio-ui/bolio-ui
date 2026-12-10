@@ -46,6 +46,36 @@ export const menuMobile = [
             group: 'Guide'
           },
           {
+            name: 'Pricing page example',
+            url: '/docs/guide/pricing-page-example',
+            group: 'Guide'
+          },
+          {
+            name: 'Mail example',
+            url: '/docs/guide/mail-example',
+            group: 'Guide'
+          },
+          {
+            name: 'Chat example',
+            url: '/docs/guide/chat-example',
+            group: 'Guide'
+          },
+          {
+            name: 'CRM example',
+            url: '/docs/guide/crm-example',
+            group: 'Guide'
+          },
+          {
+            name: 'Finances example',
+            url: '/docs/guide/finances-example',
+            group: 'Guide'
+          },
+          {
+            name: 'Blocks',
+            url: '/docs/guide/blocks',
+            group: 'Guide'
+          },
+          {
             name: 'Controlled and uncontrolled',
             url: '/docs/guide/controlled-and-uncontrolled',
             group: 'Guide'
@@ -56,6 +86,21 @@ export const menuMobile = [
             group: 'Guide'
           },
           {
+            name: 'Form libraries',
+            url: '/docs/guide/form-libraries',
+            group: 'Guide'
+          },
+          {
+            name: 'Animation',
+            url: '/docs/guide/animation',
+            group: 'Guide'
+          },
+          {
+            name: 'Composition',
+            url: '/docs/guide/composition',
+            group: 'Guide'
+          },
+          {
             name: 'Page structure',
             url: '/docs/guide/page-structure',
             group: 'Guide'
@@ -63,6 +108,11 @@ export const menuMobile = [
           {
             name: 'Scale and spacing',
             url: '/docs/guide/scale-and-spacing',
+            group: 'Guide'
+          },
+          {
+            name: 'Design principles',
+            url: '/docs/guide/design-principles',
             group: 'Guide'
           },
           {
@@ -104,6 +154,16 @@ export const menuMobile = [
           {
             name: 'AGENTS.md',
             url: '/docs/guide/agents-md',
+            group: 'Guide'
+          },
+          {
+            name: 'DESIGN.md',
+            url: '/docs/guide/design-md',
+            group: 'Guide'
+          },
+          {
+            name: 'Theming for agents',
+            url: '/docs/guide/theming-for-agents',
             group: 'Guide'
           }
         ]
@@ -152,6 +212,11 @@ export const menuMobile = [
             group: 'Theme'
           },
           {
+            name: 'Dark mode',
+            url: '/docs/guide/dark-mode',
+            group: 'Theme'
+          },
+          {
             name: 'Theme Generator',
             url: '/theme-generator',
             group: 'Theme'
@@ -167,8 +232,23 @@ export const menuMobile = [
         name: 'Components',
         children: [
           {
+            name: 'ActionBar',
+            url: '/docs/components/action-bar',
+            group: 'Components'
+          },
+          {
             name: 'Affix',
             url: '/docs/components/affix',
+            group: 'Components'
+          },
+          {
+            name: 'AlphaSlider',
+            url: '/docs/components/alpha-slider',
+            group: 'Components'
+          },
+          {
+            name: 'ApprovalCard',
+            url: '/docs/components/approval-card',
             group: 'Components'
           },
           {
@@ -189,6 +269,11 @@ export const menuMobile = [
           {
             name: 'AreaChart',
             url: '/docs/components/area-chart',
+            group: 'Components'
+          },
+          {
+            name: 'AspectRatio',
+            url: '/docs/components/aspect-ratio',
             group: 'Components'
           },
           {
@@ -272,6 +357,41 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'ChatAttachment',
+            url: '/docs/components/chat-attachment',
+            group: 'Components'
+          },
+          {
+            name: 'ChatConversation',
+            url: '/docs/components/chat-conversation',
+            group: 'Components'
+          },
+          {
+            name: 'ChatListView',
+            url: '/docs/components/chat-list-view',
+            group: 'Components'
+          },
+          {
+            name: 'ChatMessage',
+            url: '/docs/components/chat-message',
+            group: 'Components'
+          },
+          {
+            name: 'ChatSource',
+            url: '/docs/components/chat-source',
+            group: 'Components'
+          },
+          {
+            name: 'ChatTool',
+            url: '/docs/components/chat-tool',
+            group: 'Components'
+          },
+          {
+            name: 'ColorArea',
+            url: '/docs/components/color-area',
+            group: 'Components'
+          },
+          {
             name: 'ColorSwatch',
             url: '/docs/components/color-swatch',
             group: 'Components'
@@ -322,6 +442,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'ColorSwatchPicker',
+            url: '/docs/components/color-swatch-picker',
+            group: 'Components'
+          },
+          {
             name: 'Combobox',
             url: '/docs/components/combobox',
             group: 'Components'
@@ -329,6 +454,11 @@ export const menuMobile = [
           {
             name: 'Command',
             url: '/docs/components/command',
+            group: 'Components'
+          },
+          {
+            name: 'CompareSlider',
+            url: '/docs/components/compare-slider',
             group: 'Components'
           },
           {
@@ -349,6 +479,11 @@ export const menuMobile = [
           {
             name: 'Context Menu',
             url: '/docs/components/context-menu',
+            group: 'Components'
+          },
+          {
+            name: 'DataGrid',
+            url: '/docs/components/data-grid',
             group: 'Components'
           },
           {
@@ -387,8 +522,78 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'DownloadTrigger',
+            url: '/docs/components/download-trigger',
+            group: 'Components'
+          },
+          {
+            name: 'EmojiReactionButton',
+            url: '/docs/components/emoji-reaction-button',
+            group: 'Components'
+          },
+          {
+            name: 'Field',
+            url: '/docs/components/field',
+            group: 'Components'
+          },
+          {
+            name: 'FileButton',
+            url: '/docs/components/file-button',
+            group: 'Components'
+          },
+          {
             name: 'Flex',
             url: '/docs/components/flex',
+            group: 'Components'
+          },
+          {
+            name: 'FloatingIndicator',
+            url: '/docs/components/floating-indicator',
+            group: 'Components'
+          },
+          {
+            name: 'HueSlider',
+            url: '/docs/components/hue-slider',
+            group: 'Components'
+          },
+          {
+            name: 'JsonInput',
+            url: '/docs/components/json-input',
+            group: 'Components'
+          },
+          {
+            name: 'Kanban',
+            url: '/docs/components/kanban',
+            group: 'Components'
+          },
+          {
+            name: 'MaskInput',
+            url: '/docs/components/mask-input',
+            group: 'Components'
+          },
+          {
+            name: 'Menubar',
+            url: '/docs/components/menubar',
+            group: 'Components'
+          },
+          {
+            name: 'ModelSelector',
+            url: '/docs/components/model-selector',
+            group: 'Components'
+          },
+          {
+            name: 'NativeSelect',
+            url: '/docs/components/native-select',
+            group: 'Components'
+          },
+          {
+            name: 'Navbar',
+            url: '/docs/components/navbar',
+            group: 'Components'
+          },
+          {
+            name: 'NavigationMenu',
+            url: '/docs/components/navigation-menu',
             group: 'Components'
           },
           {
@@ -617,6 +822,21 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'PromptInput',
+            url: '/docs/components/prompt-input',
+            group: 'Components'
+          },
+          {
+            name: 'PromptSuggestion',
+            url: '/docs/components/prompt-suggestion',
+            group: 'Components'
+          },
+          {
+            name: 'QRCode',
+            url: '/docs/components/qr-code',
+            group: 'Components'
+          },
+          {
             name: 'QuarterPicker',
             url: '/docs/components/quarter-picker',
             group: 'Components'
@@ -637,8 +857,23 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'RangeSlider',
+            url: '/docs/components/range-slider',
+            group: 'Components'
+          },
+          {
             name: 'Rating',
             url: '/docs/components/rating',
+            group: 'Components'
+          },
+          {
+            name: 'Reasoning',
+            url: '/docs/components/reasoning',
+            group: 'Components'
+          },
+          {
+            name: 'RichTextEditor',
+            url: '/docs/components/rich-text-editor',
             group: 'Components'
           },
           {
@@ -652,6 +887,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'ScrollShadow',
+            url: '/docs/components/scroll-shadow',
+            group: 'Components'
+          },
+          {
             name: 'Segmented Control',
             url: '/docs/components/segmented-control',
             group: 'Components'
@@ -659,6 +899,11 @@ export const menuMobile = [
           {
             name: 'Select',
             url: '/docs/components/select',
+            group: 'Components'
+          },
+          {
+            name: 'Sidebar',
+            url: '/docs/components/sidebar',
             group: 'Components'
           },
           {
@@ -747,6 +992,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'TableOfContents',
+            url: '/docs/components/table-of-contents',
+            group: 'Components'
+          },
+          {
             name: 'Tabs',
             url: '/docs/components/tabs',
             group: 'Components'
@@ -754,6 +1004,21 @@ export const menuMobile = [
           {
             name: 'Tag',
             url: '/docs/components/tag',
+            group: 'Components'
+          },
+          {
+            name: 'Terminal',
+            url: '/docs/components/terminal',
+            group: 'Components'
+          },
+          {
+            name: 'TextShimmer',
+            url: '/docs/components/text-shimmer',
+            group: 'Components'
+          },
+          {
+            name: 'ThemeIcon',
+            url: '/docs/components/theme-icon',
             group: 'Components'
           },
           {
@@ -797,6 +1062,11 @@ export const menuMobile = [
             group: 'Components'
           },
           {
+            name: 'ToggleGroup',
+            url: '/docs/components/toggle-group',
+            group: 'Components'
+          },
+          {
             name: 'Toolbar',
             url: '/docs/components/toolbar',
             group: 'Components'
@@ -824,6 +1094,11 @@ export const menuMobile = [
           {
             name: 'Treemap',
             url: '/docs/components/treemap',
+            group: 'Components'
+          },
+          {
+            name: 'TrendChip',
+            url: '/docs/components/trend-chip',
             group: 'Components'
           },
           {

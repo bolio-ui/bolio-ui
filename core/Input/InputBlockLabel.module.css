@@ -1,7 +1,8 @@
 .label {
   display: block;
   font-weight: normal;
-  padding: 0 0 0 1px;
+  padding-block: 0 0;
+  padding-inline: 1px 0;
   line-height: 1.5;
 }
 

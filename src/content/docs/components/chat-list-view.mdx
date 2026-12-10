@@ -1,0 +1,79 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { ChatListView } from 'core'
+
+export const meta = {
+  title: 'ChatListView',
+  description: 'The list of past conversations, grouped by date, with the open one marked.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 167
+}
+
+## ChatListView
+
+The list of past conversations, for the side of a chat. Items with the same `group` sit under one heading, the open one is marked, and an optional button deletes each.
+
+<Playground
+  desc="Pass the `items`. `initialValue` or `value` marks the open one, and `onChange` reports a click."
+  scope={{ ChatListView }}
+  code={`
+() => {
+  const [items, setItems] = React.useState([
+    { id: '1', title: 'Pricing for five seats', description: 'Team fits five people.', time: '10:24', group: 'Today' },
+    { id: '2', title: 'Late invoices', description: 'Two invoices from Acme are late.', time: '09:02', group: 'Today' },
+    { id: '3', title: 'Onboarding email', time: 'Mon', group: 'This week' }
+  ])
+  return (
+    <div style={{ maxWidth: 280 }}>
+      <ChatListView
+        items={items}
+        initialValue="1"
+        onDelete={(id) => setItems(items.filter((item) => item.id !== id))}
+      />
+    </div>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/chat-list-view.mdx">
+<Attributes.Title>ChatListView.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **items** | the conversations | `ChatListItem[]` | [ChatListItem](#chatlistitem) | - |
+| **value** | the open conversation, to control it | `string` | - | - |
+| **initialValue** | the open conversation at the start | `string` | - | - |
+| **onChange** | called with the id clicked | `(id: string) => void` | - | - |
+| **onDelete** | shows a delete button on each item | `(id: string) => void` | - | - |
+| **deleteLabel** | the start of the name of the delete button | `string` | - | `'Delete'` |
+| **label** | the name of the list, for screen readers | `string` | - | `'Conversations'` |
+| **emptyLabel** | the text with no items | `ReactNode` | - | English |
+| ... | native props of `nav` | `HTMLAttributes` | - | - |
+
+<Attributes.Title>ChatListItem</Attributes.Title>
+
+```ts
+type ChatListItem = {
+  id: string
+  title: string
+  description?: string // a line under the title
+  time?: string // already formatted
+  group?: string // the heading it sits under
+}
+```
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `nav`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The list is a `nav` named by `label`, and each group a list named by its heading.
+- • The open item has `aria-current="page"`.
+- • The delete button is named with the item, and shows on hover and on focus.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

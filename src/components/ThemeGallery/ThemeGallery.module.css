@@ -276,3 +276,12 @@
   justify-content: center;
   gap: 12px;
 }
+
+.link {
+  color: var(--link-color);
+  text-decoration: var(--link-style);
+}
+
+.link:hover {
+  text-decoration: var(--link-hover-style);
+}

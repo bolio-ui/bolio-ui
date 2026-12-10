@@ -9,7 +9,7 @@
 .text {
   font-size: var(--checkbox-size);
   line-height: var(--checkbox-size);
-  padding-left: calc(var(--checkbox-size) * 0.5);
+  padding-inline-start: calc(var(--checkbox-size) * 0.5);
   user-select: none;
 }
 

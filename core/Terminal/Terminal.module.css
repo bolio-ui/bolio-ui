@@ -1,0 +1,101 @@
+.terminal {
+  box-sizing: border-box;
+  overflow: hidden;
+  color: var(--terminal-color);
+  background-color: var(--terminal-bg);
+  border-radius: var(--terminal-radius);
+}
+
+.bar {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.5em;
+  padding: 0 0.75em;
+  font-family: var(--terminal-font);
+  color: var(--terminal-muted);
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--terminal-muted) 30%, transparent);
+}
+
+.title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy {
+  padding: 0.25em 0.5em;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 4px;
+}
+
+.copy:hover {
+  color: var(--terminal-color);
+}
+
+.copy:focus-visible,
+.body:focus-visible {
+  outline: 2px solid var(--terminal-focus);
+  outline-offset: -2px;
+}
+
+.body {
+  max-height: 24em;
+  padding: 0.875em 1em;
+  margin: 0;
+  overflow: auto;
+  font-family: var(--terminal-font);
+  font-size: inherit;
+  line-height: 1.6;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+.line {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.line[data-type='output'] {
+  color: var(--terminal-muted);
+}
+
+.line[data-type='error'] {
+  color: var(--terminal-error);
+}
+
+.prompt {
+  color: var(--terminal-prompt);
+  user-select: none;
+}
+
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-inline-start: 0.15em;
+  vertical-align: text-bottom;
+  background-color: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}

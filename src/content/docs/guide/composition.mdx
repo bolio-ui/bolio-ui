@@ -1,0 +1,104 @@
+import Docs from 'src/templates/Docs'
+import { Spacer } from 'core'
+
+export const meta = {
+  title: 'Composition',
+  description:
+    'Build interfaces from the parts of Bolio UI: compound components, render props, your own wrappers and refs.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## Composition
+
+Most screens are built from small parts put together. This page shows the ways the components of Bolio UI fit together and how to make your own components from them without losing their behavior.
+
+<Spacer h={2} />
+
+### Compound components
+
+Some components come with parts, written with a dot: `Card.Content` and `Card.Footer`, `Modal.Title` and `Modal.Action`, `Menu.Item`, `Select.Option`, `Tabs.Item`. The parent gives the parts their place, their spacing and, for menus and lists, the keys.
+
+```tsx
+import { Modal, Text } from '@bolio-ui/core'
+
+<Modal visible={visible} onClose={close}>
+  <Modal.Title>Delete project</Modal.Title>
+  <Modal.Content>
+    <Text>The project and its 12 files go away for good.</Text>
+  </Modal.Content>
+  <Modal.Action passive onClick={close}>Cancel</Modal.Action>
+  <Modal.Action onClick={remove}>Delete project</Modal.Action>
+</Modal>
+```
+
+Modal and Card find some of their parts, such as `Modal.Action` and `Card.Footer`, among their direct children. Keep those parts directly inside, not in a fragment or another component, or they render as content. To show a part only sometimes, write the condition on the part itself:
+
+```tsx
+{canDelete && <Modal.Action onClick={remove}>Delete project</Modal.Action>}
+```
+
+<Spacer h={2} />
+
+### Render props
+
+A few components only add behavior, and let you draw the element. [CopyButton](/docs/components/copy-button) gives `copied` and `copy` to a function, and [DownloadTrigger](/docs/components/download-trigger) adds the download to the click of its child.
+
+```tsx
+import { Button, CopyButton, DownloadTrigger } from '@bolio-ui/core'
+
+<CopyButton value="BOLIO-2026">
+  {({ copied, copy }) => (
+    <Button auto onClick={copy}>{copied ? 'Code copied' : 'Copy code'}</Button>
+  )}
+</CopyButton>
+
+<DownloadTrigger data={csv} fileName="orders.csv" mimeType="text/csv">
+  <Button auto>Export orders</Button>
+</DownloadTrigger>
+```
+
+<Spacer h={2} />
+
+### Your own components
+
+Wrap a component when your app repeats the same settings. Pass the `ref` and the other props on, so the wrapper still works with forms, tooltips and focus.
+
+```tsx
+import React from 'react'
+import { Button } from '@bolio-ui/core'
+import type { ButtonProps } from '@bolio-ui/core'
+
+export const SaveButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ children = 'Save changes', ...props }, ref) => (
+    <Button ref={ref} type="secondary" auto {...props}>
+      {children}
+    </Button>
+  )
+)
+SaveButton.displayName = 'SaveButton'
+```
+
+Every component accepts the scale props, such as `w`, `mt` and `scale`, so a wrapper that spreads its props keeps them too. See [Scale and spacing](/docs/guide/scale-and-spacing).
+
+<Spacer h={2} />
+
+### Fields with a label and an error
+
+[Field](/docs/components/field) puts a label, a description and an error around any field, and ties them to it for screen readers. Use it to compose a field from parts that do not have a label of their own.
+
+```tsx
+import { Field, MaskInput } from '@bolio-ui/core'
+
+<Field label="Phone" description="We call only about this order." error={error}>
+  <MaskInput mask="(###) ###-####" />
+</Field>
+```
+
+<Spacer h={2} />
+
+### Refs
+
+Every component forwards its `ref` to the element it draws, so focus, measuring and outside libraries work with it. Each page says where the `ref` points under Ref, and [Refs and accessibility](/docs/guide/refs-and-accessibility) explains the details.
+
+export default Docs.withMeta(meta)

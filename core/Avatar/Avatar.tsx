@@ -47,7 +47,7 @@ const AvatarComponent = React.forwardRef<
     const { SCALES, getScaleProps } = useScale()
     const showText = !src
     const radius = isSquare ? theme.layout.radius : '50%'
-    const marginLeft = stacked ? SCALES.ml(-0.625) : SCALES.ml(0)
+    const marginStart = stacked ? SCALES.ml(-0.625) : SCALES.ml(0)
     const classes = useClasses('avatar', styles.avatar, className)
 
     const width = getScaleProps(['width', 'w'])
@@ -89,7 +89,8 @@ const AvatarComponent = React.forwardRef<
       width: SCALES.width(1.75) || SCALES.height(1.75),
       height: SCALES.height(1.75) || SCALES.width(1.75),
       padding: `${SCALES.pt(0)} ${SCALES.pr(0)} ${SCALES.pb(0)} ${SCALES.pl(0)}`,
-      margin: `${SCALES.mt(0)} ${SCALES.mr(0)} ${SCALES.mb(0)} ${marginLeft}`
+      marginBlock: `${SCALES.mt(0)} ${SCALES.mb(0)}`,
+      marginInline: `${marginStart} ${SCALES.mr(0)}`
     }
 
     return (

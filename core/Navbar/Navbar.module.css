@@ -1,0 +1,90 @@
+.navbar {
+  position: relative;
+  box-sizing: border-box;
+  color: var(--navbar-color);
+  background-color: var(--navbar-bg);
+  border-bottom: 1px solid var(--navbar-border);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.bar {
+  box-sizing: border-box;
+  display: flex;
+  gap: 1.5em;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  flex: none;
+  gap: 0.5em;
+  align-items: center;
+  font-size: 1.0625em;
+  font-weight: 600;
+}
+
+.links {
+  display: flex;
+  flex: 1;
+  gap: 0.25em;
+  align-items: center;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  gap: 0.5em;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+.link {
+  padding: 0.5em 0.75em;
+  font-weight: 500;
+  color: var(--navbar-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: calc(var(--navbar-radius) * 0.8);
+}
+
+.link:hover {
+  color: var(--navbar-color);
+  background-color: var(--navbar-hover);
+}
+
+.link[aria-current='page'] {
+  color: var(--navbar-color);
+  background-color: var(--navbar-active);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--navbar-focus);
+  outline-offset: 2px;
+}
+
+.bar :global(button[aria-controls]) {
+  margin-inline-start: auto;
+}
+
+.actions + :global(button[aria-controls]) {
+  margin-inline-start: 0;
+}
+
+/* the folded menu opens under the bar, one link per line */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125em;
+  padding: 0.5em;
+  border-top: 1px solid var(--navbar-border);
+}
+
+.panel .link {
+  padding: 0.75em;
+}

@@ -1,0 +1,120 @@
+import Docs from 'src/templates/Docs'
+import { Playground, Attributes } from 'src/components'
+import { EmojiReactionButton, EmojiPicker, Popover, Button } from 'core'
+
+export const meta = {
+  title: 'EmojiReactionButton',
+  description: 'A reaction with an emoji and a count, that the user turns on and off.',
+  sidebar: 'components',
+  group: 'Components',
+  index: 170
+}
+
+## EmojiReactionButton
+
+A reaction to a message or a comment: an emoji with the count of people who reacted. A click adds or takes away the reaction of the user.
+
+<Playground
+  desc="Keep `reacted` and `count` in your state and change them in `onToggle`. `label` names the emoji for screen readers."
+  scope={{ EmojiReactionButton }}
+  code={`
+() => {
+  const [reactions, setReactions] = React.useState([
+    { emoji: '👍', label: 'Thumbs up', count: 4, reacted: true },
+    { emoji: '🎉', label: 'Party', count: 2, reacted: false },
+    { emoji: '👀', label: 'Eyes', count: 1, reacted: false }
+  ])
+  const toggle = (emoji, reacted) =>
+    setReactions(reactions.map((item) =>
+      item.emoji === emoji ? { ...item, reacted, count: item.count + (reacted ? 1 : -1) } : item
+    ))
+  return (
+    <div style={{ display: 'flex', gap: 6 }}>
+      {reactions.map((item) => (
+        <EmojiReactionButton
+          key={item.emoji}
+          {...item}
+          onToggle={(reacted) => toggle(item.emoji, reacted)}
+        />
+      ))}
+    </div>
+  )
+}
+`}
+/>
+
+<Playground
+  title="Add a reaction"
+  desc="Open an EmojiPicker in a Popover to add a new reaction."
+  scope={{ EmojiReactionButton, EmojiPicker, Popover, Button }}
+  code={`
+() => {
+  const data = [
+    {
+      id: 'people',
+      label: 'People',
+      emojis: [
+        { emoji: '👍', name: 'thumbs up' },
+        { emoji: '❤️', name: 'heart' },
+        { emoji: '😂', name: 'laughing' },
+        { emoji: '🎉', name: 'party' },
+        { emoji: '🚀', name: 'rocket' },
+        { emoji: '👀', name: 'eyes' }
+      ]
+    }
+  ]
+  const [reactions, setReactions] = React.useState([{ emoji: '🚀', label: 'rocket', count: 1, reacted: false }])
+  const [open, setOpen] = React.useState(false)
+  const add = (item) => {
+    setOpen(false)
+    if (reactions.some((r) => r.emoji === item.emoji)) return
+    setReactions([...reactions, { emoji: item.emoji, label: item.name, count: 1, reacted: true }])
+  }
+  return (
+    <div style={{ display: 'flex', gap: 6 }}>
+      {reactions.map((item) => (
+        <EmojiReactionButton
+          key={item.emoji}
+          {...item}
+          onToggle={(reacted) =>
+            setReactions(reactions.map((r) => r.emoji === item.emoji ? { ...r, reacted, count: r.count + (reacted ? 1 : -1) } : r))
+          }
+        />
+      ))}
+      <Popover
+        visible={open}
+        onVisibleChange={setOpen}
+        content={<EmojiPicker data={data} withSearch={false} withCategoryNav={false} withPreview={false} height={120} onEmojiSelect={add} />}
+      >
+        <Button auto scale={0.5} aria-label="Add a reaction">+</Button>
+      </Popover>
+    </div>
+  )
+}
+`}
+/>
+
+<Attributes edit="/content/docs/components/emoji-reaction-button.mdx">
+<Attributes.Title>EmojiReactionButton.Props</Attributes.Title>
+
+| Attribute | Description | Type | Accepted values | Default |
+| --- | --- | --- | --- | --- |
+| **emoji** | the emoji | `string` | - | - |
+| **count** | how many people reacted | `number` | - | - |
+| **reacted** | the user reacted | `boolean` | - | `false` |
+| **onToggle** | called with the next state | `(reacted: boolean) => void` | - | - |
+| **label** | the name of the reaction, for screen readers | `string` | - | - |
+| ... | native props of `button` | `ButtonHTMLAttributes` | - | - |
+
+<Attributes.Title>Ref</Attributes.Title>
+
+The `ref` points at the `button`.
+
+<Attributes.Title>Accessibility</Attributes.Title>
+
+- • The button has `aria-pressed`, so screen readers say whether the user reacted.
+- • With `label`, the button is named "Thumbs up, 4" instead of the emoji and the number.
+
+</Attributes>
+
+export default Docs.withMeta(meta)

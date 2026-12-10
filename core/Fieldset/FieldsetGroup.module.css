@@ -6,12 +6,12 @@
 }
 
 .groupContent {
-  border-top-left-radius: 0;
+  border-start-start-radius: 0;
   overflow: hidden;
 }
 
 .groupContent :global(.fieldset) {
-  border-top-left-radius: 0;
+  border-start-start-radius: 0;
 }
 
 .button {
@@ -43,13 +43,13 @@
 }
 
 .button:first-of-type {
-  border-top-left-radius: var(--fieldset-group-radius);
+  border-start-start-radius: var(--fieldset-group-radius);
 }
 
 .button:last-of-type {
-  border-top-right-radius: var(--fieldset-group-radius);
+  border-start-end-radius: var(--fieldset-group-radius);
 }
 
 .button + .button {
-  border-left: 0;
+  border-inline-start: 0;
 }

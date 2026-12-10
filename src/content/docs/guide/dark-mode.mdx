@@ -1,0 +1,152 @@
+import Docs from 'src/templates/Docs'
+import { Playground } from 'src/components'
+import { BolioUIProvider, Card, Text, Button, Spacer, Grid } from 'core'
+
+export const meta = {
+  title: 'Dark mode',
+  description:
+    'Turn on the dark theme, follow the system setting, remember the choice and open the page with no flash of the wrong theme.',
+  sidebar: 'guide',
+  group: 'Theme'
+}
+
+## Dark mode
+
+<Spacer h={2} />
+
+### Turn it on
+
+Bolio UI ships a light and a dark theme with the same token names. Set `themeType` on `BolioUIProvider`, and every component follows:
+
+```jsx
+<BolioUIProvider themeType="dark">
+  <CssBaseline />
+  <App />
+</BolioUIProvider>
+```
+
+<Playground
+  title="Both themes"
+  desc="The same card under each theme. Nothing in the card names a color: it takes them from the theme."
+  scope={{ BolioUIProvider, Card, Text, Button, Grid }}
+  code={`
+<Grid.Container gap={1}>
+  {['light', 'dark'].map((type) => (
+    <Grid xs={12} sm={6} key={type}>
+      <BolioUIProvider themeType={type}>
+        <Card w="100%">
+          <Text h5 my={0}>Team plan</Text>
+          <Text p small type="secondary" mt={0.25}>Two seats, billed each month.</Text>
+          <Button auto scale={0.7} type="primary">Upgrade</Button>
+        </Card>
+      </BolioUIProvider>
+    </Grid>
+  ))}
+</Grid.Container>
+`}
+/>
+
+<Spacer h={2} />
+
+### Follow the system
+
+`useColorScheme` reads the setting of the device and changes when the user changes it:
+
+```jsx
+// NAME:src/app.jsx
+import { BolioUIProvider, CssBaseline, useColorScheme } from '@bolio-ui/core'
+
+const App = () => {
+  const scheme = useColorScheme()
+  return (
+    <BolioUIProvider themeType={scheme}>
+      <CssBaseline />
+      <Main />
+    </BolioUIProvider>
+  )
+}
+```
+
+<Spacer h={2} />
+
+### Remember the choice
+
+Offer three choices, light, dark and system, and keep the pick with `useLocalStorage`, so it survives a reload:
+
+```jsx
+// NAME:src/app.jsx
+import {
+  BolioUIProvider,
+  CssBaseline,
+  SegmentedControl,
+  useColorScheme,
+  useLocalStorage
+} from '@bolio-ui/core'
+
+const App = () => {
+  const scheme = useColorScheme()
+  const [choice, setChoice] = useLocalStorage({ key: 'theme', defaultValue: 'system' })
+  const themeType = choice === 'system' ? scheme : choice
+
+  return (
+    <BolioUIProvider themeType={themeType}>
+      <CssBaseline />
+      <SegmentedControl value={choice} onChange={setChoice} aria-label="Theme">
+        <SegmentedControl.Item value="light">Light</SegmentedControl.Item>
+        <SegmentedControl.Item value="dark">Dark</SegmentedControl.Item>
+        <SegmentedControl.Item value="system">System</SegmentedControl.Item>
+      </SegmentedControl>
+      <Main />
+    </BolioUIProvider>
+  )
+}
+```
+
+<Spacer h={2} />
+
+### Open with no flash
+
+A page rendered on the server does not know the choice of the user until React runs, so it can show the light theme for a moment before it turns dark. A small script in the `head` runs before anything is painted and sets the right background:
+
+```jsx
+// NAME:app/layout.jsx
+const themeScript = `
+(function () {
+  var choice = localStorage.getItem('theme') || 'system'
+  var dark = choice === 'dark' ||
+    (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+  document.documentElement.style.background = dark ? '#08090c' : '#fff'
+})()`
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  )
+}
+```
+
+The two colors are the `background` of the light and the dark theme. Use your own when you [customize the themes](/docs/guide/customize-themes).
+
+<Spacer h={2} />
+
+### Colors that work in both
+
+- • Take every color from `useTheme().palette`. The tokens have the same names in both themes, so the screen works in each without a check.
+- • When something must differ, read `theme.type`, which is `light` or `dark`, instead of keeping your own flag.
+- • For images, offer one per theme with `<picture>` and a `prefers-color-scheme` source, or pick by `theme.type`.
+- • Shadows are weaker on a dark background: rely on borders to separate surfaces, as the default dark theme does.
+
+<Spacer h={2} />
+
+### Related documentation
+
+- • [Default theme](/docs/guide/default-theme): every token of the light and dark themes
+- • [Customize themes](/docs/guide/customize-themes): your own colors on top of both themes
+- • [useColorScheme](/docs/hooks/use-color-scheme) and [useLocalStorage](/docs/hooks/use-local-storage)
+
+export default Docs.withMeta(meta)

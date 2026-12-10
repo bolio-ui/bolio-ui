@@ -1,0 +1,68 @@
+import Docs from 'src/templates/Docs'
+import { PackageTabs } from 'src/components'
+import { Spacer } from 'core'
+
+export const meta = {
+  title: 'Finances example',
+  description:
+    'A Vite personal finances page with charts, a ranked list and a filtered transactions table, built with Bolio UI.',
+  sidebar: 'guide',
+  group: 'Guide'
+}
+
+## Finances example
+
+<Spacer h={2} />
+
+### Get the example
+
+The [Vite finances example](https://github.com/bolio-ui/bolio-ui/tree/master/examples/create-vite-finances) has stat tiles with a trend, an area chart of income and expenses, a donut chart of spending, a ranked list of merchants, and a transactions table you can search and filter. Copy the folder and run it:
+
+```bash
+yarn
+yarn dev
+```
+
+<Spacer h={2} />
+
+### Add recharts for the charts
+
+The charts use [recharts](https://recharts.org), which is an optional peer dependency. Add it to the project that uses them:
+
+<PackageTabs
+  pnpm="pnpm add recharts"
+  npm="npm install recharts"
+  yarn="yarn add recharts"
+  bun="bun add recharts"
+/>
+
+```tsx
+import { AreaChart, DonutChart } from '@bolio-ui/core/charts'
+```
+
+<Spacer h={2} />
+
+### Filter the transactions
+
+A search field and a `SegmentedControl` filter the rows before they reach the `Table`. When nothing matches, an `EmptyState` says how to see more:
+
+```tsx
+;<SegmentedControl value={filter} onChange={setFilter} aria-label="Type">
+  <SegmentedControl.Item value="all">All</SegmentedControl.Item>
+  <SegmentedControl.Item value="income">Income</SegmentedControl.Item>
+  <SegmentedControl.Item value="expenses">Expenses</SegmentedControl.Item>
+</SegmentedControl>
+
+{
+  rows.length ? (
+    <Table data={rows}>{/* columns */}</Table>
+  ) : (
+    <EmptyState
+      title="No transactions found"
+      description="Clear the search or pick another type to see more."
+    />
+  )
+}
+```
+
+export default Docs.withMeta(meta)

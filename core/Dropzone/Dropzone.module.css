@@ -101,7 +101,7 @@
 .format {
   position: absolute;
   bottom: 0.375em;
-  left: 0.375em;
+  inset-inline-start: 0.375em;
   padding: 0.125em 0.4em;
   font-size: 0.75em;
   font-weight: 600;
@@ -114,7 +114,7 @@
 .remove {
   position: absolute;
   top: 0.25em;
-  right: 0.25em;
+  inset-inline-end: 0.25em;
   display: flex;
   align-items: center;
   justify-content: center;
