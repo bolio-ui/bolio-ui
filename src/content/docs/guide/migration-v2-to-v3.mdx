@@ -4,7 +4,7 @@ import { Spacer } from 'core'
 
 export const meta = {
   title: 'Migrating to v3',
-  description: 'What changes in v3 and what to do about it, coming from v1 or from a v2 alpha.',
+  description: 'What changes in v3 and what to do about it, coming from v1 or v2.',
   sidebar: 'guide',
   group: 'Guide'
 }
@@ -14,7 +14,7 @@ export const meta = {
 Version 3 drops the styled-jsx runtime: every component now ships plain, static CSS instead of injecting `<style>` tags at render time.
 This page lists what changes and what to do about it. The documentation of v2 stays available at <a href="https://v2.bolio-ui.com" rel="noreferrer" target="_blank">v2.bolio-ui.com</a>.
 
-Version 2 was only published as alphas, so most projects come from 1.x or from a v2 alpha. Coming from 1.x, read the <a href="https://v2.bolio-ui.com/docs/guide/migration-v1-to-v2" rel="noreferrer" target="_blank">migration guide to v2</a> first, then this page. Install v3 with:
+Most projects come from 1.x or 2.x. Coming from 1.x, read the <a href="https://v2.bolio-ui.com/docs/guide/migration-v1-to-v2" rel="noreferrer" target="_blank">migration guide to v2</a> first, then this page. Install v3 with:
 
 <PackageTabs pnpm="pnpm add @bolio-ui/core" npm="npm i @bolio-ui/core" yarn="yarn add @bolio-ui/core" bun="bun add @bolio-ui/core" />
 
@@ -121,7 +121,7 @@ The old Rating changed its value on hover and then locked on click. Now the valu
 
 ### New components
 
-These are in v3 and were not in `2.0.0-alpha.2`, or in 1.x. Nothing was removed.
+These are in v3 and were not in `2.0.0`, or in 1.x. Nothing was removed.
 
 - • <a href="/docs/components/carousel">Carousel</a>, <a href="/docs/components/color-input">Color Input</a> and <a href="/docs/components/color-picker">Color Picker</a>
 - • <a href="/docs/components/command">Command</a>, <a href="/docs/components/context-menu">Context Menu</a> and <a href="/docs/components/date-range-picker">DateRangePicker</a>
