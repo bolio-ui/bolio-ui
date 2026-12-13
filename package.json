@@ -99,7 +99,7 @@
     "@storybook/addon-docs": "^10.6",
     "@storybook/react-vite": "^10.6",
     "@testing-library/dom": "^10",
-    "@testing-library/jest-dom": "^7",
+    "@testing-library/jest-dom": "^8",
     "@testing-library/react": "^16",
     "@types/jest": "^30",
     "@types/lodash": "^4.17.26",
