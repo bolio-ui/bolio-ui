@@ -136,7 +136,7 @@
     "react-syntax-highlighter": "^15.5.0",
     "recharts": "^3.10.1",
     "rehype-join-line": "^1.0.2",
-    "remark-autolink-headings": "^6.0.1",
+    "remark-autolink-headings": "^8.0.0",
     "remark-gfm": "^4.0.1",
     "remark-slug": "^8.0.0",
     "serwist": "^9",
