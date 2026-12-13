@@ -132,7 +132,7 @@
     "react-device-detect": "^2.2.3",
     "react-dom": "^19",
     "react-is": "^19.3.1",
-    "react-live": "^2.2.3",
+    "react-live": "^5.0.1",
     "react-syntax-highlighter": "^15.5.0",
     "recharts": "^3.10.1",
     "rehype-join-line": "^1.0.2",
