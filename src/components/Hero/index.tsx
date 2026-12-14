@@ -51,7 +51,7 @@ function Hero() {
               React
             </Text>
             <Text p style={{ color: theme.palette.accents_6 }} mt={1}>
-              Develop pratic and more fast with React components.
+              Build faster with practical React components.
             </Text>
             <Grid.Container gap={2}>
               <Grid xs={12} ml={-0.5}>
